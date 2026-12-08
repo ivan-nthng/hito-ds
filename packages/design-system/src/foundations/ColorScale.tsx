@@ -1,3 +1,4 @@
+import "../focus-navigation";
 import type { CSSProperties } from "react";
 import type { ReferenceColorFamily } from "@hito-ds/react/tokens/types";
 import { FoundationStorySection, FoundationSpecimenGrid, FoundationSpecimen } from "./FoundationStoryLayout";

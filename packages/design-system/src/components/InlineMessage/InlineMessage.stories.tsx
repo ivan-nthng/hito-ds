@@ -6,7 +6,7 @@ import { messageIntents } from "../message/Message";
 import { MessageExample, type MessageStoryProps } from "../message/Message.story-helpers";
 const meta = {
   id: "feedback-inline-message", title: "Components/Feedback/InlineMessage", component: InlineMessage, tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["intent", "title", "body", "withIcon", "withAction", "dismissible"] }, figma: { label: "InlineMessage in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8710-50" } },
+  parameters: { layout: "fullscreen", controls: { include: ["intent", "title", "body", "withIcon", "withAction", "dismissible"] }, figma: {"label":"InlineMessage in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8710-50"} },
   args: { intent: "info", title: "Schedule updated", body: "The new schedule is available. Review the details when convenient.", withIcon: true, withAction: true, dismissible: true, announcement: "off" },
   argTypes: { intent: { control: "select", options: messageIntents }, title: { control: "text" }, body: { control: "text" }, withIcon: { control: "boolean" }, withAction: { control: "boolean" }, dismissible: { control: "boolean" } },
   render: args => <FoundationStoryPage title="InlineMessage" description="Use Controls to choose content, intent and optional actions."><MessageExample {...args} kind="inline"/></FoundationStoryPage>,

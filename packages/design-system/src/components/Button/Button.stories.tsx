@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { useState } from "react";
-import { expect, fn, userEvent } from "storybook/test";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { createThemeConfigController } from "../../theme-config";
+import { resolveSecondaryTheme } from "../../theme-secondary";
+import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { iconCatalog } from "../Icon/icon-catalog";
 import { Text } from "../Text/Text";
 import { TextInput } from "../TextInput/TextInput";
@@ -74,7 +76,7 @@ const meta = {
     width: { control: "inline-radio", options: ["content", "full"] },
   },
   render: renderButton,
-  parameters: { figma: { label: "Button states in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8249-85" } },
+  parameters: { figma: {"label":"Button in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8247-60"} },
 } satisfies Meta<ButtonStoryProps>;
 
 export default meta;
@@ -124,7 +126,7 @@ export const Default: Story = {
 };
 
 export const IconOnly: Story = {
-  parameters: { figma: { label: "Icon Button states in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8738-432" } },
+  parameters: { figma: { label: "Icon Button states in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8738-432" } },
   name: "Icon Button",
   args: {
     "aria-label": "Add item",
@@ -224,7 +226,7 @@ export const OpenAvailability: Story = {
 export const IconLoading: Story = {
   name: "Icon Button loading",
   tags: ["context-matrix"],
-  parameters: { controls: { disable: true }, figma: { label: "Icon Button loading sizes in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8899-622" } },
+  parameters: { controls: { disable: true }, figma: { label: "Icon Button loading sizes in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8899-622" } },
   render: () => (
     <div className={styles.row}>
       {sizes.map((size) => (
@@ -325,17 +327,83 @@ export const IconPadding: Story = {
   ),
 };
 
+export const PrimarySuccessContrast: Story = {
+  name: "Primary success contrast",
+  tags: ["context-matrix"],
+  parameters: { controls: { disable: true } },
+  args: { onClick: fn(), intent: "success", variant: "primary" },
+  render: args => <div className={styles.row}>
+    <Button intent="success" variant="primary" onClick={args.onClick}>Confirm success</Button>
+    <Button intent="success" variant="primary" icon="general/check" aria-label="Confirm success icon" />
+    <Button intent="success" variant="primary" aria-expanded aria-controls="success-contrast-panel">Open success</Button>
+    <Button intent="success" variant="primary" disabled onClick={args.onClick}>Disabled success</Button>
+    <Button intent="success" variant="primary" loading onClick={args.onClick}>Saving success</Button>
+    <div id="success-contrast-panel">Details</div>
+  </div>,
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Confirm success" });
+    const luminance = (value: string) => {
+      const channels = value.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(channel => {
+        const v = channel / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+      });
+      return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+    };
+    const active = async (target: HTMLElement, state: "default" | "hover" | "pressed") => {
+      const expectedBackground = resolvedBackground(target, "--button-primary-success-background-" + state);
+      await waitFor(() => expect(getComputedStyle(target).backgroundColor).toBe(expectedBackground));
+      const style = getComputedStyle(target), foreground = luminance(style.color), background = luminance(style.backgroundColor);
+      expect((Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05)).toBeGreaterThanOrEqual(4.5);
+      expect(style.color).toBe("rgb(255, 255, 255)");
+      expect(style.fontSize).toBe("14px");
+      expect(target.getBoundingClientRect().height).toBe(36);
+    };
+    await active(button, "default");
+    // Native :hover/:active paints are verified with the focused Playwright check.
+    await userEvent.click(button);
+    await active(canvas.getByRole("button", { name: "Open success" }), "pressed");
+    const icon = canvas.getByRole("button", { name: "Confirm success icon" });
+    await active(icon, "default");
+    expect(getComputedStyle(icon.querySelector("[data-icon-name]")!).color).toBe(getComputedStyle(icon).color);
+    button.focus(); await userEvent.tab(); await userEvent.tab({ shift: true });
+    expect(button.matches(":focus-visible")).toBe(true);
+    expect(getComputedStyle(button).outlineWidth).toBe("2px");
+    expect(getComputedStyle(button).outlineOffset).toBe("2px");
+    await userEvent.keyboard("{Enter}"); expect(args.onClick).toHaveBeenCalledTimes(2);
+    const disabled = canvas.getByRole("button", { name: "Disabled success" });
+    const loading = canvas.getByRole("button", { name: "Saving success" });
+    expect(disabled).toBeDisabled(); expect(loading).toHaveAttribute("aria-disabled", "true");
+    expect(loading).toHaveAttribute("aria-busy", "true");
+    await userEvent.click(disabled); await userEvent.click(loading); expect(args.onClick).toHaveBeenCalledTimes(2);
+    expect(getComputedStyle(loading).color).toBe(getComputedStyle(disabled).color);
+    expect(getComputedStyle(loading).backgroundColor).toBe(getComputedStyle(disabled).backgroundColor);
+
+    const open = canvas.getByRole("button", { name: "Open success" });
+    const marker = "data-hito-tint-primary-perimeter";
+    const before = getComputedStyle(open);
+    const fill = before.backgroundColor, ink = before.color, border = before.borderTopColor;
+    const dark = before.colorScheme === "dark" ||
+      (before.colorScheme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    try {
+      open.setAttribute(marker, dark ? "dark" : "light");
+      const after = getComputedStyle(open);
+      expect(after.backgroundColor).toBe(fill);
+      expect(after.color).toBe(ink);
+      if (dark && !matchMedia("(forced-colors: active)").matches) {
+        expect(after.borderTopColor).toBe(resolvedBackground(open, "--color-text-primary"));
+        expect(after.borderTopWidth).toBe("1px");
+        expect(after.transitionProperty).not.toContain("border-color");
+      } else expect(after.borderTopColor).toBe(border);
+    } finally {
+      open.removeAttribute(marker);
+    }
+
+  },
+};
+
 export const Overview: Story = {
   name: "Variants & intents",
   tags: ["context-matrix"],
   parameters: {
-    a11y: {
-      context: {
-        exclude: [
-          'button[data-intent="success"][data-variant="primary"] > span',
-        ],
-      },
-    },
     controls: { disable: true },
   },
   render: () => (
@@ -481,5 +549,54 @@ export const OnScrim: Story = {
     const buttonBounds = reset.getBoundingClientRect(), wrapperBounds = reset.parentElement!.getBoundingClientRect();
     await expect(wrapperBounds.width).toBe(buttonBounds.width); await expect(wrapperBounds.height).toBe(buttonBounds.height);
     await expect(disabled).toBeDisabled();
+  },
+};
+
+
+export const SecondaryAccent: Story = {
+  render: () => <div>{['#2563EB','#FACC15','#111827'].map(seed => {
+    const result=resolveSecondaryTheme(seed);
+    if(!result.ok)return <p key={seed}>{result.error.message}</p>;
+    return <div key={seed} data-hito-theme="neutral" style={{...result.styles,display:'flex',gap:'1rem',padding:'1rem',flexWrap:'wrap'} as CSSProperties}>
+      <Button intent="accent" variant="primary">Save</Button>
+      {variants.map(variant=><Button key={variant} intent="accent" accentPalette="secondary" variant={variant} leadingIcon="general/check">Invite · {variant}</Button>)}
+      <Button intent="neutral" variant="secondary">Cancel</Button>
+    </div>;
+  })}<div data-hito-theme="neutral"><Button intent="accent" accentPalette="secondary" variant="primary">Off · neutral fallback</Button></div></div>,
+  play: async ({canvas}) => { const buttons=canvas.getAllByRole('button',{name:/Invite/});await expect(buttons).toHaveLength(12);await expect(buttons[0]).toHaveAttribute('data-accent-palette','secondary');await userEvent.click(buttons[0]); },
+};
+
+function SharedStatusExample() {
+  const main = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const canvas = main.current?.closest<HTMLElement>("[data-hito-story-canvas]");
+    const attributes = ["data-hito-theme", "data-hito-color-scheme"].map(name => [name, canvas?.getAttribute(name)] as const);
+    const colorScheme = canvas?.style.colorScheme;
+    for (const [name] of attributes) canvas?.removeAttribute(name);
+    canvas?.style.removeProperty("color-scheme");
+    const controller = createThemeConfigController(document.documentElement);
+    void controller.apply({ scheme: "dark", colors: { statuses: { success: "#177531", destructive: "#B01E25" } } });
+    return () => {
+      controller.dispose();
+      for (const [name, value] of attributes) if (value != null) canvas?.setAttribute(name, value);
+      if (canvas && colorScheme) canvas.style.colorScheme = colorScheme;
+    };
+  }, []);
+  return (
+    <main ref={main} style={{ background: "var(--color-surface-raised)", padding: "var(--layout-space-fixed-lg)", display: "flex", gap: "var(--ui-space-md)" }}>
+      <Button intent="success" variant="primary">Approve request</Button>
+      <Button intent="destructive" variant="primary">Delete draft</Button>
+      <Button intent="success" variant="secondary">Review details</Button>
+    </main>
+  );
+}
+
+export const SharedStatusSeeds: Story = {
+  tags: ["!autodocs"],
+  render: () => <SharedStatusExample />,
+  play: async ({ canvas }) => {
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Approve request" })).toHaveAttribute("data-hito-status-paint", "success"));
+    await expect(canvas.getByRole("button", { name: "Delete draft" })).toHaveAttribute("data-hito-status-paint", "destructive");
+    await expect(canvas.getByRole("button", { name: "Review details" })).not.toHaveAttribute("data-hito-status-paint");
   },
 };

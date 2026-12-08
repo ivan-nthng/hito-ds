@@ -1,3 +1,7 @@
+"use client";
+
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
+import "../../focus-navigation";
 import type { HTMLAttributes, ReactNode, Ref, TableHTMLAttributes, TdHTMLAttributes, ThHTMLAttributes } from "react";
 import { Button, type ButtonProps } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
@@ -23,7 +27,9 @@ export type TableProps = Omit<TableHTMLAttributes<HTMLTableElement>, "aria-label
 
 /** Native table in a named, keyboard-scrollable region. Data and interaction stay with the caller. */
 export function Table({ density = "compact", className, ref, ...props }: TableProps) {
+  const focusRef = useFieldFocusRef<HTMLDivElement>();
   return <div
+    ref={focusRef}
     className={styles.scroll}
     data-table-scroll=""
     data-density={density}

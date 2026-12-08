@@ -26,7 +26,7 @@ export function focusInitial(dialog: HTMLDialogElement, requested: HTMLElement |
   const editable = [...dialog.querySelectorAll<HTMLElement>(
     'input:not([type="hidden"]):not([readonly]), textarea:not([readonly]), select, [contenteditable="true"]',
   )].find(canFocus);
-  const target = requested && dialog.contains(requested) && canFocus(requested) ? requested : editable ?? title;
+  const target = requested && dialog.contains(requested) && canFocus(requested) ? requested : editable ?? focusableElements(dialog)[0] ?? title;
   // A deep control must scroll into view inside Body; external return uses its own policy.
   target.focus();
 }

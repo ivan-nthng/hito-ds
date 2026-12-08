@@ -1,3 +1,4 @@
+import { semanticFontFamiliesById } from "./semantic-font-families.mjs";
 import { referenceColorsById } from "./reference-colors.mjs";
 
 // HITO-001: additive preset; existing registry identities remain authoritative.
@@ -30,6 +31,7 @@ color("--button-secondary-accent-border", "brand/700", "brand/300", .32);
 export const themePresets = Object.freeze({
   inherited: { id: "inherited", source: "registry.mjs", overrides: [] },
   neutral: { id: "neutral", sourceTask: "HDS-3", overrides: rows,
-    aliases: { "--hito-input-rest-border": "--color-border-strong", "--hito-choice-rest-border": "--color-border-strong", "--type-family-display": "--type-family-base", "--editable-text-editing-border": "--color-border-accent-hover" } },
+    aliases: { "--hito-input-rest-border": "--color-border-strong", "--hito-choice-rest-border": "--color-border-strong", "--type-family-display": "--type-family-base", "--editable-text-editing-border": "--color-border-accent-hover" },
+    familyOverrides: { "--type-family-display": semanticFontFamiliesById["font/family/display"].neutralWebValue } },
 });
 export const themeAxes = Object.freeze({ theme: ["neutral", "inherited"], colorScheme: ["light", "dark", "system"], defaultWithoutAttribute: "inherited" });

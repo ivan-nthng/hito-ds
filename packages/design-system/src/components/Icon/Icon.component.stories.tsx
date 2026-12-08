@@ -18,10 +18,7 @@ const meta = {
   component: Icon,
   tags: ["test"],
   parameters: {
-    figma: {
-      label: "Icon in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8221-2",
-    },
+    figma: {"label":"Icon in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8221-2"},
   },
   args: {
     name: "general/check",

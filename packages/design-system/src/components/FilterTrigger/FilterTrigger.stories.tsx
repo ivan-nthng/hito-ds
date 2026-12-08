@@ -5,7 +5,6 @@ import { FoundationStoryPage, FoundationStorySection, FoundationSpecimenGrid } f
 import { Button } from "../Button/Button";
 import { List } from "../List/List";
 import { ListItem } from "../ListItem/ListItem";
-import { Text } from "../Text/Text";
 import { FilterTrigger, type FilterTriggerProps } from "./FilterTrigger";
 
 const cities = ["São Paulo", "Lisbon", "Rio de Janeiro"];
@@ -16,7 +15,7 @@ function Example({ explicit = false, ...args }: Partial<FilterTriggerProps> & { 
   const commit = (next: string | null) => { setValue(next); setOpen(false); };
   const changeOpen = (next: boolean) => { setDraft(value); setOpen(next); };
   const selected = explicit ? draft : value;
-  return <>
+  return <div style={{ display: "flex", justifyContent: "center" }}>
     <FilterTrigger addLabel="Add city" label="City:" title="Filter by city" closeLabel="Close filter" {...args} value={value} open={open} onOpenChange={changeOpen}>
       <List>
         {cities.map(city => <ListItem key={city}><Button intent="neutral" variant="ghost" size={args.size} width="full" trailingIcon={selected === city ? "general/check" : undefined} onClick={() => explicit ? setDraft(city) : commit(city)}>{city}</Button></ListItem>)}
@@ -24,12 +23,11 @@ function Example({ explicit = false, ...args }: Partial<FilterTriggerProps> & { 
         {explicit ? <ListItem><Button intent="neutral" variant="ghost" size={args.size} onClick={() => changeOpen(false)}>Cancel</Button><Button intent="accent" variant="primary" size={args.size} onClick={() => commit(draft)}>Apply</Button></ListItem> : null}
       </List>
     </FilterTrigger>
-    <Text as="p" variant="body-sm" role="status">{value ? `Applied: ${value}` : "No filter applied"}</Text>
-  </>;
+  </div>;
 }
 const meta = {
   id: "actions-filter-trigger", title: "Components/Actions/FilterTrigger", component: FilterTrigger,
-  tags: ["test"], parameters: { layout: "fullscreen" },
+  tags: ["test"], parameters: { figma: {"label":"FilterTrigger in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13353-9614"}, layout: "fullscreen" },
   args: { open: false, onOpenChange: fn(), children: null, addLabel: "Add city", label: "City:", title: "Filter by city", closeLabel: "Close filter", size: "md" },
   argTypes: { size: { control: "inline-radio", options: ["sm", "md"] }, children: { control: false }, onOpenChange: { control: false }, open: { control: false }, searchRegion: { control: false } },
   render: args => <FoundationStoryPage title="FilterTrigger" description="Add becomes a filled filter in place. Selection and confirmation belong to the caller."><Example {...args}/></FoundationStoryPage>,
@@ -67,7 +65,7 @@ export const ExplicitApply: Story = {
     const c = within(canvasElement); const trigger = c.getByRole("button", {name: "City: São Paulo"});
     await userEvent.click(trigger); await waitFor(() => expect(c.getByRole("dialog")).toBeVisible());
     await userEvent.click(c.getByRole("button", {name:"Lisbon"}));
-    await expect(c.getByRole("status")).toHaveTextContent("Applied: São Paulo");
+    await expect(trigger).toHaveTextContent("City: São Paulo");
     await userEvent.click(c.getByRole("button", {name:"Cancel"}));
     await expect(trigger).toHaveTextContent("City: São Paulo");
     await userEvent.click(trigger); await waitFor(() => expect(c.getByRole("dialog")).toBeVisible());

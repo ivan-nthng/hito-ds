@@ -9,7 +9,7 @@ const tones: LinkTone[] = ["neutral", "accent"];
 const sizes: LinkSize[] = ["sm", "md", "lg", "xl"];
 const iconNames = Object.keys(iconCatalog);
 
-const meta = {
+const meta = { parameters: { figma: {"label":"Link in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8360-6"} },
   id: "actions-link",
   title: "Components/Actions/Link",
   component: Link,
@@ -31,10 +31,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Text Link",
   parameters: {
-    figma: {
-      label: "Link in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8360-6",
-    },
+    figma: {"label":"Link in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8360-6"},
   },
   argTypes: {
     icon: { control: false, table: { disable: true } },
@@ -51,7 +48,7 @@ export const IconOnly: Story = {
   parameters: {
     figma: {
       label: "Icon Link in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8360-15",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8360-15",
     },
   },
   args: {

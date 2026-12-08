@@ -23,7 +23,7 @@ const meta = {
     validationState: "none",
     "aria-label": "Search orders",
   },
-  parameters: {
+  parameters: { figma: {"label":"ExpandableSearch in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13353-9638"},
     controls: {
       include: [
         "appearance",

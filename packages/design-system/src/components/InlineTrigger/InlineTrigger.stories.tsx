@@ -74,7 +74,7 @@ const meta = {
   id: "actions-inline-trigger",
   title: "Components/Actions/InlineTrigger",
   tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"InlineTrigger in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9181-127"},
     layout: "fullscreen",
     controls: { include: ["headingSize", "width", "disabled"] },
   },

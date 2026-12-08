@@ -1,7 +1,7 @@
 {
-  "fileKey": "C8ymDNFqGISrgIe6iGimHX",
-  "communityUrl": null,
-  "status": "linked-awaiting-publication",
+  "fileKey": "WzxP3PfefGcN1dGdelGtHI",
+  "communityUrl": "https://www.figma.com/community/file/1701056607203868758/hito-design-system",
+  "status": "community-published",
   "nodes": [
     {
       "path": "packages/design-system/src/patterns/FilterBar/FilterBar.stories.tsx",
@@ -337,10 +337,6 @@
     },
     {
       "path": "packages/design-system/src/components/Table/Table.stories.tsx",
-      "nodeId": "9569:3"
-    },
-    {
-      "path": "packages/design-system/src/components/Table/Table.stories.tsx",
       "nodeId": "8886:222"
     },
     {
@@ -494,9 +490,1917 @@
     {
       "path": "packages/design-system/src/components/Media/RoundControl.stories.tsx",
       "nodeId": "11421:1040"
+    },
+    {
+      "path": "packages/design-system/src/components/Text/Text.stories.tsx",
+      "nodeId": "11447:30"
+    },
+    {
+      "path": "packages/design-system/src/foundations/NeutralPilot.stories.tsx",
+      "nodeId": "11453:1542"
+    },
+    {
+      "path": "packages/design-system/src/foundations/NeutralPilot.stories.tsx",
+      "nodeId": "11449:36"
+    },
+    {
+      "path": "packages/design-system/src/components/PageHeader/PageHeader.tsx",
+      "nodeId": "9534:15"
+    },
+    {
+      "path": "packages/design-system/src/components/AccountTrigger/AccountTrigger.stories.tsx",
+      "nodeId": "9167:83"
+    },
+    {
+      "path": "packages/design-system/src/components/AppShell/AppShell.stories.tsx",
+      "nodeId": "9626:261"
+    },
+    {
+      "path": "packages/design-system/src/components/Button/Button.stories.tsx",
+      "nodeId": "8247:60"
+    },
+    {
+      "path": "packages/design-system/src/components/Card/Card.stories.tsx",
+      "nodeId": "9228:418"
+    },
+    {
+      "path": "packages/design-system/src/components/CheckboxGroup/CheckboxGroup.stories.tsx",
+      "nodeId": "13348:710"
+    },
+    {
+      "path": "packages/design-system/src/components/CompoundRangeField/CompoundRangeField.stories.tsx",
+      "nodeId": "13355:1418"
+    },
+    {
+      "path": "packages/design-system/src/components/DateField/DateField.stories.tsx",
+      "nodeId": "13350:2389"
+    },
+    {
+      "path": "packages/design-system/src/components/DatePicker/DatePicker.stories.tsx",
+      "nodeId": "13351:2437"
+    },
+    {
+      "path": "packages/design-system/src/components/DateRangeField/DateRangeField.stories.tsx",
+      "nodeId": "13351:2460"
+    },
+    {
+      "path": "packages/design-system/src/components/DateRangePicker/DateRangePicker.stories.tsx",
+      "nodeId": "13351:2473"
+    },
+    {
+      "path": "packages/design-system/src/components/Fieldset/Fieldset.stories.tsx",
+      "nodeId": "13348:698"
+    },
+    {
+      "path": "packages/design-system/src/components/FilterTrigger/FilterTrigger.stories.tsx",
+      "nodeId": "13353:9614"
+    },
+    {
+      "path": "packages/design-system/src/components/Icon/Icon.stories.tsx",
+      "nodeId": "8221:2"
+    },
+    {
+      "path": "packages/design-system/src/components/InlineTrigger/InlineTrigger.stories.tsx",
+      "nodeId": "9181:127"
+    },
+    {
+      "path": "packages/design-system/src/components/Media/Media.stories.tsx",
+      "nodeId": "13352:1361"
+    },
+    {
+      "path": "packages/design-system/src/components/Media/Media.stories.tsx",
+      "nodeId": "13352:1363"
+    },
+    {
+      "path": "packages/design-system/src/components/Media/Media.stories.tsx",
+      "nodeId": "11420:1103"
+    },
+    {
+      "path": "packages/design-system/src/components/Media/Media.stories.tsx",
+      "nodeId": "13352:1366"
+    },
+    {
+      "path": "packages/design-system/src/components/Media/Media.stories.tsx",
+      "nodeId": "13352:1371"
+    },
+    {
+      "path": "packages/design-system/src/components/PageHeader/PageHeader.stories.tsx",
+      "nodeId": "9534:15"
+    },
+    {
+      "path": "packages/design-system/src/components/PickerPanel/PickerPanel.stories.tsx",
+      "nodeId": "13353:1854"
+    },
+    {
+      "path": "packages/design-system/src/components/RadioGroup/RadioGroup.stories.tsx",
+      "nodeId": "13348:723"
+    },
+    {
+      "path": "packages/design-system/src/components/RangeSlider/RangeSlider.stories.tsx",
+      "nodeId": "9245:14"
+    },
+    {
+      "path": "packages/design-system/src/components/Slider/Slider.stories.tsx",
+      "nodeId": "13355:1367"
+    },
+    {
+      "path": "packages/design-system/src/components/Table/Table.stories.tsx",
+      "nodeId": "8875:38"
+    },
+    {
+      "path": "packages/design-system/src/components/Table/Table.stories.tsx",
+      "nodeId": "8874:2"
+    },
+    {
+      "path": "packages/design-system/src/components/Table/Table.stories.tsx",
+      "nodeId": "9599:7606"
+    },
+    {
+      "path": "packages/design-system/src/components/TimePicker/TimePicker.stories.tsx",
+      "nodeId": "9729:1274"
+    },
+    {
+      "path": "packages/design-system/src/patterns/ExpandableSearch/ExpandableSearch.stories.tsx",
+      "nodeId": "13353:9638"
+    },
+    {
+      "path": "packages/design-system/src/patterns/SignInPrompt/SignInPrompt.stories.tsx",
+      "nodeId": "9451:71"
+    },
+    {
+      "path": "packages/design-system/src/components/Fieldset/Fieldset.stories.tsx",
+      "nodeId": "13348:699"
+    },
+    {
+      "path": "packages/design-system/src/components/Media/Media.stories.tsx",
+      "nodeId": "11420:1016"
     }
   ],
-  "nodeReferencesChecked": 105,
+  "nodeReferencesChecked": 138,
   "missingNodeReferences": [],
-  "nativeCodeConnect": "blocked-by-figma-plan"
+  "nativeCodeConnect": {
+    "status": "blocked-by-figma-plan",
+    "registered": false
+  },
+  "nativeVerification": {
+    "fileKey": "WzxP3PfefGcN1dGdelGtHI",
+    "observedAt": "2026-12-08",
+    "sessionId": "2ddf5b03-5f47-45aa-80b8-8b58fed9f016",
+    "codeConnect": {
+      "status": "blocked-by-figma-plan",
+      "registered": false,
+      "evidence": "work/hds-136/code-connect-capability.json",
+      "observedAt": "2026-12-08",
+      "rejection": "Code connections can only be made in libraries that are in Organization or Enterprise plans."
+    },
+    "denominators": {
+      "pages": 69,
+      "publicFamilies": 69,
+      "publicComponentSymbols": 82,
+      "nonGlyphIndependentMasterSets": 120,
+      "monochromeGlyphMasters": 211,
+      "socialGlyphSets": 155,
+      "allComponentSetsIncludingSocial": 223,
+      "allComponentNodesIncludingVariants": 1836,
+      "nonGlyphVariantNodes": 1268,
+      "independentPublicPrimaryRoots": 76,
+      "supportingPublicStateAssets": 4,
+      "nativeOnlyInternalOrDocumentationAssets": 40,
+      "styleBackedPublicSymbols": 1,
+      "composedLegendPublicSymbols": 1,
+      "namedTableRegionPublicSymbols": 3
+    },
+    "nativeInventory": [
+      {
+        "id": "11253:9",
+        "name": "Presentation/Reference swatch",
+        "type": "COMPONENT",
+        "key": "ac508bff2fba801b04158582ef485df1947652ce",
+        "pageId": "11215:9",
+        "pageName": "Colors",
+        "parentId": "13241:73",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Native documentation or identity asset; not a public React component family.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11379:9",
+        "name": "Documentation / Page header",
+        "type": "COMPONENT",
+        "key": "38ab89a01aaeaa916bb3c808548db1c57bc1bfe9",
+        "pageId": "11300:9",
+        "pageName": "Identity",
+        "parentId": "13241:151",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Native documentation or identity asset; not a public React component family.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11300:11",
+        "name": "Identity/Wordmark",
+        "type": "COMPONENT",
+        "key": "b919a0ba5230a7ee526f01173e966e8c0a214410",
+        "pageId": "11300:9",
+        "pageName": "Identity",
+        "parentId": "13241:151",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Native documentation or identity asset; not a public React component family.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11300:19",
+        "name": "Identity/Symbol",
+        "type": "COMPONENT",
+        "key": "fc0646e363bfbdc172955ece1f10a4b5dec7bc6a",
+        "pageId": "11300:9",
+        "pageName": "Identity",
+        "parentId": "13241:151",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Native documentation or identity asset; not a public React component family.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11365:322",
+        "name": "Dot Separator",
+        "type": "COMPONENT",
+        "key": "7659500228cca15e803300c5246a82ec55c62483",
+        "pageId": "8234:2",
+        "pageName": "Separator",
+        "parentId": "13241:241",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8263:878",
+        "name": "Icon Button",
+        "type": "COMPONENT_SET",
+        "key": "ac8f43a49903949d9af3d66e6b8ca46b75daccc6",
+        "pageId": "8247:2",
+        "pageName": "Button",
+        "parentId": "13240:1389",
+        "variantCount": 192,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11419:998",
+        "name": "Round Control / Progress",
+        "type": "COMPONENT_SET",
+        "key": "b3d1acd0758a5c867fac78f4aec1c0da03ce8303",
+        "pageId": "8247:2",
+        "pageName": "Button",
+        "parentId": "13240:1389",
+        "variantCount": 4,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11423:1404",
+        "name": "Round Control / Glyph / Play",
+        "type": "COMPONENT",
+        "key": "483f78b2737ea4dcdd638ae1f00854f9831a29b2",
+        "pageId": "8247:2",
+        "pageName": "Button",
+        "parentId": "13240:1389",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11423:1406",
+        "name": "Round Control / Glyph / Pause",
+        "type": "COMPONENT",
+        "key": "bbe895c451d808c201882b23f672c8c1a6ab618a",
+        "pageId": "8247:2",
+        "pageName": "Button",
+        "parentId": "13240:1389",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11423:1408",
+        "name": "Round Control / Glyph / Chevron",
+        "type": "COMPONENT",
+        "key": "a593f713490b9b058eeaa9e36dbe4d9bf5759623",
+        "pageId": "8247:2",
+        "pageName": "Button",
+        "parentId": "13240:1389",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "11419:1089",
+        "name": "Round Control / Surface",
+        "type": "COMPONENT_SET",
+        "key": "486293c22cc66393aa91c29cc6a7830b2f832f17",
+        "pageId": "8247:2",
+        "pageName": "Button",
+        "parentId": "13240:1389",
+        "variantCount": 12,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8360:15",
+        "name": "Icon Link",
+        "type": "COMPONENT_SET",
+        "key": "a754a2cd123c14fe0ce3c6c8e750b0d77691e5e8",
+        "pageId": "8359:2",
+        "pageName": "Link",
+        "parentId": "13241:953",
+        "variantCount": 4,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9081:653",
+        "name": ".Calendar/Assembled/August \u00b7 proposal",
+        "type": "COMPONENT",
+        "key": "2aa13192a79878a9e245915ef28e2dd4d1a43991",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9087:2188",
+        "name": ".Calendar/Assembled/September 280 \u00b7 proposal",
+        "type": "COMPONENT",
+        "key": "272d717bdbbea28cdd6928d2e57242feba996b72",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9043:203",
+        "name": "Calendar / Range \u00b7 preview",
+        "type": "COMPONENT",
+        "key": "89146730fbe792c5c276d41bbd1dc1eedb64e3ea",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9081:774",
+        "name": ".Calendar/Assembled/September \u00b7 proposal",
+        "type": "COMPONENT",
+        "key": "3bb3090038aaeb0be8c28b2937581e7f94e8b0d8",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9043:2",
+        "name": ".Calendar/Day \u00b7 preview",
+        "type": "COMPONENT_SET",
+        "key": "00d0a7d3a6e3b9de2c8ab2beb4a54fd976735a18",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 9,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9043:103",
+        "name": "Calendar / Single \u00b7 preview",
+        "type": "COMPONENT",
+        "key": "5a6bac83820d5d25d007608a5a43985ec9a9808c",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9087:2300",
+        "name": ".Calendar/Assembled/September 366 \u00b7 proposal",
+        "type": "COMPONENT",
+        "key": "20db65967550c1f78c4503af1ecbeb1322ec140b",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9087:2412",
+        "name": ".Calendar/Assembled/September 336 \u00b7 proposal",
+        "type": "COMPONENT",
+        "key": "fb2ce8967b778a6373ef6b4355116bef337b288e",
+        "pageId": "9042:2",
+        "pageName": "Calendar",
+        "parentId": "13241:3293",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Retained native Calendar preview/proposal dependency; not an exported CalendarGrid component in the accepted public API.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8508:795",
+        "name": ".Combobox/Sheet",
+        "type": "COMPONENT_SET",
+        "key": "97bbbc759b702a8045ce3fd440583fa58f7a85fd",
+        "pageId": "8497:3",
+        "pageName": "Combobox",
+        "parentId": "13241:6199",
+        "variantCount": 2,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8519:1319",
+        "name": ".Combobox/ValidationInput",
+        "type": "COMPONENT_SET",
+        "key": "7300b231c58f1c0edc1bdd8663b2343f0a713bbc",
+        "pageId": "8497:3",
+        "pageName": "Combobox",
+        "parentId": "13241:6199",
+        "variantCount": 24,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8508:829",
+        "name": ".Combobox/EmptyResults",
+        "type": "COMPONENT_SET",
+        "key": "00fc255f59465bb51a0ee418d34698e291c28340",
+        "pageId": "8497:3",
+        "pageName": "Combobox",
+        "parentId": "13241:6199",
+        "variantCount": 3,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8787:685",
+        "name": "InlineEdit/Multiline",
+        "type": "COMPONENT_SET",
+        "key": "61faea6fa499558725b6cc008a180ad2495d88c7",
+        "pageId": "8766:502",
+        "pageName": "InlineEdit",
+        "parentId": "13241:9785",
+        "variantCount": 14,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9248:731",
+        "name": ".RangeSlider/Geometry",
+        "type": "COMPONENT_SET",
+        "key": "a02db5cc8095578cf8bc591e1797db898f07921b",
+        "pageId": "9245:2",
+        "pageName": "RangeSlider",
+        "parentId": "13241:8649",
+        "variantCount": 16,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8471:566",
+        "name": ".SelectionPanel/Sheet",
+        "type": "COMPONENT",
+        "key": "49de1ad5474516d8a4b71addf25704d5970da3a0",
+        "pageId": "8458:2",
+        "pageName": "Select",
+        "parentId": "13241:13654",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8472:591",
+        "name": ".InputFrameLoading",
+        "type": "COMPONENT",
+        "key": "18c0f73c158897e7126b28c8ee8ace2ef61c0095",
+        "pageId": "8458:2",
+        "pageName": "Select",
+        "parentId": "13241:13654",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8490:1012",
+        "name": ".InputFrameValidation",
+        "type": "COMPONENT_SET",
+        "key": "a8104dfd60776fea06dc6cec4a7b80602c6fb413",
+        "pageId": "8458:2",
+        "pageName": "Select",
+        "parentId": "13241:13654",
+        "variantCount": 24,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9270:1532",
+        "name": "Select/Options",
+        "type": "COMPONENT",
+        "key": "4174375b4a5935246b5ce09fa7f3ca5b9fe4fb19",
+        "pageId": "8458:2",
+        "pageName": "Select",
+        "parentId": "13241:13654",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9270:1560",
+        "name": "Select/Options sheet",
+        "type": "COMPONENT",
+        "key": "0bbf3f282d8eb8417e9a3e5d073822f12c5ffe43",
+        "pageId": "8458:2",
+        "pageName": "Select",
+        "parentId": "13241:13654",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8459:110",
+        "name": "Select/Option",
+        "type": "COMPONENT_SET",
+        "key": "21729e85eb0c46c0ddf605b1ebce5a8a872316d8",
+        "pageId": "8458:2",
+        "pageName": "Select",
+        "parentId": "13241:13654",
+        "variantCount": 6,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8458:47",
+        "name": ".SelectionPanel",
+        "type": "COMPONENT",
+        "key": "20e8b853290016b8441cdce6096dcf94fc08c547",
+        "pageId": "8458:2",
+        "pageName": "Select",
+        "parentId": "13241:13654",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9730:252",
+        "name": "TimePicker/Content",
+        "type": "COMPONENT",
+        "key": "f79b22da11fc24e8c603f143ca34bb7690b9af9b",
+        "pageId": "9729:2",
+        "pageName": "TimePicker",
+        "parentId": "13241:11828",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9730:661",
+        "name": "TimePicker/Panel",
+        "type": "COMPONENT_SET",
+        "key": "272184502b33978140b3bad6e3dcf4a923477667",
+        "pageId": "9729:2",
+        "pageName": "TimePicker",
+        "parentId": "13241:11828",
+        "variantCount": 2,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8544:57",
+        "name": ".Breadcrumbs/Link",
+        "type": "COMPONENT_SET",
+        "key": "0d33b387cb7c1579853106c8199ae8407318e370",
+        "pageId": "8543:2",
+        "pageName": "Breadcrumbs",
+        "parentId": "13241:17467",
+        "variantCount": 2,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8534:19",
+        "name": ".Tabs/Item",
+        "type": "COMPONENT_SET",
+        "key": "438ae1889cf632f057f0c2ceba4f18ab3c80ffaa",
+        "pageId": "8534:2",
+        "pageName": "Tabs",
+        "parentId": "13241:15152",
+        "variantCount": 16,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8917:210",
+        "name": "Avatar / Editable",
+        "type": "COMPONENT_SET",
+        "key": "8122bd4c07716ad0e0a6ab7fb5e952ec65afa180",
+        "pageId": "8917:2",
+        "pageName": "Avatar",
+        "parentId": "13241:15326",
+        "variantCount": 24,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9381:140",
+        "name": ".ProgressBar/Fill",
+        "type": "COMPONENT_SET",
+        "key": "6951c2027aa5bc0154f40e2fdfb907f236f15f23",
+        "pageId": "8982:2",
+        "pageName": "ProgressBar",
+        "parentId": "13241:26761",
+        "variantCount": 4,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "8553:28",
+        "name": ".Menu/Row",
+        "type": "COMPONENT_SET",
+        "key": "8806cfff71022d24c6d1e750e2022ccb084933c5",
+        "pageId": "8553:2",
+        "pageName": "Menu",
+        "parentId": "13241:30854",
+        "variantCount": 27,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      },
+      {
+        "id": "9450:3",
+        "name": ".SignInPrompt/Content",
+        "type": "COMPONENT",
+        "key": "c266ca464a86ef5a89caa72090106af419864681",
+        "pageId": "9450:2",
+        "pageName": "SignInPrompt",
+        "parentId": "13241:32150",
+        "variantCount": 0,
+        "status": "native-only",
+        "reason": "Existing internal/dependency or alternate native representation; no separate public export is claimed.",
+        "owner": "DESIGN SYSTEM INTEGRATION"
+      }
+    ],
+    "assignedNativeAssetIds": [
+      "11420:1016",
+      "11420:1103",
+      "13348:698",
+      "13348:710",
+      "13348:723",
+      "13350:2389",
+      "13351:2437",
+      "13351:2460",
+      "13351:2473",
+      "13352:1361",
+      "13352:1363",
+      "13352:1366",
+      "13352:1371",
+      "13353:1854",
+      "13353:9614",
+      "13353:9638",
+      "13355:1367",
+      "13355:1418",
+      "8221:2",
+      "8228:3",
+      "8235:2",
+      "8247:60",
+      "8360:6",
+      "8371:3",
+      "8374:14",
+      "8388:129",
+      "8409:63",
+      "8424:7",
+      "8438:2",
+      "8445:2",
+      "8459:111",
+      "8497:231",
+      "8535:33",
+      "8544:52",
+      "8553:174",
+      "8560:11",
+      "8569:7",
+      "8574:3",
+      "8580:5",
+      "8659:3",
+      "8710:50",
+      "8752:66",
+      "8769:34",
+      "8779:120",
+      "8798:3",
+      "8801:87",
+      "8815:178",
+      "8832:3",
+      "8837:133",
+      "8849:551",
+      "8874:2",
+      "8875:38",
+      "8876:128",
+      "8917:51",
+      "8919:11",
+      "8919:15214",
+      "8921:117",
+      "8921:244",
+      "8940:2312",
+      "8988:62",
+      "8996:49",
+      "9009:103",
+      "9020:5",
+      "9033:24",
+      "9149:23463",
+      "9167:83",
+      "9181:127",
+      "9228:418",
+      "9245:14",
+      "9300:26507",
+      "9451:71",
+      "9475:3",
+      "9534:15",
+      "9534:25",
+      "9534:32",
+      "9534:39",
+      "9547:17",
+      "9599:7606",
+      "9626:261",
+      "9729:1274"
+    ],
+    "fullNativeInventoryEvidence": "work/hds-136/native-inventory.json",
+    "propertyEvidence": "work/hds-136/native-master-contracts.json",
+    "variantEvidence": "work/hds-136/native-variants.json",
+    "glyphDeltaEvidence": "work/hds-135/icon-delta.json",
+    "missingPublicSymbols": [],
+    "limits": [
+      "No native Code Connect registration.",
+      "A native identity check does not prove behavioral or complete visual parity.",
+      "CI cannot authenticate native existence; fresh Figma checks remain a release step."
+    ],
+    "publication": {
+      "nativeSource": "saved-and-read-back; bounded native and public-file reviews PASS",
+      "teamLibrary": "not-published-by-this-task",
+      "community": "existing-listing-not-refreshed-by-this-task",
+      "siteStorybookNpm": "FRONTEND/IM-owned coordinated release, not inferred from native saves",
+      "nativePublishReadback": [
+        {
+          "nodeId": "8221:2",
+          "status": "UNPUBLISHED"
+        },
+        {
+          "nodeId": "9626:261",
+          "status": "UNPUBLISHED"
+        },
+        {
+          "nodeId": "13341:47",
+          "status": "UNPUBLISHED"
+        },
+        {
+          "nodeId": "13348:698",
+          "status": "UNPUBLISHED"
+        }
+      ],
+      "mcpPublishControls": "No native team-library or Community publishing tool/owner controls are exposed; editor/library-publisher and Community-owner UI action is required after the coordinated freeze.",
+      "version": "0.4.0",
+      "versionStatus": "coordinated candidate; not a publication claim",
+      "preparedInstructionNodeIds": [
+        "11571:66",
+        "11571:98",
+        "13306:61"
+      ]
+    },
+    "preservationEvidence": "work/hds-136/identity-preservation.json",
+    "newCounterpartEvidence": "work/hds-136/new-recursive-verification.json",
+    "reviewEvidence": "work/hds-136/designer-review/result.md \u2014 PASS, all F1\u2013F5 closed in the same bounded review; no full behavioral parity claim",
+    "visualReview": {
+      "status": "PASS",
+      "scope": "16 named static counterparts; five findings across seven corrected masters closed; nine unaffected results retained",
+      "observedAt": "2026-12-08",
+      "runtimeStoryCount": 480,
+      "runtimeIndexSha256": "e25c9956519a2c4d82045429dd2a7903f05d06a57737a3cb403bb8b73fdf9f75",
+      "releaseFreeze": false
+    },
+    "nodeIdentities": [
+      {
+        "id": "11420:1016",
+        "name": "Round Control",
+        "type": "COMPONENT_SET",
+        "key": "e33efcfd85fdacac5222bb516dc09764c71cfd9d",
+        "pageId": "8247:2"
+      },
+      {
+        "id": "11420:1103",
+        "name": "Round Play Button",
+        "type": "COMPONENT_SET",
+        "key": "20d0ee4d10d94396b91a90580843501140f4504a",
+        "pageId": "8247:2"
+      },
+      {
+        "id": "11421:1040",
+        "name": "Round controls / Usage",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8247:2"
+      },
+      {
+        "id": "11447:30",
+        "name": "Text / Font examples by theme",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8208:2"
+      },
+      {
+        "id": "11449:36",
+        "name": "Surface / Static accent fills",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8228:2"
+      },
+      {
+        "id": "11453:1542",
+        "name": "Radius and density examples",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "11219:2608"
+      },
+      {
+        "id": "13348:698",
+        "name": "Fieldset",
+        "type": "COMPONENT",
+        "key": "9d63a40113ac779ac90539d23c2ad374b444b70b",
+        "pageId": "8371:2"
+      },
+      {
+        "id": "13348:699",
+        "name": "Legend",
+        "type": "TEXT",
+        "key": null,
+        "pageId": "8371:2"
+      },
+      {
+        "id": "13348:710",
+        "name": "CheckboxGroup",
+        "type": "COMPONENT",
+        "key": "c468567d304dde11388de89aaa251bd7fa454c5d",
+        "pageId": "8371:2"
+      },
+      {
+        "id": "13348:723",
+        "name": "RadioGroup",
+        "type": "COMPONENT",
+        "key": "922fbfc051dd45893842bfd08670113c6ab2c848",
+        "pageId": "8371:2"
+      },
+      {
+        "id": "13350:2389",
+        "name": "DateField",
+        "type": "COMPONENT",
+        "key": "e6053273a729a42a31f1595b02658a8f0ac87c60",
+        "pageId": "9042:2"
+      },
+      {
+        "id": "13351:2437",
+        "name": "DatePicker",
+        "type": "COMPONENT",
+        "key": "d1a3d72d1cf62070d5845f94435078c3dbcb13b3",
+        "pageId": "9042:2"
+      },
+      {
+        "id": "13351:2460",
+        "name": "DateRangeField",
+        "type": "COMPONENT",
+        "key": "12d81125abe1c57e857c1c780a7f0bf0fbfadcf9",
+        "pageId": "9042:2"
+      },
+      {
+        "id": "13351:2473",
+        "name": "DateRangePicker",
+        "type": "COMPONENT",
+        "key": "7432a818b59335be01a3c3a6d8b2e65b99a9fad0",
+        "pageId": "9042:2"
+      },
+      {
+        "id": "13352:1361",
+        "name": "Dot",
+        "type": "COMPONENT",
+        "key": "9606afd7d25c876ac2f5f4876381fa32c2ed01eb",
+        "pageId": "8247:2"
+      },
+      {
+        "id": "13352:1363",
+        "name": "Live",
+        "type": "COMPONENT",
+        "key": "277659a1bdc5a7ba692ce1749c6cc9c9fd051497",
+        "pageId": "8247:2"
+      },
+      {
+        "id": "13352:1366",
+        "name": "MediaActionLink",
+        "type": "COMPONENT",
+        "key": "83c2ae865e1a7dd8b3db0e35270154ee2955c139",
+        "pageId": "8247:2"
+      },
+      {
+        "id": "13352:1371",
+        "name": "MediaFooter",
+        "type": "COMPONENT",
+        "key": "27154d52fc3f8470d3088c0f540edb09b4dfc97a",
+        "pageId": "8247:2"
+      },
+      {
+        "id": "13353:1854",
+        "name": "PickerPanel",
+        "type": "COMPONENT",
+        "key": "9988f5d01858807305d66bc6cf1ed94b0a783f96",
+        "pageId": "8458:2"
+      },
+      {
+        "id": "13353:9614",
+        "name": "FilterTrigger",
+        "type": "COMPONENT",
+        "key": "dd2c6a9003a52e266c6208d54904112e9b90dd50",
+        "pageId": "8872:2"
+      },
+      {
+        "id": "13353:9638",
+        "name": "ExpandableSearch",
+        "type": "COMPONENT_SET",
+        "key": "07eb24a44b935c9eebc55c4435e4c3d387e301ff",
+        "pageId": "8872:2"
+      },
+      {
+        "id": "13355:1367",
+        "name": "Slider",
+        "type": "COMPONENT",
+        "key": "3f0d401849fe0ff68024eee89ba04458377ce3b7",
+        "pageId": "9245:2"
+      },
+      {
+        "id": "13355:1418",
+        "name": "CompoundRangeField",
+        "type": "COMPONENT",
+        "key": "4dcea1b9de58a4b7f22f6ccb41ad2c9e1e8a0224",
+        "pageId": "9245:2"
+      },
+      {
+        "id": "8213:23",
+        "name": "Text styles \u00b7 Storybook specimens",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8208:2"
+      },
+      {
+        "id": "8221:2",
+        "name": "Icon",
+        "type": "COMPONENT",
+        "key": "1d4d8b4c5851cf092ebf9d01669d052e75599b3a",
+        "pageId": "8218:2"
+      },
+      {
+        "id": "8221:5",
+        "name": "Icon \u00b7 library",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8218:2"
+      },
+      {
+        "id": "8228:3",
+        "name": "Surface",
+        "type": "COMPONENT",
+        "key": "8f67fac7f05c8ecb06eb91758e58e93a79a3d527",
+        "pageId": "8228:2"
+      },
+      {
+        "id": "8235:2",
+        "name": "Separator",
+        "type": "COMPONENT_SET",
+        "key": "e69741a59b693ecc6b68a6d6116e3e5c94223ac3",
+        "pageId": "8234:2"
+      },
+      {
+        "id": "8247:60",
+        "name": "Button",
+        "type": "COMPONENT_SET",
+        "key": "d17d1aba2545f2a96eff2760cee3f529f635c14a",
+        "pageId": "8247:2"
+      },
+      {
+        "id": "8249:85",
+        "name": "Button / Overview",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8247:2"
+      },
+      {
+        "id": "8360:15",
+        "name": "Icon Link",
+        "type": "COMPONENT_SET",
+        "key": "a754a2cd123c14fe0ce3c6c8e750b0d77691e5e8",
+        "pageId": "8359:2"
+      },
+      {
+        "id": "8360:6",
+        "name": "Link",
+        "type": "COMPONENT_SET",
+        "key": "5b46d97fb01d48c8905d562b18dd7a120776f423",
+        "pageId": "8359:2"
+      },
+      {
+        "id": "8371:3",
+        "name": "Field",
+        "type": "COMPONENT",
+        "key": "c28b4c6ef38e4ceb56479f7cd8d79d7c8fe41aaf",
+        "pageId": "8371:2"
+      },
+      {
+        "id": "8374:14",
+        "name": "TextInput",
+        "type": "COMPONENT_SET",
+        "key": "1bdf55cde6099e71a0d202bc5e7a1560523cb0d5",
+        "pageId": "8371:2"
+      },
+      {
+        "id": "8388:129",
+        "name": "SearchField",
+        "type": "COMPONENT_SET",
+        "key": "d371fdbddfba550d953a071bc304a6eda0dc991a",
+        "pageId": "8388:2"
+      },
+      {
+        "id": "8409:63",
+        "name": "Textarea",
+        "type": "COMPONENT_SET",
+        "key": "6bb60d65d5de2b5854f5f6c389ec10ffa49a2cf0",
+        "pageId": "8409:2"
+      },
+      {
+        "id": "8424:7",
+        "name": "Checkbox",
+        "type": "COMPONENT_SET",
+        "key": "dd648467689f5739d08e39e4758ae9d589a0d717",
+        "pageId": "8423:2"
+      },
+      {
+        "id": "8438:2",
+        "name": "Radio",
+        "type": "COMPONENT_SET",
+        "key": "ce1c0fc08a5db7fca09e939a3be680de9a7a9134",
+        "pageId": "8437:2"
+      },
+      {
+        "id": "8445:2",
+        "name": "Switch",
+        "type": "COMPONENT_SET",
+        "key": "e6e90dd47808c094592d42677b71baa1af4eb65b",
+        "pageId": "8444:2"
+      },
+      {
+        "id": "8459:111",
+        "name": "Select",
+        "type": "COMPONENT_SET",
+        "key": "c35d81e5bb29636ce18938099d0a59e2115d4d6f",
+        "pageId": "8458:2"
+      },
+      {
+        "id": "8497:231",
+        "name": "Combobox",
+        "type": "COMPONENT_SET",
+        "key": "93e7bda1cbf79a2a3de319ec21c78f3f2a86e328",
+        "pageId": "8497:3"
+      },
+      {
+        "id": "8535:33",
+        "name": "Tabs",
+        "type": "COMPONENT_SET",
+        "key": "a5b6e89ab6c7bf18ff70136df2292d7e455d8a49",
+        "pageId": "8534:2"
+      },
+      {
+        "id": "8544:52",
+        "name": "Breadcrumbs",
+        "type": "COMPONENT_SET",
+        "key": "ebdbbe4c525a70287c1e8dcc7442ce83149353d0",
+        "pageId": "8543:2"
+      },
+      {
+        "id": "8553:174",
+        "name": "Menu",
+        "type": "COMPONENT",
+        "key": "dfb377e01d82eb2b8be944d2f2fdeb2538f47114",
+        "pageId": "8553:2"
+      },
+      {
+        "id": "8560:11",
+        "name": "Dialog",
+        "type": "COMPONENT_SET",
+        "key": "5036673946c7df40300d8de63fa8ede7111b87e2",
+        "pageId": "8560:8"
+      },
+      {
+        "id": "8569:7",
+        "name": "AlertDialog",
+        "type": "COMPONENT_SET",
+        "key": "4e2df3e0eebcee5c6fea0d501a91f1950114ced5",
+        "pageId": "8569:2"
+      },
+      {
+        "id": "8574:3",
+        "name": "Popover",
+        "type": "COMPONENT",
+        "key": "79723270db5d64aa27cf23e850d5ca3b407b9943",
+        "pageId": "8574:2"
+      },
+      {
+        "id": "8580:5",
+        "name": "BottomSheet",
+        "type": "COMPONENT_SET",
+        "key": "9c88d0b9fc0f796166bae8c87fc05a5f69a9d168",
+        "pageId": "8580:2"
+      },
+      {
+        "id": "8659:3",
+        "name": "Spinner",
+        "type": "COMPONENT",
+        "key": "843af20992c280f87fb872f74a5e0769237d8fd1",
+        "pageId": "8659:2"
+      },
+      {
+        "id": "8710:50",
+        "name": "InlineMessage",
+        "type": "COMPONENT_SET",
+        "key": "ec3b1ff9e6447130f9ff5d9f9f62cb8ba1a4343c",
+        "pageId": "8709:2"
+      },
+      {
+        "id": "8738:432",
+        "name": "Icon Button / Overview",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8247:2"
+      },
+      {
+        "id": "8752:66",
+        "name": "EditableValue",
+        "type": "COMPONENT_SET",
+        "key": "3be2579f434c2af1d68c130a223f47f6735570a8",
+        "pageId": "8749:2"
+      },
+      {
+        "id": "8769:34",
+        "name": "InlineEdit",
+        "type": "COMPONENT_SET",
+        "key": "f1de04b19a9af993b3217a272199a2d48b4a648f",
+        "pageId": "8766:502"
+      },
+      {
+        "id": "8779:120",
+        "name": "NumberField",
+        "type": "COMPONENT_SET",
+        "key": "f36a7dc2a9c511a8cf0a06c666ce72d391a10bb1",
+        "pageId": "8777:543"
+      },
+      {
+        "id": "8798:3",
+        "name": "Tooltip",
+        "type": "COMPONENT",
+        "key": "15556bd51dc8d7f39e632e54ab27aa7634c24875",
+        "pageId": "8798:2"
+      },
+      {
+        "id": "8801:87",
+        "name": "Disclosure",
+        "type": "COMPONENT_SET",
+        "key": "bb28c47383702b9740c330c13149ae2d93c22087",
+        "pageId": "8801:2"
+      },
+      {
+        "id": "8815:178",
+        "name": "Card",
+        "type": "COMPONENT_SET",
+        "key": "cb63854fe3df8b83cb4486df06b872d5e9fce5fd",
+        "pageId": "8810:2"
+      },
+      {
+        "id": "8832:3",
+        "name": "List",
+        "type": "COMPONENT",
+        "key": "faa6a6004b8f0e76595700017afb1631dd04c572",
+        "pageId": "8832:2"
+      },
+      {
+        "id": "8837:133",
+        "name": "ListItem",
+        "type": "COMPONENT_SET",
+        "key": "a5bc8764f1dba07b0a495b655eeac84fe8bc0ed4",
+        "pageId": "8837:2"
+      },
+      {
+        "id": "8849:551",
+        "name": "KeyboardShortcut",
+        "type": "COMPONENT",
+        "key": "4244e7ed792d821c9c879cc2dafc1988294c73d7",
+        "pageId": "8849:550"
+      },
+      {
+        "id": "8874:2",
+        "name": "Table/Cell",
+        "type": "COMPONENT_SET",
+        "key": "1c6b3ca6b480fe821b5450d3c3c4ae21e308df26",
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8875:38",
+        "name": "Table/Row",
+        "type": "COMPONENT_SET",
+        "key": "de68bcb09162da3e4ac49d296c9669febb5827c5",
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8876:128",
+        "name": "Table",
+        "type": "COMPONENT_SET",
+        "key": "2f548f2c2644c642368f394146c794788e0bd63a",
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8886:222",
+        "name": "Table / T1+T2 catalogue",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8899:622",
+        "name": "Button / Loading sizes",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8247:2"
+      },
+      {
+        "id": "8917:211",
+        "name": "Avatar / Overview",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8917:2"
+      },
+      {
+        "id": "8917:51",
+        "name": "Avatar",
+        "type": "COMPONENT_SET",
+        "key": "8e943d44e9d1030b4443c363d9d83efdbf6705f8",
+        "pageId": "8917:2"
+      },
+      {
+        "id": "8919:11",
+        "name": "Tag",
+        "type": "COMPONENT_SET",
+        "key": "ef8773bd3075d033d5088856dda6b29a2c688511",
+        "pageId": "8919:2"
+      },
+      {
+        "id": "8919:12",
+        "name": "Tag / Overview",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8919:2"
+      },
+      {
+        "id": "8919:15214",
+        "name": "StatusBadge",
+        "type": "COMPONENT_SET",
+        "key": "02c5fd23acc063996c38ace3c2b2422241017a76",
+        "pageId": "8919:15133"
+      },
+      {
+        "id": "8919:15215",
+        "name": "StatusBadge / Overview",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8919:15133"
+      },
+      {
+        "id": "8921:117",
+        "name": "Chip / Selectable",
+        "type": "COMPONENT_SET",
+        "key": "e4a3a034c047aaa5ff0fe2375fa2c79f4799c90d",
+        "pageId": "8921:2"
+      },
+      {
+        "id": "8921:244",
+        "name": "Chip / Removable",
+        "type": "COMPONENT_SET",
+        "key": "f1909cb257de35fef3e19e78ac1e08c25b827b6e",
+        "pageId": "8921:2"
+      },
+      {
+        "id": "8921:257",
+        "name": "Chip / Overview",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8921:2"
+      },
+      {
+        "id": "8923:1818",
+        "name": "Table / T3 rich cells",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8940:2230",
+        "name": "Table / T4 + T5 \u00b7 toolbar and complete examples",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8940:2312",
+        "name": "FilterBar",
+        "type": "COMPONENT_SET",
+        "key": "a67979f67005f216ce9760aad4a41fc1f18f045b",
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:18213",
+        "name": "T5 \u00b7 Data / compact",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:18651",
+        "name": "T5 \u00b7 Data / comfortable",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:19084",
+        "name": "T5 \u00b7 loading",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:19224",
+        "name": "T5 \u00b7 empty",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:19360",
+        "name": "T5 \u00b7 error",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:19505",
+        "name": "T5 \u00b7 Long copy / constrained width",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:19937",
+        "name": "T5 \u00b7 Failed edit / retained draft",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:2311",
+        "name": "T4 \u00b7 Search, filters and sorting",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:2685",
+        "name": "T4 \u00b7 Applied filters",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:2996",
+        "name": "T4 \u00b7 Multiple sorts",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:3371",
+        "name": "T4 \u00b7 Search / no matches",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8941:3581",
+        "name": "T4 \u00b7 Narrow viewport",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8952:6420",
+        "name": "Table / More actions",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "8985:6",
+        "name": "ProgressBar / Examples",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8982:2"
+      },
+      {
+        "id": "8988:62",
+        "name": "ProgressBar",
+        "type": "COMPONENT_SET",
+        "key": "548feaf73586a9b69347770d323a28c294f9c1d7",
+        "pageId": "8982:2"
+      },
+      {
+        "id": "8996:49",
+        "name": "DescriptionList",
+        "type": "COMPONENT_SET",
+        "key": "a36d2f165278f25129abd6fba1439483856f780c",
+        "pageId": "8995:2"
+      },
+      {
+        "id": "8998:66",
+        "name": "DescriptionList / Examples",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8995:2"
+      },
+      {
+        "id": "9000:271",
+        "name": "DescriptionList / Value interaction examples",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8995:2"
+      },
+      {
+        "id": "9000:431",
+        "name": "InlineEdit / failed commit",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8995:2"
+      },
+      {
+        "id": "9009:103",
+        "name": "Alert",
+        "type": "COMPONENT_SET",
+        "key": "083681a3cf9e339743fcf370232df62f75f7dd41",
+        "pageId": "9008:2"
+      },
+      {
+        "id": "9012:199",
+        "name": "Alert \u00b7 narrow light",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9008:2"
+      },
+      {
+        "id": "9012:218",
+        "name": "Alert \u00b7 examples dark",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9008:2"
+      },
+      {
+        "id": "9012:35",
+        "name": "Alert \u00b7 examples",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9008:2"
+      },
+      {
+        "id": "9012:361",
+        "name": "Alert \u00b7 narrow dark",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9008:2"
+      },
+      {
+        "id": "9012:37",
+        "name": "Alert",
+        "type": "INSTANCE",
+        "key": null,
+        "pageId": "9008:2"
+      },
+      {
+        "id": "9020:5",
+        "name": "Skeleton",
+        "type": "COMPONENT_SET",
+        "key": "a85b603d3fbd5beead3d25c4144a8512cb343019",
+        "pageId": "9019:2"
+      },
+      {
+        "id": "9021:33",
+        "name": "Skeleton \u00b7 dark wide",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9019:2"
+      },
+      {
+        "id": "9021:5",
+        "name": "Skeleton \u00b7 light wide",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9019:2"
+      },
+      {
+        "id": "9021:61",
+        "name": "Skeleton \u00b7 light narrow",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9019:2"
+      },
+      {
+        "id": "9021:8",
+        "name": "Skeleton \u00b7 text",
+        "type": "INSTANCE",
+        "key": null,
+        "pageId": "9019:2"
+      },
+      {
+        "id": "9021:88",
+        "name": "Skeleton \u00b7 dark narrow",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9019:2"
+      },
+      {
+        "id": "9033:24",
+        "name": "StatePanel",
+        "type": "COMPONENT",
+        "key": "2d063c784c89e73b23215fe26b69ea9937a14bd9",
+        "pageId": "9027:2"
+      },
+      {
+        "id": "9034:110",
+        "name": "StatePanel / Dark \u00b7 SM \u00b7 PT long",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9027:2"
+      },
+      {
+        "id": "9034:22",
+        "name": "StatePanel / Documentation",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9027:2"
+      },
+      {
+        "id": "9034:29",
+        "name": "StatePanel / Light \u00b7 LG \u00b7 EN short",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9027:2"
+      },
+      {
+        "id": "9080:653",
+        "name": "Calendar / Date range picker",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9042:2"
+      },
+      {
+        "id": "9082:1311",
+        "name": "Desktop \u00b7 Compact",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9042:2"
+      },
+      {
+        "id": "9082:739",
+        "name": "Desktop \u00b7 Regular",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9042:2"
+      },
+      {
+        "id": "9084:1316",
+        "name": "Mobile \u00b7 calendar",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9042:2"
+      },
+      {
+        "id": "9084:1584",
+        "name": "Mobile \u00b7 presets",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9042:2"
+      },
+      {
+        "id": "9084:1825",
+        "name": "Mobile \u00b7 jump",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9042:2"
+      },
+      {
+        "id": "9084:2587",
+        "name": "Mobile \u00b7 calendar \u00b7 dark",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9042:2"
+      },
+      {
+        "id": "9149:23463",
+        "name": "ValuePicker",
+        "type": "COMPONENT_SET",
+        "key": "7754594a57ed146ed54f0f0da09c7fede8cc325e",
+        "pageId": "9149:2"
+      },
+      {
+        "id": "9167:83",
+        "name": "AccountTrigger",
+        "type": "COMPONENT_SET",
+        "key": "f3575dc124b881f92f49e5893b481e8d3cc5831e",
+        "pageId": "9167:2"
+      },
+      {
+        "id": "9181:127",
+        "name": "InlineTrigger",
+        "type": "COMPONENT_SET",
+        "key": "d164db4f9cf64a28cff28f3c0ea916e2d866f916",
+        "pageId": "9181:2"
+      },
+      {
+        "id": "9228:418",
+        "name": "CardHeader",
+        "type": "COMPONENT_SET",
+        "key": "d0aef14bf91a0748dd6fc154bc13cea8d5cff0cc",
+        "pageId": "8810:2"
+      },
+      {
+        "id": "9228:446",
+        "name": "CardHeader / Overview",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8810:2"
+      },
+      {
+        "id": "9245:14",
+        "name": "RangeSlider",
+        "type": "COMPONENT_SET",
+        "key": "fba837c564cb1653c922ab0f7052de887c40a273",
+        "pageId": "9245:2"
+      },
+      {
+        "id": "9300:26507",
+        "name": "NavigationSheet",
+        "type": "COMPONENT_SET",
+        "key": "e6012784d07a34f2bf6370aafae54249b770b707",
+        "pageId": "9300:26504"
+      },
+      {
+        "id": "9315:300",
+        "name": "EditableValue / Prefix mapping",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8749:2"
+      },
+      {
+        "id": "9316:909",
+        "name": "Dialog / Presentation mapping",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8560:8"
+      },
+      {
+        "id": "9451:71",
+        "name": "SignInPrompt",
+        "type": "COMPONENT_SET",
+        "key": "c950c60c5ac22001e1504d20379a63d7b9348b17",
+        "pageId": "9450:2"
+      },
+      {
+        "id": "9475:3",
+        "name": "WeekdaySelector",
+        "type": "COMPONENT",
+        "key": "76e8747ce41f08ccb9b5f79be822d77c0c46008f",
+        "pageId": "9475:2"
+      },
+      {
+        "id": "9477:23",
+        "name": "WeekdaySelector \u00b7 Examples",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "9475:2"
+      },
+      {
+        "id": "9534:15",
+        "name": "Size=regular, Reflow=inline",
+        "type": "COMPONENT",
+        "key": "e53cce4d309ebc669c25f2c751a1e5498009302a",
+        "pageId": "9534:14"
+      },
+      {
+        "id": "9547:17",
+        "name": "ServiceSwitcher",
+        "type": "COMPONENT_SET",
+        "key": "b25a899e4bfcc7dc84cdb768826a167a69edf454",
+        "pageId": "9547:2"
+      },
+      {
+        "id": "9599:7606",
+        "name": "Table/HeaderContent",
+        "type": "COMPONENT_SET",
+        "key": "a578720f5ad42cce38647a363e200f40deb5367b",
+        "pageId": "8872:2"
+      },
+      {
+        "id": "9626:261",
+        "name": "AppShell",
+        "type": "COMPONENT_SET",
+        "key": "134f50dc84567b009dcfa5c7f8102f8a93cd21a1",
+        "pageId": "9626:19"
+      },
+      {
+        "id": "9648:483",
+        "name": "Table / Interactions and filters",
+        "type": "FRAME",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "9665:1472",
+        "name": "FilterTrigger \u00b7 Needs update editor",
+        "type": "INSTANCE",
+        "key": null,
+        "pageId": "8872:2"
+      },
+      {
+        "id": "9729:1274",
+        "name": "TimePicker",
+        "type": "COMPONENT_SET",
+        "key": "d5c9355b1ec1d1df45749734a4f320439b955d61",
+        "pageId": "9729:2"
+      }
+    ],
+    "newSemanticAliases": [
+      {
+        "id": "VariableID:13352:1358",
+        "name": "Media/Dot size",
+        "key": "a29e842315c2782ab78ebf96db7e52c63b0ec21c",
+        "type": "FLOAT",
+        "codeSyntax": {
+          "WEB": "var(--media-dot-size)"
+        },
+        "collectionId": "VariableCollectionId:2223:77",
+        "values": {
+          "2223:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4641:6472"
+          }
+        },
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      {
+        "id": "VariableID:13352:1359",
+        "name": "Media/Live dot size",
+        "key": "e0b42109eaa600c48498e331b093fbcf86d0c0bc",
+        "type": "FLOAT",
+        "codeSyntax": {
+          "WEB": "var(--media-live-dot-size)"
+        },
+        "collectionId": "VariableCollectionId:2223:77",
+        "values": {
+          "2223:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4641:6479"
+          }
+        },
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    ],
+    "textInputFollowup": {
+      "masterNodeId": "8374:14",
+      "softDisabledNodeId": "11219:2755",
+      "tokenId": "VariableID:7764:7604",
+      "alpha": 0.04,
+      "actualColorModes": [
+        "light",
+        "dark",
+        "neutral-light",
+        "neutral-dark"
+      ],
+      "comparisonCases": 12,
+      "allPass": true,
+      "variantCount": 26,
+      "pairedRows": 13,
+      "columnX": [
+        20,
+        380
+      ],
+      "firstRowY": 20,
+      "rowPitch": 68,
+      "setSize": [
+        720,
+        884
+      ],
+      "defaultVariantNodeId": "8374:2",
+      "keysNamesPropertiesPreserved": true,
+      "disabledBorderAndTextPreserved": true,
+      "tokenValuesUnchanged": true,
+      "evidence": "work/hds-136/textinput-four-mode-proof.json; textinput-fix-receipt.json"
+    },
+    "publicCleanup": {
+      "removedInternalBoardNodeId": "13357:84",
+      "boardHadCanonicalMasters": false,
+      "canonicalCounterpartsPreserved": 16,
+      "retainedInstructionsRootIds": [
+        "13251:10",
+        "13251:256",
+        "13252:105"
+      ],
+      "publicInstructionsTextsChecked": 35,
+      "componentDescriptionsChecked": 80,
+      "typographyDescriptionsChecked": 25,
+      "internalTaskLabelsRemaining": 0,
+      "componentStoryLinksRetainedAndResolved": 88,
+      "snapshotNodes": 258,
+      "snapshotUnsupportedFields": 0,
+      "snapshotTextSegmentLimits": 0,
+      "rollbackLimit": "Canonical master IDs/keys are retained. MCP cannot assign deleted disposable scene IDs; the archived property/style/override snapshot supports editable reconstruction with new specimen IDs, not a whole-file revert.",
+      "evidence": "work/hds-136/designer-review/public-file-recheck.md \u2014 PASS; public-cleanup-final-readback.json",
+      "reconstructionPerformed": false,
+      "removedDisposableNodes": 258,
+      "replacementSceneIdsCreated": 0,
+      "nodeDispositionEvidence": "work/hds-136/internal-board-node-disposition.json \u2014 removed old IDs map to null; no canonical IDs removed"
+    },
+    "propertyCorrespondence": {
+      "publicSymbolLinks": 82,
+      "directPropertyMappings": 150,
+      "slotMappings": 46,
+      "intentionalProperties": 162,
+      "mappedContentFieldsCorrected": 26,
+      "remainingDerivedContentFields": 6,
+      "publicTypesOwner": "FRONTEND",
+      "nativeCorrespondenceOwner": "DESIGN SYSTEM INTEGRATION",
+      "representation": "Existing prop string schema; typed dot/index paths identify actual nested public union/readonly-array content. Native identity/static acceptance does not imply full prop or behavioral parity.",
+      "evidence": "work/hds-136/content-property-correction-receipt.json; FRONTEND-owned final existing structural join"
+    }
+  }
 }

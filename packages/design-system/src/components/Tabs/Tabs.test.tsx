@@ -35,3 +35,13 @@ describe("Tabs public contract", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 });
+
+
+it("retains visible formatted counts and caller count context in computed tab names", () => {
+  const { rerender } = render(<Tabs items={[{id:"count",label:"Activity",count:{display:"1,248",label:"1,248 items"},content:"Panel"}]} value="count" onValueChange={vi.fn()} label="Sections" />);
+  expect(screen.getByRole("tab", {name:"Activity 1,248 items",exact:true})).toBeTruthy();
+  rerender(<Tabs items={[{id:"count",label:"Activity",count:{display:"1.2k",label:"1,248 items"},content:"Panel"}]} value="count" onValueChange={vi.fn()} label="Sections" />);
+  expect(screen.getByRole("tab", {name:"Activity 1.2k (1,248 items)",exact:true})).toBeTruthy();
+  rerender(<Tabs items={[{id:"count",label:"Arquivos",count:{display:"0",label:"0 itens"},content:"Painel"}]} value="count" onValueChange={vi.fn()} label="Seções" />);
+  expect(screen.getByRole("tab", {name:"Arquivos 0 itens",exact:true})).toBeTruthy();
+});

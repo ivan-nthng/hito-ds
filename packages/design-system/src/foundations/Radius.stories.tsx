@@ -16,7 +16,6 @@ import {
   intrinsicRoundRadius,
   responsiveLayoutOuterRadius,
   resolveConcentricInnerRadius,
-  resolveConcentricOuterRadius,
 } from "@hito-ds/react/tokens/semantic-radii";
 import { expect, userEvent, within, waitFor } from "storybook/test";
 import { Text } from "../components/Text/Text";
@@ -161,7 +160,7 @@ export const UI: Story = {
     >
       <FoundationStorySection
         description="Controls share the XS–XL semantic radius scale: 4, 4, 6, 8 and 12. Radius changes do not change control height or typography."
-        title="Corners"
+        title="Fixed XS–XL roles"
       >
         <div className={styles.uiGrid}>
           {fixedUiRadii.map((role) => {
@@ -180,7 +179,7 @@ export const UI: Story = {
                   <Text variant="ui-md">{uiExamples[size]}</Text>
                 </div>
                 <div className={styles.radiusIdentity}>
-                  <Text variant="technical-sm">Control/{size.toUpperCase()}</Text>
+                  <Text variant="technical-sm">{role.id}</Text>
                   <Text className={styles.secondary} variant="body-sm">
                     {role.resolvedSourcePx}px · {role.referenceId}
                   </Text>
@@ -203,7 +202,7 @@ export const UI: Story = {
 export const UiControlGeometry: Story = {
   tags: ["context-matrix", "!dev", "!autodocs"],
   parameters: { controls: { disable: true } },
-  render: () => <FoundationStoryPage title="Buttons and inputs" description="Radius/Base follows control size; control heights and typography stay unchanged.">
+  render: () => <FoundationStoryPage title="Buttons and inputs" description="Shared UI radius roles; control heights and typography stay unchanged.">
     <div className={styles.scaleContent}>
       {controlSizes.map(size => <section className={styles.scaleContent} data-control-radius={size} key={size}>
         <Text variant="label-sm">{size.toUpperCase()}</Text>
@@ -261,7 +260,7 @@ export const Layout: Story = {
                 style={getRadiusStyle(role.cssVariable)}
               />
               <div className={styles.radiusIdentity}>
-                <Text variant="technical-sm">Radius/Fixed {role.id.split("/").at(-1)?.toUpperCase()}</Text>
+                <Text variant="technical-sm">{role.id}</Text>
                 <Text className={styles.secondary} variant="body-sm">
                   {role.resolvedSourcePx}px · {role.referenceId}
                 </Text>
@@ -273,7 +272,7 @@ export const Layout: Story = {
 
       <FoundationStorySection
         description="Only a container explicitly using radius/layout/responsive/outer changes with layout mode. Fixed cards and UI controls do not inherit this behavior."
-        title="Radius/Outer"
+        title="Responsive outer · opt-in"
         token={responsiveLayoutOuterRadius.id}
       >
         <div className={styles.responsiveGrid}>
@@ -313,21 +312,22 @@ export const Layout: Story = {
 export const Nesting: Story = {
   render: () => (
     <FoundationStoryPage
-      description="A panel around a known row selects the next admitted outer radius above row plus inset. A Surface or Card with a fixed outer radius resolves its inner surface in the opposite direction."
+      description="A panel around a known row adds the unchanged inset to the scaled inner radius. A Surface or Card with a fixed outer radius resolves its inner surface in the opposite direction."
       title="Nested radius"
       width="wide"
     >
       <FoundationStorySection
-        description="The selected outer radius comes from the admitted token set, not a fixed added pixel amount. Menu, Select and Combobox share these SelectionPanel aliases."
+        description="Menu, Select and Combobox share these SelectionPanel aliases: the inner radius scales while the spacing inset stays unchanged."
         title="Panel around ListItem"
       >
         <div className={styles.panelNestingGrid}>
           {(["sm", "md", "lg"] as const).map((size) => {
             const insetId = size === "sm" ? "space/1" : size === "md" ? "space/1.5" : "space/2";
-            const resolved = resolveConcentricOuterRadius({ innerRadiusId: `radius/ui/${size}`, insetSpacingId: insetId });
+            const innerPx = size === "sm" ? 4 : size === "md" ? 6 : 8;
+            const insetPx = referenceSpacingById[insetId].sourcePx;
             return <div className={styles.panelNestingExample} key={size} data-panel-nesting={size}>
               <Text variant="label-sm">{size.toUpperCase()}</Text>
-              <Text variant="technical-sm">{resolved.strictSourcePx}px strict → {resolved.outerReferenceId} ({resolved.resolvedOuterSourcePx}px)</Text>
+              <Text variant="technical-sm">{innerPx}px × scale + {insetPx}px inset</Text>
               <div className={styles.panelNestingOuter} data-size={size}>
                 <div className={styles.panelNestingInner} />
               </div>
@@ -409,15 +409,17 @@ export const Nesting: Story = {
     </FoundationStoryPage>
   ),
   play: async ({ canvasElement }) => {
-    for (const [size, outer, inset, inner] of [["sm", 10, 4, 4], ["md", 16, 6, 6], ["lg", 20, 8, 8]] as const) {
+    const rootRatio = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+    const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--radius-scale"));
+    for (const [size, inset, inner] of [["sm", 4, 4], ["md", 6, 6], ["lg", 8, 8]] as const) {
       const example = canvasElement.querySelector<HTMLElement>(`[data-panel-nesting="${size}"]`);
       const panel = example?.querySelector<HTMLElement>(`.${styles.panelNestingOuter}`);
       const row = example?.querySelector<HTMLElement>(`.${styles.panelNestingInner}`);
       await expect(panel).not.toBeNull();
       await expect(row).not.toBeNull();
-      await expect(parseFloat(getComputedStyle(panel!).borderTopLeftRadius)).toBe(outer);
-      await expect(parseFloat(getComputedStyle(panel!).paddingTop)).toBe(inset);
-      await expect(parseFloat(getComputedStyle(row!).borderTopLeftRadius)).toBe(inner);
+      await expect(parseFloat(getComputedStyle(panel!).borderTopLeftRadius)).toBe((inner * scale + inset) * rootRatio);
+      await expect(parseFloat(getComputedStyle(panel!).paddingTop)).toBe(inset * rootRatio);
+      await expect(parseFloat(getComputedStyle(row!).borderTopLeftRadius)).toBe(inner * scale * rootRatio);
     }
     await expect(
       canvasElement.querySelectorAll("[data-corner-comparison]"),
@@ -430,7 +432,7 @@ export const Nesting: Story = {
 
 export const IntrinsicShape: Story = {
   render: () => <FoundationStoryPage title="Intrinsic round shape" description="Radio, its dot, indeterminate marks and loading rings use this role independently of control size.">
-    <FoundationStorySection title="Shape/Round" token={intrinsicRoundRadius.id}>
+    <FoundationStorySection title={intrinsicRoundRadius.id}>
       <div className={styles.uiSample} style={getRadiusStyle(intrinsicRoundRadius.cssVariable)}>
         <Text variant="ui-md">Round</Text>
       </div>
@@ -593,17 +595,17 @@ export const ScaleGeometry: StoryObj<{ scale: number }> = {
             const panel = list.closest("[data-presentation]")!;
             const row = within(list).getAllByRole("option")[0];
             const insetSpacingId = size === "SM" ? "space/1" : size === "MD" ? "space/1.5" : "space/2";
-            // Runtime scale multiplies the configured token; it cannot reselect a discrete candidate.
-            const compensated = resolveConcentricOuterRadius({
-              innerRadiusId: `radius/ui/${size.toLowerCase()}`,
-              insetSpacingId,
-            });
+            // The inner radius scales; inset/rem spacing does not scale with radius.
+            const innerSourcePx = size === "SM" ? 4 : size === "MD" ? 6 : 8;
+            const insetSourcePx = referenceSpacingById[insetSpacingId].sourcePx;
             await waitFor(() => expect(parseFloat(getComputedStyle(panel).borderTopLeftRadius)).toBeCloseTo(
-              compensated.resolvedOuterSourcePx * scale * rootRatio, 4));
-            await expect(parseFloat(getComputedStyle(panel).borderTopLeftRadius)).toBeGreaterThan(
+              (innerSourcePx * scale + insetSourcePx) * rootRatio, 4));
+            await expect(parseFloat(getComputedStyle(row).borderTopLeftRadius)).toBeCloseTo(innerSourcePx * scale * rootRatio, 4);
+            await expect(parseFloat(getComputedStyle(panel).paddingTop)).toBeCloseTo(insetSourcePx * rootRatio, 4);
+            await expect(parseFloat(getComputedStyle(panel).borderTopLeftRadius)).toBeCloseTo(
               parseFloat(getComputedStyle(row).borderTopLeftRadius) +
               parseFloat(getComputedStyle(panel).paddingTop) +
-              parseFloat(getComputedStyle(panel).borderTopWidth));
+              parseFloat(getComputedStyle(panel).borderTopWidth), 4);
             await userEvent.keyboard("{Escape}");
             await waitFor(() => expect(canvas.queryByRole("listbox")).toBeNull());
           }

@@ -1,11 +1,13 @@
+import { Tooltip } from "./Tooltip";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 import { FoundationStoryPage } from "../../foundations/FoundationStoryLayout";
 import { TooltipExample, tooltipCopy, type TooltipStoryArgs } from "./Tooltip.example.story";
 
 const meta = {
+  subcomponents: { Tooltip },
   id: "overlays-tooltip", title: "Components/Overlays/Tooltip", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["copy", "anchor"] } },
+  parameters: { figma: {"label":"Tooltip in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8798-3"}, layout: "fullscreen", controls: { include: ["copy", "anchor"] } },
   args: { copy: "short", anchor: "start" },
   argTypes: {
     copy: { control: "inline-radio", options: ["short", "long"] },
@@ -40,10 +42,7 @@ function geometry(panel: HTMLElement) {
 export const Playground: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: {
-      label: "Tooltip in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8798-3",
-    },
+    figma: {"label":"Tooltip in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8798-3"},
   },
 };
 export const FocusAndEscape: Story = {

@@ -26,7 +26,7 @@ function Updating({
     <CompoundRangeField {...props} value={value} onValueChange={setValue} />
   );
 }
-const meta = {
+const meta = { parameters: { figma: {"label":"CompoundRangeField in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13355-1418"} },
   id: "forms-compound-range-field",
   title: "Components/Forms/CompoundRangeField",
   component: CompoundRangeField,

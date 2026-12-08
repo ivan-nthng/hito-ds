@@ -21,7 +21,24 @@
   .heading { display: grid; flex: 1; min-inline-size: 0; gap: var(--ui-space-xs); overflow-wrap: anywhere; }
   .titleRow { display: flex; align-items: center; gap: var(--ui-space-sm); min-inline-size: 0; }
   .description { color: var(--color-text-secondary); }
+  @media (forced-colors: none) {
+    .root[data-hito-owned-tint-paint="dialog"] {
+      background: var(--hito-owned-tint-background, var(--color-surface-overlay));
+    }
+    .header[data-hito-owned-tint-paint="header"] .description {
+      color: var(--hito-owned-tint-secondary, var(--color-text-secondary));
+    }
+  }
   .close { flex: none; }
+  /* Align the title's first line with the close icon, without moving its hit target
+     into the dialog clip. The heading may wrap; its full height is not the anchor. */
+  .root[data-presentation="center"] > .header { --dialog-close-height: var(--ui-control-height-sm); }
+  .root[data-presentation="center"] > .header:has(> .close[data-size="md"]) { --dialog-close-height: var(--ui-control-height-md); }
+  .root[data-presentation="center"] > .header:has(> .close[data-size="lg"]) { --dialog-close-height: var(--ui-control-height-lg); }
+  .root[data-presentation="center"] > .header:has(> .close[data-size="xl"]) { --dialog-close-height: var(--ui-control-height-xl); }
+  .root[data-presentation="center"] > .header:has(> .close) > .heading {
+    padding-block-start: max(0px, calc((var(--dialog-close-height) - var(--type-heading-sm-font-size) * var(--type-heading-sm-line-height)) / 2));
+  }
   .body { min-block-size: 0; overflow: auto; overscroll-behavior: contain; padding: var(--dialog-inset); }
   .footer { display: flex; flex: none; justify-content: end; flex-wrap: nowrap; gap: var(--ui-space-sm); padding: 0 var(--dialog-inset) var(--dialog-inset); }
   .footer > button { flex: none; white-space: nowrap; }

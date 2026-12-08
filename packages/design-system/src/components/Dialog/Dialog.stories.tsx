@@ -11,7 +11,7 @@ import { PanelExample } from "./Dialog.panel.story";
 
 const meta = {
   id: "overlays-dialog", title: "Components/Overlays/Dialog", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["scenario", "dismissOnBackdrop"] } },
+  parameters: { figma: {"label":"Dialog in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8560-11"}, layout: "fullscreen", controls: { include: ["scenario", "dismissOnBackdrop"] } },
   args: { scenario: "form", dismissOnBackdrop: false },
   argTypes: {
     scenario: { control: "inline-radio", options: ["form", "long-content"], description: "Caller-owned form or structured reading content. Fields and footer actions use MD; Close stays SM." },
@@ -24,7 +24,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const SidePanel: Story = {
-  parameters: { figma: { label: "Dialog side panel in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9316-909" } },
+  parameters: { figma: {"label":"Dialog in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8560-11"} },
   tags: ["context-matrix"],
   render: () => <PanelExample />,
   play: async ({ canvasElement }) => {
@@ -121,7 +121,7 @@ export const Playground: Story = {
   parameters: {
     figma: {
       label: "Dialog in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8560-11",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8560-11",
     },
   },
   tags: ["context-matrix"],

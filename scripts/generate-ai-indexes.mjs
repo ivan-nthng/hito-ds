@@ -1,0 +1,144 @@
+import ts from 'typescript';
+import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';
+import {readFile,readdir,mkdir,writeFile,lstat} from 'node:fs/promises';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
+const project=path.resolve(fileURLToPath(new URL('../',import.meta.url))),hash=b=>createHash('sha256').update(b).digest('hex');
+const slash=p=>p.split(path.sep).join('/');
+async function files(dir,filter=()=>true){const out=[];for(const n of (await readdir(dir)).sort()){const p=path.join(dir,n),s=await lstat(p);if(s.isSymbolicLink())throw Error('Symlink source unsupported');if(s.isDirectory()){if(n!=='node_modules')out.push(...await files(p,filter))}else if(filter(p))out.push(p)}return out}
+function source(root,node){const file=node.getSourceFile();return {file:slash(path.relative(root,file.fileName)),line:file.getLineAndCharacterOfPosition(node.getStart()).line+1}}
+function literalProperty(object,name){if(!object)return;const p=object.properties?.find(p=>p.name?.getText().replace(/['"]/g,'')===name);return p&&ts.isPropertyAssignment(p)?p.initializer:undefined}
+function unwrap(n){while(n&&(ts.isSatisfiesExpression(n)||ts.isAsExpression(n)||ts.isParenthesizedExpression(n)))n=n.expression;return n}
+function text(n){return n&&ts.isStringLiteralLike(n)?n.text:undefined}
+export async function buildIndexes(root=project){
+ const pkgPath=path.join(root,'packages/design-system/package.json'),pkg=JSON.parse(await readFile(pkgPath));
+ const publicRoots=Object.entries(pkg.exports).filter(([,v])=>typeof v==='string'&&v.startsWith('./src/')&&/\.tsx?$/.test(v)).map(([key,v])=>({import:pkg.name+(key==='.'?'':key.slice(1)),file:path.resolve(path.dirname(pkgPath),v)}));
+ if(!publicRoots.length)throw Error('Missing source public export roots');
+ for(const p of publicRoots)await readFile(p.file);
+ const program=ts.createProgram(publicRoots.map(p=>p.file),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,jsx:ts.JsxEmit.ReactJSX,allowJs:true,strict:true,skipLibCheck:true,noEmit:true}),checker=program.getTypeChecker(),entries=new Map(),publicSymbols=new Map(),inputs=new Set([pkgPath,fileURLToPath(import.meta.url)]);
+ for(const file of program.getSourceFiles())if(path.resolve(file.fileName).startsWith(path.join(root,'packages/design-system/src')+path.sep))inputs.add(path.resolve(file.fileName));
+ const reactFile=program.getSourceFiles().find(file=>/[/\\]@types[/\\]react[/\\]index\.d\.ts$/.test(file.fileName)),reactModule=reactFile&&checker.getSymbolAtLocation(reactFile),reactNodeSymbol=reactModule&&checker.getExportsOfModule(reactModule).find(symbol=>symbol.name==='ReactNode'),reactNodeType=reactNodeSymbol&&checker.getDeclaredTypeOfSymbol(reactNodeSymbol.flags&ts.SymbolFlags.Alias?checker.getAliasedSymbol(reactNodeSymbol):reactNodeSymbol);
+ if(reactFile&&!reactNodeType)throw Error('Unresolved public ReactNode type');
+ const rendersNode=type=>reactNodeType?checker.isTypeAssignableTo(type,reactNodeType):!!(type.flags&(ts.TypeFlags.StringLike|ts.TypeFlags.NumberLike|ts.TypeFlags.BooleanLike|ts.TypeFlags.Null|ts.TypeFlags.Undefined|ts.TypeFlags.Never));
+ for(const p of publicRoots){const sf=program.getSourceFile(p.file),module=sf&&checker.getSymbolAtLocation(sf);if(!module)throw Error('Unresolved public root');for(const symbol of checker.getExportsOfModule(module)){
+  const resolved=symbol.flags&ts.SymbolFlags.Alias?checker.getAliasedSymbol(symbol):symbol,decl=resolved.declarations?.[0];if(!decl)throw Error('Missing public declaration '+symbol.name);
+  const loc=source(root,decl);if(!loc.file.startsWith('packages/design-system/src/'))throw Error('External public declaration '+symbol.name);
+  const kind=resolved.flags&ts.SymbolFlags.Value?(ts.isFunctionDeclaration(decl)?'function':ts.isClassDeclaration(decl)?'class':'value'):'type',key=symbol.name+'|'+loc.file;
+  const actualType=checker.getTypeOfSymbolAtLocation(resolved,decl),calls=checker.getSignaturesOfType(actualType,ts.SignatureKind.Call),callable=calls.length>0,component=kind!=='type'&&/^[A-Z][a-zA-Z0-9]*$/.test(symbol.name)&&calls.some(call=>rendersNode(call.getReturnType())),family=loc.file.match(/src\/(components|patterns)\/([^/]+)\//);
+  publicSymbols.set(p.import+'|'+symbol.name,{name:symbol.name,import:p.import,source:loc.file,component,type:kind==='type'?checker.getDeclaredTypeOfSymbol(resolved):actualType,props:calls.map(call=>{const param=call.parameters[0];return param?checker.getTypeOfSymbolAtLocation(param,decl):null}).filter(Boolean),returnTypes:calls.map(call=>checker.typeToString(call.getReturnType()))});
+  if(!entries.has(key))entries.set(key,{name:symbol.name,kind,role:component?'component':kind==='type'?'type':callable?'utility':'constant',componentFamily:component&&family?family[1]+'/'+family[2]:null,imports:[],source:loc,typeReference:kind==='type'?loc:null,examples:[]});entries.get(key).imports.push(p.import);
+ }}
+ const storyFiles=[...await files(path.join(root,'packages/design-system/src'),p=>/\.stories\.tsx$/.test(p)),...await files(path.join(root,'apps/storybook/src'),p=>/\.stories\.tsx$/.test(p))];
+ for(const filename of storyFiles){inputs.add(filename);const sf=ts.createSourceFile(filename,await readFile(filename,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),imports=new Map();let meta;
+  for(const st of sf.statements){if(ts.isImportDeclaration(st)&&st.importClause){const target=ts.resolveModuleName(st.moduleSpecifier.text,filename,program.getCompilerOptions(),ts.sys).resolvedModule?.resolvedFileName;if(target){for(const e of st.importClause.namedBindings?.elements||[])imports.set(e.name.text,{file:slash(path.relative(root,target)),name:e.propertyName?.text||e.name.text});}}if(ts.isVariableStatement(st))for(const d of st.declarationList.declarations)if(d.name.getText()==='meta')meta=unwrap(d.initializer);}
+  const jsxReferences=[];const visit=n=>{if((ts.isJsxOpeningElement(n)||ts.isJsxSelfClosingElement(n))&&ts.isIdentifier(n.tagName))jsxReferences.push(n.tagName);ts.forEachChild(n,visit)};visit(sf);
+  const component=literalProperty(meta,'component'),subcomponents=unwrap(literalProperty(meta,'subcomponents')),references=[component,...jsxReferences,...(subcomponents?.properties||[]).map(p=>ts.isShorthandPropertyAssignment(p)?p.name:ts.isPropertyAssignment(p)?p.initializer:undefined)].filter(Boolean),bindings=references.map(n=>imports.get(n.getText())).filter(Boolean);if(!bindings.length)continue;
+  const storyExports=sf.statements.filter(st=>ts.isVariableStatement(st)&&st.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword)).flatMap(st=>st.declarationList.declarations.map(d=>d.name.getText())).sort();
+  for(const entry of entries.values())if(entry.kind!=='type'&&bindings.some(binding=>entry.source.file===binding.file&&entry.name===binding.name)){const example={...source(root,sf),exports:storyExports};for(const key of ['id','title']){const v=text(literalProperty(meta,key));if(v)example[key]=v;}entry.examples.push(example)}
+ }
+ const tokenDir=path.join(root,'packages/design-system/tokens');for(const p of await files(tokenDir,p=>/\.(mjs|ts)$/.test(p)))inputs.add(p);
+ const registry=path.join(tokenDir,'registry.mjs');await readFile(registry);
+ // Fresh process prevents stale ESM transitive caches after fixture/source mutations.
+ const worker=`const {tokenRegistry:r}=await import(${JSON.stringify(pathToFileURL(registry).href)});console.log(JSON.stringify({schema:r.schemaVersion,entries:r.entries.map(e=>({id:e.id,layer:e.layer,domain:e.domain,type:e.definition.type||e.tokenType,aliases:e.aliasIds,modes:Object.keys(e.definition.modes||{}).sort(),cssVariables:e.declaredCssVariables,lifecycle:e.lifecycle})),policies:Object.keys(r.policies).sort()}));`;
+ const actual=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',worker],{encoding:'utf8',maxBuffer:4*1024*1024}));
+ const adapterPath=path.join(root,'packages/design-system/src/tokens.css'),adapter=await readFile(adapterPath,'utf8');inputs.add(adapterPath);for(const entry of actual.entries)for(const variable of entry.cssVariables)if(!/^--[a-z0-9-]+$/.test(variable)||!new RegExp(variable+'\\s*:').test(adapter))throw Error('Missing CSS variable reference '+variable);
+ const ids=new Set(actual.entries.map(e=>e.id));if(ids.size!==actual.entries.length)throw Error('Duplicate token ID');for(const e of actual.entries)if(!e.id||!e.layer||!e.domain||!e.type||!e.lifecycle||e.aliases.some(a=>!ids.has(a)))throw Error('Invalid token/alias reference '+e.id);
+ const registrySource={file:'packages/design-system/tokens/registry.mjs',symbol:'tokenRegistry'},policySource={file:registrySource.file,symbol:'registryPolicies'};
+ const rows=actual.entries.map(e=>({...e,source:registrySource,policyReference:policySource})).sort((a,b)=>a.id.localeCompare(b.id,'en'));
+ const fingerprints=[];for(const p of [...inputs].sort()){const rel=slash(path.relative(root,p));fingerprints.push({path:rel.startsWith('../')?'scripts/generate-ai-indexes.mjs':rel,sha256:hash(await readFile(p))})}
+ const meta={schema:'hito-ai-navigation/1',scope:'declared-source-tree',package:{name:pkg.name,declaredVersion:pkg.version},inputFingerprint:hash(JSON.stringify({typescript:ts.version,inputs:fingerprints})),sourceLocationMeaning:'Repository source references, not installed-package file paths. Distribution refresh/version parity is separate.'};
+ const result={components:{...meta,coverage:'All symbols from source-backed public React export roots; kinds are declaration categories, not inferred capabilities.',entries:[...entries.values()].map(e=>({...e,imports:[...new Set(e.imports)].sort(),examples:e.examples.sort((a,b)=>a.file.localeCompare(b.file))})).sort((a,b)=>a.name.localeCompare(b.name,'en'))},tokens:{...meta,registrySchemaVersion:actual.schema,policySource,availablePolicies:actual.policies,entries:rows}};
+ Object.defineProperty(result,'publicModel',{value:{symbols:publicSymbols,checker}});return result;
+}
+export async function validateReferences(root,indexes){
+ for(const index of Object.values(indexes))for(const e of index.entries){
+  const references=[...[e.source,e.typeReference,e.policyReference].filter(Boolean).map(ref=>({ref,example:false})),...(e.examples||[]).map(ref=>({ref,example:true}))];
+  for(const {ref,example}of references){const owned=/^packages\/design-system\/(src|tokens)\//.test(ref.file),story=example&&/^apps\/storybook\/src\/.+\.stories\.tsx$/.test(ref.file);if((!owned&&!story)||ref.file.includes('..'))throw Error('Invalid public source reference');const content=await readFile(path.join(root,ref.file),'utf8');if(ref.line&&ref.line>content.split('\n').length)throw Error('Invalid source line');if(ref.symbol&&!content.includes(ref.symbol))throw Error('Missing source symbol')}
+ }
+}
+export async function validateGuide(root,indexes) {
+ const guide=await readFile(path.join(root,'docs/ai.md'),'utf8');
+ const allowed=['figma/components.json','figma/mapping.json','examples/consumer-storybook/README.md','README.md','docs/ai.md','docs/ai/components.json','docs/ai/tokens.json','docs/installation.md','docs/figma-and-code.md','docs/verification.md'];
+ for(const match of guide.matchAll(/\]\(([^)]+)\)/g)){
+  const target=match[1];if(/^https?:/.test(target)){if(!['www.figma.com','www.hitocajon.com','github.com'].includes(new URL(target).hostname))throw Error('Unapproved external guide resource');continue;}
+  const [file,anchor]=target.split('#'),absolute=path.resolve(root,'docs',file),rel=slash(path.relative(root,absolute));
+  if(!allowed.includes(rel)&&!/^packages\/design-system\/(src|tokens)\//.test(rel))throw Error('Nonpublic guide reference '+target);
+  const generatedName=rel.match(/^docs\/ai\/(components|tokens)\.json$/)?.[1];const content=generatedName?JSON.stringify(indexes[generatedName]):await readFile(absolute,'utf8');if(anchor){const headings=[...content.matchAll(/^#+ (.+)$/gm)].map(m=>m[1].toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu,'').replaceAll(' ','-'));if(!headings.includes(anchor))throw Error('Missing guide anchor '+target);}
+ }
+ const publicNames=new Set(indexes.components.entries.filter(e=>e.imports.includes('@hito-ds/react')).map(e=>e.name));
+ for(const block of guide.matchAll(/```tsx\n([\s\S]*?)```/g)){
+  const sf=ts.createSourceFile('example.tsx',block[1],ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  for(const st of sf.statements)if(ts.isImportDeclaration(st)&&st.moduleSpecifier.text==='@hito-ds/react')for(const e of st.importClause?.namedBindings?.elements||[])if(!publicNames.has(e.propertyName?.text||e.name.text))throw Error('Unknown guide import '+e.name.text);
+ }
+}
+export async function generate({root=project,check=false}={}){const indexes=await buildIndexes(root);await validateReferences(root,indexes);await validateGuide(root,indexes);for(const [name,value]of Object.entries(indexes)){const target=path.join(root,'docs/ai',name+'.json'),bytes=JSON.stringify(value)+'\n';if(check){if(await readFile(target,'utf8')!==bytes)throw Error('Stale AI index: '+name)}else{await mkdir(path.dirname(target),{recursive:true});await writeFile(target,bytes)}}return {components:indexes.components.entries.length,tokens:indexes.tokens.entries.length,fingerprint:indexes.tokens.inputFingerprint}}
+
+// Public types own runtime facts; mappings only refer to them.
+export async function publicComponentModel(root=project) { return (await buildIndexes(root)).publicModel; }
+function figmaIdentity(url){try{const u=new URL(url);if(u.hostname!=='www.figma.com'||!/^\/design\//.test(u.pathname))return null;return {fileKey:u.pathname.split('/')[2],nodeId:u.searchParams.get('node-id')?.replace(/-/g,':')}}catch{return null}}
+function propertyType(checker,types,name){
+ if(typeof name!=='string'||!/^[-$A-Za-z_][-$\w]*(?:(?:\.[-$A-Za-z_][-$\w]*)|(?:\[\d+\]))*$/.test(name))return [];
+ const segments=name.match(/[^.\[\]]+|\[\d+\]/g)||[];let current=types;
+ for(const segment of segments){const found=[];for(const type of current)for(const t of type.isUnion()?type.types:[type]){if(segment.startsWith('[')){const element=checker.getIndexTypeOfType(t,ts.IndexKind.Number);if(element)found.push(element)}else{const p=checker.getPropertyOfType(t,segment);if(p)found.push(checker.getTypeOfSymbolAtLocation(p,p.valueDeclaration||p.declarations[0]))}}current=found}
+ return current.filter(type=>!(type.flags&(ts.TypeFlags.Never|ts.TypeFlags.Undefined)));
+}
+function readStoryMetadata(filename,content,root){const sf=ts.createSourceFile(filename,content,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let meta;const exports=new Map();for(const s of sf.statements)if(ts.isVariableStatement(s))for(const d of s.declarationList.declarations){if(d.name.getText()==='meta')meta=unwrap(d.initializer);if(s.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword))exports.set(d.name.getText(),unwrap(d.initializer))}
+ const figma=n=>unwrap(literalProperty(unwrap(literalProperty(n,'parameters')),'figma'));
+ const backlink=(n,name)=>{const f=figma(n),related=literalProperty(f,'related');const match=related&&ts.isArrayLiteralExpression(related)&&related.elements.find(e=>text(literalProperty(e,'exportName'))===name);return text(literalProperty(match||f,'url'))};
+ const used=new Set(),imports=new Map();const visit=n=>{if((ts.isJsxOpeningElement(n)||ts.isJsxSelfClosingElement(n))&&ts.isIdentifier(n.tagName))used.add(n.tagName.text);ts.forEachChild(n,visit)};visit(sf);const component=literalProperty(meta,'component');if(component)used.add(component.getText());for(const p of unwrap(literalProperty(meta,'subcomponents'))?.properties||[])used.add((ts.isShorthandPropertyAssignment(p)?p.name:p.initializer)?.getText());for(const st of sf.statements)if(ts.isImportDeclaration(st)&&st.importClause)for(const i of st.importClause.namedBindings?.elements||[]){const resolved=ts.resolveModuleName(st.moduleSpecifier.text,filename,{moduleResolution:ts.ModuleResolutionKind.Bundler},ts.sys).resolvedModule?.resolvedFileName;imports.set(i.name.text,{name:i.propertyName?.text||i.name.text,module:st.moduleSpecifier.text,file:resolved&&path.resolve(resolved)})}
+ return {backlink:(exportName,name)=>backlink(exports.get(exportName),name)||backlink(meta,name),references:s=>[...used].some(local=>{const binding=imports.get(local);return binding?.name===s.name&&(binding.module===s.import||binding.file===path.resolve(root,s.source))})};
+}
+export async function checkMappings({root=project,storybookIndex}={}) {
+ if(!storybookIndex)throw Error('Explicit built Storybook index required');
+ const built=JSON.parse(await readFile(path.resolve(root,storybookIndex),'utf8'));if(!built.entries||!Object.keys(built.entries).length)throw Error('Empty built Storybook index');
+ const components=JSON.parse(await readFile(path.join(root,'figma/components.json'),'utf8')),mapping=JSON.parse(await readFile(path.join(root,'figma/mapping.json'),'utf8'));
+ if(!components.fileKey||components.fileKey!==mapping.fileKey)throw Error('Conflicting canonical Figma file');
+ const indexes=await buildIndexes(root),{symbols,checker}=indexes.publicModel,tokens=new Set(indexes.tokens.entries.map(e=>e.id)),errors=[],covered=new Set(),coveredSymbols=new Set(),identities=new Set(),cache=new Map(),counts={verified:0,static:0,manual:0,'runtime-only':0,'native-only':0,missing:0},axes={mappedVariantValues:0,intentionalProperties:0,directPropertyMappings:0,slotMappings:0};
+ const fail=message=>errors.push(message);
+ if(mapping.nativeVerification?.fileKey&&mapping.nativeVerification.fileKey!==components.fileKey)fail('Conflicting native verification file');
+ for(const row of components.components){
+  const label=row.name||row.exportName||'<unnamed>',status=row.native?.status;
+  if(!Object.hasOwn(counts,status)){fail(label+': unclassified native status');continue}counts[status]++;
+  if(status==='native-only'){const identity=figmaIdentity(row.figmaUrl);if(!row.native.reason||!row.native.owner||row.exportName||row.publicImport||!row.nodeId||identity?.fileKey!==components.fileKey||identity.nodeId!==row.nodeId)fail(label+': invalid native-only classification');continue}
+  const key=row.publicImport+'|'+row.exportName,s=symbols.get(key);
+  if(!s?.component){fail(label+': unknown public component '+key);continue}
+  const symbolIdentity=s.name+'|'+s.source;if(coveredSymbols.has(symbolIdentity))fail(label+': duplicate/conflicting public identity '+key);coveredSymbols.add(symbolIdentity);covered.add(key);
+  if(row.source!==s.source)fail(label+': public source mismatch');
+  if(status==='missing'){fail(label+': missing native mapping');continue}
+  const runtimeOnly=status==='runtime-only';if(runtimeOnly&&(!row.native.reason||!row.native.owner||row.nodeId||row.figmaUrl))fail(label+': invalid runtime-only classification');
+  const identity=figmaIdentity(row.figmaUrl),allowedNodes=new Set([row.nodeId,...(row.native.variants||[]).map(v=>v.nodeId),...(row.native.additionalAssets||[]).map(v=>v.nodeId)]);
+  if(!runtimeOnly&&(!row.nodeId||identity?.fileKey!==components.fileKey||identity.nodeId!==row.nodeId||!(status==='verified'?['COMPONENT','COMPONENT_SET']:['COMPONENT','COMPONENT_SET','FRAME','INSTANCE','TEXT']).includes(row.native.kind)))fail(label+': invalid canonical native identity');
+  if(!runtimeOnly&&['COMPONENT','COMPONENT_SET'].includes(row.native.kind)&&!row.native.key)fail(label+': missing stable native component key');
+  const nativeKey=components.fileKey+'|'+row.nodeId+'|'+key;if(identities.has(nativeKey))fail(label+': duplicate native identity');identities.add(nativeKey);
+  if(!runtimeOnly&&(!Array.isArray(row.limitations)||(status!=='verified'&&!row.limitations.length)))fail(label+': intentional native difference requires limitations');
+  for(const unmapped of row.native.unmappedProperties||[]){if(!unmapped.figmaProperty||!unmapped.reason||!unmapped.owner)fail(label+': invalid intentional native axis');else axes.intentionalProperties++}
+  for(const variant of row.native.variants||[]){for(const [axis,value]of Object.entries(variant.properties||{})){const p=(row.props||[]).find(p=>p.figmaProperty===axis);if(!p||!Object.hasOwn(p.values||{},String(value)))fail(label+': unmapped native variant '+axis+'='+value);else axes.mappedVariantValues++}for(const axis of Object.keys(variant.nativeProperties||{}))if(!Object.hasOwn(variant.properties||{},axis)&&!(row.native.unmappedProperties||[]).some(p=>p.figmaProperty===axis&&p.reason&&p.owner))fail(label+': unclassified native axis '+axis)}
+  for(const p of row.props||[]){axes.directPropertyMappings++;if(!['VARIANT','TEXT','BOOLEAN','INSTANCE_SWAP'].includes(p.kind))fail(label+': unclassified native property kind '+p.figmaProperty);const types=propertyType(checker,s.props,p.prop);if(!p.figmaProperty||!types.length){fail(label+': unknown prop '+p.prop);continue}for(const value of Object.values(p.values||{})){const valueType=typeof value==='string'?checker.getStringLiteralType(value):typeof value==='number'?checker.getNumberLiteralType(value):value===true?checker.getTrueType():value===false?checker.getFalseType():value===null?checker.getNullType():null;if(!valueType||!types.some(type=>checker.isTypeAssignableTo(valueType,type)))fail(label+': unsupported prop literal '+p.prop+'='+JSON.stringify(value))}}
+  for(const slot of row.slots||[]){axes.slotMappings++;if(!slot.figmaProperty||!propertyType(checker,s.props,slot.prop).length)fail(label+': unknown slot prop '+slot.prop);if(slot.exportName&&!symbols.get(row.publicImport+'|'+slot.exportName)?.component)fail(label+': unknown slot component '+slot.exportName)}
+  for(const token of [...(row.tokens||[]),...(row.native.boundVariables||[]).flatMap(binding=>binding.tokenIds||[])])if(!tokens.has(token))fail(label+': unknown token '+token);
+  if(!Array.isArray(row.storyIds)||!row.storyIds.length)fail(label+': no exact story IDs');
+  for(const id of row.storyIds||[]){const story=built.entries[id];if(!story||story.type!=='story'||story.id!==id){fail(label+': nonexistent story '+id);continue}
+   const filename=path.resolve(root,'apps/storybook',story.importPath||'');if(!filename.startsWith(path.resolve(root)+path.sep)){fail(label+': invalid story source');continue}
+   try{if(!cache.has(filename))cache.set(filename,readStoryMetadata(filename,await readFile(filename,'utf8'),root));if(!cache.get(filename).references(s))fail(label+': story has no proven public component association '+id);const backlink=figmaIdentity(cache.get(filename).backlink(story.exportName,s.name));if(!runtimeOnly&&(backlink?.fileKey!==components.fileKey||!allowedNodes.has(backlink.nodeId)))fail(label+': wrong node backlink '+id);
+    const relative=slash(path.relative(root,filename));if(!runtimeOnly&&!mapping.nodes.some(n=>n.path===relative&&allowedNodes.has(n.nodeId)))fail(label+': missing reciprocal story reference '+id);
+   }catch(e){fail(label+': unreadable story source '+id+': '+e.message)}
+  }
+ }
+ const verification=mapping.nativeVerification;
+ let reverseNative={classifiedNativeOnly:0,assignedIndependentAssets:0,independentAssets:0};
+ if(verification){const only=verification.nativeInventory||[],assigned=verification.assignedNativeAssetIds||[],ids=new Set(),linked=new Set(components.components.filter(row=>['COMPONENT','COMPONENT_SET'].includes(row.native?.kind)&&row.native.status!=='native-only').map(row=>row.nodeId));const primaryRoots=linked.size;for(const row of components.components)for(const asset of row.native?.additionalAssets||[])linked.add(asset.nodeId);for(const id of assigned)if(!linked.has(id))fail('Assigned native master has no public link '+id);for(const id of linked)if(!assigned.includes(id))fail('Mapped native master missing assigned classification '+id);for(const row of only){if(row.status!=='native-only'||!row.id||!['COMPONENT','COMPONENT_SET'].includes(row.type)||!row.key||!row.reason||!row.owner)fail('Unclassified native-only asset '+(row.id||row.name));if(ids.has(row.id))fail('Duplicate native-only identity '+row.id);ids.add(row.id)}for(const id of assigned){if(ids.has(id))fail('Duplicate/conflicting assigned native identity '+id);ids.add(id)}if(verification.denominators?.nonGlyphIndependentMasterSets!==ids.size)fail('Native independent asset denominator mismatch');reverseNative={classifiedNativeOnly:only.length,assignedIndependentAssets:assigned.length,independentAssets:ids.size,primaryMasterRoots:primaryRoots,supportingStateAssets:assigned.length-primaryRoots};if(verification.denominators?.publicComponentSymbols!==coveredSymbols.size)fail('Native/public symbol denominator mismatch');}
+ if(verification?.missingPublicSymbols){const expected=components.components.filter(row=>row.native?.status==='missing').map(row=>row.exportName).sort();if(JSON.stringify(expected)!==JSON.stringify([...verification.missingPublicSymbols].sort()))fail('Native missing-public symbol receipt mismatch')}
+ const supportingAssets=new Map();for(const row of components.components)for(const asset of row.native?.additionalAssets||[]){if(!asset.nodeId||!asset.key||!['COMPONENT','COMPONENT_SET'].includes(asset.kind)||asset.relationship!=='supporting-public-state'||!asset.reason||!asset.owner)fail('Invalid supporting native state '+row.name);if(supportingAssets.has(asset.nodeId))fail('Duplicate supporting native state '+asset.nodeId);supportingAssets.set(asset.nodeId,row.exportName)}
+ const representations={};for(const row of components.components){const representation=row.native?.representation;if(representation){if(!['style-backed','composed-slot','named-region'].includes(representation))fail('Unknown native representation '+row.name);else representations[representation]=(representations[representation]||0)+1;
+  if(representation==='style-backed'){const s=symbols.get(row.publicImport+'|'+row.exportName),types=s&&propertyType(checker,s.props,'variant'),ids=new Set();if(!row.native.styles?.length)fail('Missing native style representation '+row.name);for(const style of row.native.styles||[]){if(!style.styleId||!style.styleKey||ids.has(style.styleId))fail('Invalid/duplicate native style identity '+row.name);ids.add(style.styleId);if(typeof style.variant!=='string'||!types?.some(type=>checker.isTypeAssignableTo(checker.getStringLiteralType(style.variant),type)))fail('Unsupported native style variant '+row.name+'='+style.variant)}}
+  if(['composed-slot','named-region'].includes(representation)&&(!row.native.parentNodeId||!components.components.some(parent=>parent.nodeId===row.native.parentNodeId)))fail('Missing native representation parent '+row.name);
+  if(representation==='named-region'&&!row.native.regionProperty)fail('Missing named native region '+row.name);
+ }}
+ const componentsByName=new Map();for(const [key,s]of symbols)if(s.component){const identity=s.name+'|'+s.source;if(!componentsByName.has(identity))componentsByName.set(identity,[]);componentsByName.get(identity).push(key)}
+ const families=new Set();for(const [identity,keys]of componentsByName){const s=symbols.get(keys[0]),match=s.source.match(/src\/(components|patterns)\/([^/]+)\//);if(match)families.add(match[1]+'/'+match[2]);if(!keys.some(k=>covered.has(k)))fail('Unclassified public component '+identity)}
+ if(verification?.denominators?.publicFamilies!==undefined&&verification.denominators.publicFamilies!==families.size)fail('Native/public family denominator mismatch');
+ const iconType=[...symbols.values()].find(s=>s.name==='IconName')?.type,iconNames=iconType?.isUnion()&&iconType.types.every(t=>t.isStringLiteral())?iconType.types.map(t=>t.value):null;
+ const glyphs={nativeMonochromeMasters:verification?.denominators?.monochromeGlyphMasters??null,nativeSocialSets:verification?.denominators?.socialGlyphSets??null,publicNameLiterals:iconNames?.length??null,publicMonochromeNameLiterals:iconNames?.filter(n=>!n.startsWith('social/')).length??null,publicBrandedSocialNames:iconNames?.filter(n=>n.startsWith('social/')).length??null};
+ const result={families:families.size,publicComponents:componentsByName.size,apiRecords:indexes.components.entries.length,builtStories:Object.keys(built.entries).length,rows:components.components.length,classifications:counts,nativeAxes:axes,representations,reverseNative,glyphs,missing:errors};
+ if(errors.length){const error=new Error('Component linkage drift: '+errors.join('\n'));error.coverage=result;throw error}return result;
+}
+
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{const args=process.argv.slice(2);if(args[0]==='--check-mappings'&&args.length===2)console.log(JSON.stringify(await checkMappings({storybookIndex:args[1]})));else{if(args.length!==1||!['--write','--check'].includes(args[0]))throw Error('Expected --write, --check, or --check-mappings BUILT_INDEX');console.log(JSON.stringify(await generate({check:args[0]==='--check'})))}}catch(e){process.stderr.write(JSON.stringify(e.coverage||{error:e.message})+'\n');process.exitCode=1}}

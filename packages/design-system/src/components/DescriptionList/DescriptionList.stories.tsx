@@ -76,10 +76,10 @@ const meta = {
   title: "Components/Collections/DescriptionList",
   component: DescriptionList,
   tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"DescriptionList in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8996-49"},
     layout: "fullscreen",
     controls: { include: ["presentation", "width", "emptyValue", "valueComposition"] },
-    docs: { description: { component: "[DescriptionList component in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8996-49)" } },
+    docs: { description: { component: "[DescriptionList component in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8996-49)" } },
   },
   args: { items: [], presentation: "surface", width: "available", emptyValue: false, valueComposition: "mixed" },
   argTypes: {
@@ -174,7 +174,7 @@ async function checkValueBounds(canvasElement: HTMLElement) {
 
 export const Playground: Story = {
   tags: ["context-matrix"],
-  parameters: { figma: { label: "DescriptionList examples in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8998-66" } },
+  parameters: { figma: {"label":"DescriptionList in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8996-49"} },
   play: async ({ canvasElement, args, globals }) => {
     await checkGeometry(canvasElement);
     const list = canvasElement.querySelector("dl")!;
@@ -232,7 +232,7 @@ async function checkEditing(canvasElement: HTMLElement, profile: unknown) {
 export const EditableValues: Story = {
   tags: ["context-matrix", "!dev", "!autodocs"],
   args: { valueComposition: "mixed" },
-  parameters: { figma: { label: "DescriptionList editing examples in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9000-271" } },
+  parameters: { figma: { label: "DescriptionList editing examples in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9000-271" } },
   play: async ({ canvasElement, globals }) => {
     await checkGeometry(canvasElement);
     await checkEditing(canvasElement, globals.storyContentProfile);
@@ -243,7 +243,7 @@ export const EditableValues: Story = {
 export const NarrowMissingValue: Story = {
   tags: ["context-matrix", "!dev", "!autodocs"],
   args: { width: "narrow", emptyValue: true, presentation: "plain", valueComposition: "plain" },
-  parameters: { figma: { label: "DescriptionList narrow and missing-value examples in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8998-66" } },
+  parameters: { figma: { label: "DescriptionList narrow and missing-value examples in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8998-66" } },
   play: Playground.play,
 };
 
@@ -251,7 +251,7 @@ export const NarrowMissingValue: Story = {
 export const FailedCommit: Story = {
   tags: ["context-matrix", "!dev", "!autodocs"],
   args: { width: "narrow", emptyValue: true, valueComposition: "mixed", presentation: "plain" },
-  parameters: { figma: { label: "DescriptionList failed-commit example in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9000-431" } },
+  parameters: { figma: { label: "DescriptionList failed-commit example in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9000-431" } },
   render: (args, { globals }) => <FoundationStoryPage title="DescriptionList" description="Failed value commit regression.">
     <Example {...args} profile={globals.storyContentProfile} rejectCommit />
   </FoundationStoryPage>,

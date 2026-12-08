@@ -11,15 +11,23 @@
     white-space: nowrap;
   }
   .popover {
+    --range-month-width: calc(var(--ui-interaction-target-min) * 7);
+    --range-months-width: calc(var(--range-month-width) * 2 + var(--range-gap));
+    --range-gap: var(--layout-space-fixed-md);
+    --range-presets-width: 0rem;
     flex-direction: column;
-    inline-size: calc(var(--ui-interaction-target-min) * 20);
+    inline-size: calc(var(--range-months-width) + var(--range-presets-width) + var(--layout-space-fixed-md) * 2);
     max-inline-size: calc(100vw - var(--layout-space-fixed-md) - var(--layout-space-fixed-md));
     overflow: hidden;
   }
   .popover:popover-open { display: flex; }
-  .compactPopover { inline-size: calc(var(--ui-interaction-target-min) * 12); }
-  .pairedCompactPopover { inline-size: calc(var(--ui-interaction-target-min) * 4 + var(--ref-space-10) * 14 + var(--layout-space-fixed-lg) * 2 + var(--layout-space-fixed-md) * 2); }
+  .compactPopover { --range-month-width: calc(var(--ref-space-10) * 7); }
+  .singleMonthPopover { --range-months-width: var(--range-month-width); }
+  .popover:has([data-panel-layout="aligned"]) { --range-gap: var(--layout-space-fixed-lg); }
+  .popover:has([data-has-presets="true"]) { --range-presets-width: calc(var(--ui-interaction-target-min) * 4 + var(--range-gap)); }
+  .compactPopover:has([data-panel-layout="default"] [data-has-presets="true"]) { --range-presets-width: calc(var(--ui-interaction-target-min) * 3 + var(--range-gap)); }
   .popover [data-popover-content] { display: flex; flex-direction: column; min-block-size: 0; }
+  .popover [data-popover-content] > header > h2 { font-size: var(--type-label-sm-font-size); line-height: var(--type-label-sm-line-height); }
   .popover [data-popover-body] { min-block-size: 0; overflow: auto; }
   .content { display: grid; gap: var(--layout-space-fixed-md); min-inline-size: 0; }
   .workspace { display: grid; grid-template-columns: calc(var(--ui-interaction-target-min) * 4) minmax(0, 1fr); gap: var(--layout-space-fixed-md); min-inline-size: 0; }
@@ -28,6 +36,7 @@
   .workspace[data-has-presets="false"] { grid-template-columns: minmax(0, 1fr); }
   .main { display: grid; align-content: start; gap: var(--layout-space-fixed-md); min-inline-size: 0; }
   .rangeField { min-inline-size: 0; }
+  .rangeField [data-hito-input-frame] { max-inline-size: var(--ref-space-48); }
   .rangeField fieldset > legend { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .desktopPresets { min-inline-size: 0; border-inline-end: var(--border-width-default) solid var(--color-border-subtle); padding-inline-end: var(--ui-space-sm); }
   .content[data-panel-layout="aligned"] .desktopPresets { display: grid; align-content: start; gap: var(--ui-space-2xs); padding-inline-end: 0; border: 0; }
@@ -47,7 +56,6 @@
   .yearGrid, .monthGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ui-space-xs); }
   .monthGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .yearGrid > button, .monthGrid > button { min-inline-size: 0; }
-  .summary { color: var(--color-text-secondary); }
   .hiddenSummary { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (width < 40rem) {
     .workspace, .content[data-calendar-layout="compact"] .workspace, .content[data-panel-layout="aligned"] .workspace { grid-template-columns: minmax(0, 1fr); }

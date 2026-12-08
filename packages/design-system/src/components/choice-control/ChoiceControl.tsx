@@ -1,5 +1,9 @@
 "use client";
 
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
+
+import "../../focus-navigation";
+
 import {
   forwardRef,
   useCallback,
@@ -65,6 +69,8 @@ export const ChoiceControl = forwardRef<HTMLInputElement, InternalProps>(
       [ref, kind, indeterminate],
     );
 
+    const focusRef = useFieldFocusRef(inputRef);
+
     return (
       <label
         className={classNames(styles.root, className)}
@@ -76,7 +82,7 @@ export const ChoiceControl = forwardRef<HTMLInputElement, InternalProps>(
         <span className={styles.target}>
           <input
             {...props}
-            ref={inputRef}
+            ref={focusRef}
             id={inputId}
             className={styles.input}
             type={kind === "radio" ? "radio" : "checkbox"}

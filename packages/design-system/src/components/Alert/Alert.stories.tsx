@@ -7,10 +7,10 @@ import { messageIntents } from "../message/Message";
 import { MessageExample, type MessageStoryProps } from "../message/Message.story-helpers";
 const meta = {
   id: "feedback-alert", title: "Components/Feedback/Alert", component: Alert, tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"Alert in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9009-103"},
     layout: "fullscreen",
     controls: { include: ["size", "intent", "title", "body", "withIcon", "withAction", "dismissible"] },
-    docs: { description: { component: "[Alert component in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9009-103) · [Light examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9012-35) · [Dark examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9012-218)" } },
+    docs: { description: { component: "[Alert component in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9009-103) · [Light examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9012-35) · [Dark examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9012-218)" } },
   },
   args: { size: "md", intent: "info", title: "Schedule updated", body: "The new schedule is available. Review the details when convenient.", withIcon: true, withAction: true, dismissible: true, announcement: "off" },
   argTypes: { size: { control: "select", options: alertSizes }, intent: { control: "select", options: messageIntents }, title: { control: "text" }, body: { control: "text" }, withIcon: { control: "boolean" }, withAction: { control: "boolean" }, dismissible: { control: "boolean" } },
@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   tags: ["context-matrix"],
-  parameters: { figma: { label: "Alert playground in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9012-37" } },
+  parameters: { figma: {"label":"Alert in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9009-103"} },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     await userEvent.click(c.getByRole("button", { name: "Review details" }));
@@ -40,8 +40,8 @@ export const Playground: Story = {
 export const LongContent: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: { label: "Alert long-content example in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9012-199" },
-    docs: { description: { story: "[Light long-content example](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9012-199) · [Dark long-content example](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9012-361)" } },
+    figma: { label: "Alert long-content example in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9012-199" },
+    docs: { description: { story: "[Light long-content example](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9012-199) · [Dark long-content example](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9012-361)" } },
   },
   args: { title: "Atualização disponível", body: "A configuração foi atualizada e está disponível para revisão. Verifique os detalhes antes de continuar. IDENTIFICADOR-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ." },
 };
@@ -49,7 +49,7 @@ export const AnatomyCoverage: Story = {
   tags: ["context-matrix", "!dev", "!autodocs"],
   parameters: {
     controls: { disable: true },
-    figma: { label: "Alert intent and anatomy examples in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9012-35" },
+    figma: { label: "Alert intent and anatomy examples in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9012-35" },
   },
   render: () => <FoundationStoryPage title="Message coverage" description="Intent and optional anatomy regression cases."><FoundationSpecimenGrid minItemWidth="full">
     {alertSizes.map(size => <section key={size} aria-label={`${size} anatomy`}><Text as="h2" variant="heading-sm">{size.toUpperCase()}</Text>

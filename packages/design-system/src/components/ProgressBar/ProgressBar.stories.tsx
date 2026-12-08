@@ -24,10 +24,10 @@ function copyFor(profile: unknown) {
 type Args = ProgressBarProps;
 const meta = {
   id: "feedback-progress-bar", title: "Components/Feedback/ProgressBar", component: ProgressBar, tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"ProgressBar in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8988-62"},
     layout: "fullscreen",
     controls: { include: ["label", "value", "max", "valueText", "showHeading", "thickness", "tone"] },
-    docs: { description: { component: "[ProgressBar component in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8988-62)" } },
+    docs: { description: { component: "[ProgressBar component in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8988-62)" } },
   },
   args: { label: "File upload", value: 60, max: 100, valueText: "", showHeading: true, thickness: "default", tone: "neutral" },
   argTypes: {
@@ -74,7 +74,7 @@ async function checkProgress(canvasElement: HTMLElement, { showHeading = true, t
 
 export const Playground: Story = {
   tags: ["context-matrix"],
-  parameters: { figma: { label: "ProgressBar component in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8988-62" } },
+  parameters: { figma: {"label":"ProgressBar in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8988-62"} },
   play: async ({ canvasElement, args }) => checkProgress(canvasElement, args),
 };
 
@@ -103,7 +103,7 @@ export const Thin: Story = {
 
 export const Examples: Story = {
   tags: ["context-matrix"],
-  parameters: { controls: { disable: true }, figma: { label: "ProgressBar examples in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8985-6" } },
+  parameters: { controls: { disable: true }, figma: { label: "ProgressBar examples in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8985-6" } },
   render: (_, { globals }) => {
     const copy = copyFor(globals.storyContentProfile);
     return <FoundationStoryPage title="Progress examples" description="Zero and full are explicit values. Percentage and step text are supplied by the consumer.">
@@ -128,7 +128,7 @@ function UpdatingExample({ profile }: { profile: unknown }) {
 }
 export const Updating: Story = {
   tags: ["context-matrix"],
-  parameters: { controls: { disable: true }, figma: { label: "ProgressBar examples in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8985-6" } },
+  parameters: { controls: { disable: true }, figma: { label: "ProgressBar examples in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8985-6" } },
   render: (_, { globals }) => <FoundationStoryPage title="Caller-owned progress" description="The application changes the value. Completion does not infer a success state or move focus."><UpdatingExample profile={globals.storyContentProfile} /></FoundationStoryPage>,
   play: async ({ canvasElement, globals }) => {
     const copy = copyFor(globals.storyContentProfile);

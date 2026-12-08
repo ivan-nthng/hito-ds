@@ -423,7 +423,7 @@ assert(
 assert(
   semanticFontFamilies.find((family) => family.id === "font/family/display")
     ?.webValue ===
-    'var(--font-hito-display-source, "Poppins"), var(--font-hito-base-source, "Instrument Sans"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    'var(--font-hito-display-selection, var(--font-hito-display-source, "Poppins")), var(--font-hito-base-selection, var(--font-hito-base-source, "Instrument Sans")), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   "Display must fall back through the active Base font slot before system fonts",
 );
 assert(

@@ -1,3 +1,5 @@
+import "../focus-navigation";
+
 export { Tabs, tabsSizes, tabsAppearances, type TabsProps, type TabsItem, type TabsSize, type TabsAppearance } from "./Tabs/Tabs";
 export { Disclosure, type DisclosureProps } from "./Disclosure/Disclosure";
 export * from "./Button/Button";
@@ -78,4 +80,4 @@ export { PickerPanel, type PickerPanelProps } from "./PickerPanel/PickerPanel";
 
 export { CardHeader, type CardHeaderProps } from "./Card/Card";
 export { AppShell, type AppShellProps, type AppShellNavItem, type AppShellPresentation } from "./AppShell/AppShell";
-export { Dot, Live, MediaBackdrop, RoundPlayButton, MediaActionLink, MediaFooter, type RoundControlProps, type RoundPlayButtonProps } from "./Media/Media";
+export { Dot, Live, RoundControl, RoundPlayButton, MediaActionLink, MediaFooter, type RoundControlProps, type RoundPlayButtonProps } from "./Media/Media";

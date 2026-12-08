@@ -16,7 +16,7 @@ const meta = {
     size: "base",
     disabled: false,
   },
-  parameters: {
+  parameters: { figma: {"label":"Radio in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8438-2"},
     controls: {
       include: ["label", "description", "size", "disabled", "defaultChecked"],
     },
@@ -51,10 +51,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Radio in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8438-2",
-    },
+    figma: {"label":"Radio in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8438-2"},
   },
   play: async ({ canvas, args }) => {
     const input = canvas.getByRole("radio");

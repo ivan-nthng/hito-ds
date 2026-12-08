@@ -69,7 +69,7 @@ const meta = {
     width: { control: "inline-radio", options: ["fill", "hug"] },
     onValueChange: { control: false },
   },
-  parameters: { layout: "fullscreen" },
+  parameters: { figma: {"label":"DatePicker in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13351-2437"}, layout: "fullscreen" },
 } satisfies Meta<DatePickerProps>;
 
 export default meta;

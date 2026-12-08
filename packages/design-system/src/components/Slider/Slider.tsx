@@ -1,5 +1,9 @@
 "use client";
 
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
+
+import "../../focus-navigation";
+
 import {
   forwardRef,
   useEffect,
@@ -178,10 +182,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
     currentValueRef.current = currentValue;
   }, [currentValue]);
 
-  function setInputRef(node: HTMLInputElement | null) {
-    if (typeof forwardedRef === "function") forwardedRef(node);
-    else if (forwardedRef) forwardedRef.current = node;
-  }
+  const setInputRef = useFieldFocusRef(forwardedRef);
 
   function emitValue(nextValue: number, reason: SliderValueChangeReason) {
     const previousValue = currentValueRef.current;

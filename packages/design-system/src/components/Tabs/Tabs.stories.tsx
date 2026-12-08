@@ -13,7 +13,7 @@ const meta = {
   id: "internal-tabs-preview",
   title: "Components/Navigation/Tabs",
   tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["appearance", "size", "icons", "counts"] } },
+  parameters: { figma: {"label":"Tabs in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8535-33"}, layout: "fullscreen", controls: { include: ["appearance", "size", "icons", "counts"] } },
   args: { appearance: "underline", size: "md", icons: true, counts: true },
   argTypes: {
     appearance: { control: "inline-radio", options: tabsAppearances, description: "Two visual treatments for the same related panels." },
@@ -42,10 +42,7 @@ function checkAssociations(canvasElement: HTMLElement) {
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Tabs in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8535-33",
-    },
+    figma: {"label":"Tabs in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8535-33"},
   },
   tags: ["context-matrix"],
   play: async ({ canvasElement, args, globals }) => {

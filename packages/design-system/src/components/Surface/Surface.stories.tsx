@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
+import { Card } from "../Card/Card";
 import { Separator } from "../Separator/Separator";
 import { Text } from "../Text/Text";
 import { Surface } from "./Surface";
@@ -12,10 +13,7 @@ const meta = {
   tags: ["test"],
   parameters: {
     layout: "centered",
-    figma: {
-      label: "Surface in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8228-3",
-    },
+    figma: {"label":"Surface in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8228-3"},
   },
 } satisfies Meta<typeof Surface>;
 
@@ -41,5 +39,24 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("region")).toBeVisible();
     await expect(canvas.getByRole("heading", { level: 2 })).toBeVisible();
+  },
+};
+
+export const StandardTintBoundary: Story = {
+  render: () => (
+    <div className={styles.boundaryExample} data-hito-theme="neutral" data-hito-color-scheme="dark">
+      <Card elevation="raised" aria-label="Tinted card">
+        <Surface as="section" tintBoundary="standard" aria-label="Standard backdrop" className={styles.boundary}>
+          <p className={styles.caption}>Caption over the standard backdrop</p>
+          <Surface as="section" tintBoundary="standard" aria-label="Nested light backdrop" data-hito-color-scheme="light" />
+        </Surface>
+      </Card>
+      <Card elevation="raised" aria-label="Adjacent tinted card">Adjacent tinted content</Card>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("region", { name: "Standard backdrop" })).toHaveStyle({ backgroundColor: "rgb(32, 30, 35)" });
+    await expect(canvas.getByRole("region", { name: "Nested light backdrop" })).toHaveStyle({ backgroundColor: "rgb(255, 255, 255)" });
+    await expect(canvas.getByLabelText("Adjacent tinted card")).toHaveStyle({ backgroundColor: "rgb(61, 61, 72)" });
   },
 };

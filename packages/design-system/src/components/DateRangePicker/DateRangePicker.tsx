@@ -22,7 +22,7 @@ export type DateRangeQuickPeriod = {
 
 export type DateRangePickerProps = Omit<
   DateRangeFieldProps,
-  "value" | "onValueChange" | "draftValue" | "onDraftChange" | "onDraftValidityChange" | "draftResetKey" | "pendingValidationMessage" | "endpointLayout"
+  "value" | "onValueChange" | "draftValue" | "onDraftChange" | "onDraftValidityChange" | "draftResetKey" | "pendingValidationMessage" | "endpointLayout" | "showFormatHint"
 > & {
   value: DateRangeValue | null;
   onValueChange?: (value: DateRangeValue | null) => void;
@@ -40,7 +40,7 @@ export type DateRangePickerProps = Omit<
   calendarLayout?: "regular" | "compact";
   /** Opt in to a month count independent of density; two falls back to one when the panel cannot fit both. */
   desktopMonthCount?: 1 | 2;
-  /** Align the preset caption with endpoint labels and keep the range announcement visually hidden. */
+  /** Align the preset caption with the picker content and hide the desktop panel header. */
   panelLayout?: "default" | "aligned";
   /** Optional short visible label; the picker retains its complete accessible range name and owned trigger. */
   triggerLabel?: string;
@@ -123,7 +123,7 @@ export function DateRangePicker({
   const narrow = useNarrowViewport();
   const requestedMonths = desktopMonthCount ?? (calendarLayout === "compact" ? 1 : 2);
   const [fitsTwoMonths, setFitsTwoMonths] = useState(true);
-  const monthCount = narrow || requestedMonths === 1 || (desktopMonthCount === 2 && !fitsTwoMonths) ? 1 : 2;
+  const monthCount = narrow || requestedMonths === 1 || !fitsTwoMonths ? 1 : 2;
   const showEndMonth = monthCount === 1;
   const aligned = panelLayout === "aligned";
   const [open, setOpen] = useState(false);
@@ -149,13 +149,14 @@ export function DateRangePicker({
 
   useLayoutEffect(() => {
     const months = monthsRef.current;
-    if (!visibleOpen || narrow || desktopMonthCount !== 2 || !months) return;
+    if (!visibleOpen || narrow || requestedMonths !== 2 || !months) return;
     // Measure the available main column, including caller constraints and resolved token sizes.
     // The requested panel width stays stable when the second month is removed.
     const measure = () => {
       const grid = months.querySelector<HTMLElement>("[data-density]");
       if (!grid) return;
       const monthWidth = parseFloat(getComputedStyle(grid).maxInlineSize);
+      if (!Number.isFinite(monthWidth) || !months.clientWidth) return;
       const gap = parseFloat(getComputedStyle(months).columnGap) || 0;
       setFitsTwoMonths(months.clientWidth >= monthWidth * 2 + gap);
     };
@@ -163,7 +164,7 @@ export function DateRangePicker({
     const observer = new ResizeObserver(measure);
     observer.observe(months);
     return () => observer.disconnect();
-  }, [visibleOpen, narrow, desktopMonthCount, calendarLayout, view]);
+  }, [visibleOpen, narrow, requestedMonths, calendarLayout, view]);
 
   function restriction(day: string): string | undefined {
     if (minDay && day < minDay) return labels.beforeMin;
@@ -381,23 +382,6 @@ export function DateRangePicker({
           trailingIcon="arrows/compact/down"
           variant="soft"
         >{chosenPeriod?.label[locale] ?? labels.custom}</Button> : null}
-        {(!narrow || view === "calendar") ? <div className={styles.rangeField}><DateRangeField
-          {...fieldProps}
-          disabled={!visibleOpen}
-          draftResetKey={resetKey}
-          draftValue={draft}
-          endpointLayout="columns"
-          error={restrictionError ?? fieldProps.error}
-          legend={legend}
-          locale={locale}
-          onDraftChange={editDraft}
-          onDraftValidityChange={(endpoint, valid) => setManualValidity((previous) => ({ ...previous, [endpoint]: valid }))}
-          pendingValidationMessage={changed ? labels.pending : undefined}
-          readOnly={readOnly}
-          required={required}
-          size={size}
-          value={value}
-        /></div> : null}
         {narrow && view !== "calendar" && !aligned ? <Button className={styles.backButton} intent="neutral" leadingIcon="arrows/compact/left" onClick={() => setView("calendar")} size="sm" variant="ghost">{labels.calendar}</Button> : null}
         {narrow && view === "presets" ? periods : view === "monthYear" ? monthYearView : <div className={styles.months} ref={monthsRef}>
           {firstGrid}
@@ -415,9 +399,28 @@ export function DateRangePicker({
             unavailableDays={unavailableDays}
           /> : null}
         </div>}
+        {(!narrow || view === "calendar") ? <div className={styles.rangeField}><DateRangeField
+          {...fieldProps}
+          disabled={!visibleOpen}
+          draftResetKey={resetKey}
+          draftValue={draft}
+          endpointLayout="columns"
+          error={restrictionError ?? fieldProps.error}
+          labelSize={fieldProps.labelSize ?? "sm"}
+          legend={legend}
+          locale={locale}
+          onDraftChange={editDraft}
+          onDraftValidityChange={(endpoint, valid) => setManualValidity((previous) => ({ ...previous, [endpoint]: valid }))}
+          pendingValidationMessage={changed ? labels.pending : undefined}
+          readOnly={readOnly}
+          required={required}
+          showFormatHint={false}
+          size={size === "md" ? "sm" : size}
+          value={value}
+        /></div> : null}
       </div>
     </div>
-    <Text aria-live="polite" className={aligned ? styles.hiddenSummary : styles.summary} variant="body-sm">{labels.summary}: {draftSummary}</Text>
+    <Text aria-live="polite" className={styles.hiddenSummary} variant="body-sm">{labels.summary}: {draftSummary}</Text>
   </div>;
   const footer = <>
     {!required ? <Button intent="neutral" onClick={() => {
@@ -467,7 +470,7 @@ export function DateRangePicker({
       closeLabel={labels.close}
       dismissOnBackdrop
       footer={footer}
-      headerVariant={aligned ? "compact" : "default"}
+      headerVariant="compact"
       initialFocus="title"
       navigation={aligned ? { back: view === "calendar" ? undefined : { label: labels.calendar, onBack: () => setView("calendar") } } : undefined}
       onDismiss={discard}
@@ -476,7 +479,7 @@ export function DateRangePicker({
       title={panelTitle}
     >{content}</BottomSheet> : <Popover
       anchorRef={triggerRef}
-      className={`${styles.popover} ${calendarLayout === "compact" ? requestedMonths === 2 ? styles.pairedCompactPopover : styles.compactPopover : ""}`}
+      className={`${styles.popover} ${calendarLayout === "compact" ? styles.compactPopover : ""} ${requestedMonths === 1 ? styles.singleMonthPopover : ""}`}
       closeLabel={labels.close}
       footer={footer}
       id={panelId}

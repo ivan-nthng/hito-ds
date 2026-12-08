@@ -42,7 +42,7 @@ const meta = {
   id: "fields-select",
   component: Select,
   tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"Select in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8459-111"},
     layout: "fullscreen",
     controls: {
       include: [
@@ -150,7 +150,7 @@ export const Playground: Story = {
   parameters: {
     figma: {
       label: "Select in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8459-111",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8459-111",
     },
   },
   args: { value: "" },

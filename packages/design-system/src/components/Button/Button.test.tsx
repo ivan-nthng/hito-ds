@@ -4,6 +4,18 @@ import { describe, expect, it, vi } from "vitest";
 import { Button } from "./Button";
 
 describe("Button", () => {
+  it("does not forward a caller-supplied status paint marker", () => {
+    render(<Button intent="success" variant="primary" data-hito-status-paint="success">Confirm</Button>);
+    expect(screen.getByRole("button", { name: "Confirm" }).hasAttribute("data-hito-status-paint")).toBe(false);
+  });
+  it("ignores a caller paint marker and preserves the native button when label content changes", () => {
+    const {rerender}=render(<Button intent="accent" variant="primary" data-hito-closer-paint="">Order</Button>);
+    const button=screen.getByRole("button",{name:"Order"});
+    expect(button.hasAttribute("data-hito-closer-paint")).toBe(false);
+    rerender(<Button intent="accent" variant="primary"><span>Order</span></Button>);
+    expect(screen.getByRole("button",{name:"Order"})).toBe(button);
+    expect(button.hasAttribute("data-hito-closer-paint")).toBe(false);
+  });
   it("keeps native on-scrim semantics bounded to ghost/neutral and blocks inactive clicks", () => {
     const action = vi.fn();
     const props = { context: "on-scrim", variant: "ghost", intent: "neutral", icon: "controls/refresh", "aria-label": "Reset", onClick: action } as const;
@@ -210,5 +222,15 @@ describe("Button", () => {
     const button = screen.getByRole("button", { name: "Review order" });
     expect(button.getAttribute("data-variant")).toBe("soft");
     expect(button.getAttribute("data-icon-position")).toBe("trailing");
+  });
+});
+
+describe('explicit companion selection', () => {
+  it('consumes the additive prop only for accent and preserves other intent routing', () => {
+    const action=vi.fn();const {rerender}=render(<Button intent="accent" variant="primary" onClick={action}>Invite</Button>);
+    const button=screen.getByRole('button',{name:'Invite'});expect(button.hasAttribute('data-accent-palette')).toBe(false);
+    rerender(<Button intent="accent" accentPalette="secondary" variant="primary" onClick={action}>Invite</Button>);
+    expect(button.getAttribute('data-accent-palette')).toBe('secondary');expect(button.hasAttribute('accentpalette')).toBe(false);fireEvent.click(button);expect(action).toHaveBeenCalledOnce();
+    for(const intent of ['neutral','info','success','warning','destructive'] as const){rerender(<Button intent={intent} accentPalette="secondary" variant="ghost">Invite</Button>);expect(button.hasAttribute('data-accent-palette')).toBe(false);expect(button.getAttribute('data-intent')).toBe(intent);}
   });
 });

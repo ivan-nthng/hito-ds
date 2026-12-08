@@ -1,10 +1,12 @@
+import { secondarySemanticRoles, secondaryComponentAliases } from './secondary-accent.mjs';
+import { inputFrameColorAliases } from "./component-input-frame.mjs";
 import { roundControlDefaults } from "./component-round-control.mjs";
-import { mediaRecipe } from "./media-recipe.mjs";
+import { mediaDefaults } from "./component-media.mjs";
 import { statusBadgeColorAliases } from "./component-status-badge.mjs";
 import { avatarDimensions, avatarRadii } from "./component-avatar.mjs";
 import { spinnerOpacityAliases, spinnerStroke } from "./component-spinner.mjs";
-import { cardPaddingAliases, cardResponsiveRadii } from "./component-card.mjs";
-import { segmentedTabsRadii, selectionPanelRadii, switchThumbRadius } from "./component-radii.mjs";
+import { cardResponsiveRadii, cardPaddingAliases } from "./component-card.mjs";
+import { segmentedTabsRadii, selectionPanelRadii, switchThumbRadius, checkboxRadii } from "./component-radii.mjs";
 import {
   borderFocusPolicy,
   focusIndicator,
@@ -189,8 +191,12 @@ function defineGroup({
 }
 
 const groupDefinitions = [
-  { id: "recipe/media", domain: "radius-border-elevation-motion", layer: "semantic", tokenType: "visual-recipe", sourceTask: "HDS-41", definitions: mediaRecipe },
+  { id: "color/secondary-accent", domain: "color-alpha", layer: "semantic", tokenType: "semantic-color", sourceTask: "HDS-73", definitions: secondarySemanticRoles },
+  { id: "component/button-secondary-accent", domain: "color-alpha", layer: "component", tokenType: "component-color-alias", sourceTask: "HDS-73", definitions: secondaryComponentAliases },
+  { id: "component/input-frame-color", domain: "color-alpha", layer: "component",
+    tokenType: "component-color-alias", sourceTask: "HDS-57", definitions: inputFrameColorAliases },
   { id: "component/round-control-defaults", domain: "radius-border-elevation-motion", layer: "component", tokenType: "component-round-control-default", sourceTask: "HDS-65", definitions: roundControlDefaults },
+  { id: "component/media-defaults", domain: "radius-border-elevation-motion", layer: "component", tokenType: "component-media-default", sourceTask: "HDS-60", definitions: mediaDefaults },
   {
     id: "component/avatar-dimensions", domain: "spacing-sizing-layout-responsive",
     layer: "component", tokenType: "dimension-alias", sourceTask: "SAVI-167",
@@ -216,15 +222,11 @@ const groupDefinitions = [
     layer: "component", tokenType: "dimension-composition", sourceTask: "SAVI-165",
     definitions: segmentedTabsRadii,
   },
+  { id: "component/card-padding", domain: "radius-border-elevation-motion", layer: "component", tokenType: "component-layout-padding", sourceTask: "HDS-21", definitions: cardPaddingAliases },
   {
     id: "component/card-radius", domain: "radius-border-elevation-motion",
     layer: "component", tokenType: "responsive-dimension-alias", sourceTask: "SAVI-165",
     definitions: cardResponsiveRadii,
-  },
-  {
-    id: "component/card-padding", domain: "radius-border-elevation-motion",
-    layer: "component", tokenType: "component-layout-padding", sourceTask: "HDS-21",
-    definitions: cardPaddingAliases,
   },
   {
     id: "component/spinner-stroke", domain: "radius-border-elevation-motion",
@@ -490,7 +492,7 @@ const groupDefinitions = [
     layer: "component",
     tokenType: "dimension-alias",
     sourceTask: "SAVI-131",
-    definitions: [switchThumbRadius],
+    definitions: [switchThumbRadius, ...checkboxRadii],
   },
   {
     id: "component/status-badge-color",
@@ -612,6 +614,20 @@ export const registryWebAdapter = Object.freeze({
   internalCompositionVariables: Object.freeze([
     "--hito-input-rest-border",
     "--hito-choice-rest-border",
+    "--hito-tint-surface-canvas",
+    "--hito-tint-surface-base",
+    "--hito-tint-surface-raised",
+    "--hito-tint-surface-overlay",
+    "--hito-tint-text-secondary",
+    "--hito-tint-text-muted",
+    "--hito-tint-input-rest-border",
+    "--hito-standard-tint-reference-color-surface-canvas",
+    "--hito-standard-tint-reference-color-surface-base",
+    "--hito-standard-tint-reference-color-surface-raised",
+    "--hito-standard-tint-reference-color-surface-overlay",
+    "--hito-standard-tint-reference-color-text-secondary",
+    "--hito-standard-tint-reference-color-text-muted",
+    "--hito-standard-tint-reference-hito-input-rest-border",
     "--elevation-shadow-color-ambient",
     "--elevation-shadow-color-key",
     "--elevation-ambient-tint",

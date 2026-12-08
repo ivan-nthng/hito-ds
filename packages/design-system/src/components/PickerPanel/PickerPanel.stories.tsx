@@ -40,7 +40,7 @@ function Example({ direct, edge }: Args) {
 const meta = {
   id: "internal-picker-panel-preview", title: "Internal/PickerPanel Preview",
   tags: ["context-matrix"], args: { direct: false, edge: "start" },
-  parameters: { layout: "fullscreen", controls: { include: ["direct", "edge"] } },
+  parameters: { figma: {"label":"PickerPanel in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13353-1854"}, layout: "fullscreen", controls: { include: ["direct", "edge"] } },
   argTypes: { direct: { control: "boolean" }, edge: { control: "select", options: ["start", "end"] } },
   render: args => <FoundationStoryPage title="PickerPanel" description="A headerless panel for caller-owned search and native actions. Selection can remain open."><Example {...args} /></FoundationStoryPage>,
 } satisfies Meta<Args>;

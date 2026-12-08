@@ -23,7 +23,7 @@ function Updating({
   const [value, setValue] = useState(initial ?? defaultValue);
   return <RangeSlider {...props} value={value} onValueChange={setValue} />;
 }
-const meta = {
+const meta = { parameters: { figma: {"label":"RangeSlider in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9245-14"} },
   id: "forms-range-slider",
   title: "Components/Forms/RangeSlider",
   component: RangeSlider,

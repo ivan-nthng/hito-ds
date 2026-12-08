@@ -16,7 +16,7 @@ type Args = { state: "unanswered" | "none" | "some" | "all"; size: "md" | "lg"; 
 function Example({ state, size, disabled, portuguese }: Args & { portuguese: boolean }) {
   const m = copy[portuguese ? "pt" : "en"], id = useId();
   const [value, setValue] = useState<WeekdaySelectorDay[] | null>(() => state === "unanswered" ? null : state === "all" ? [...days] : state === "some" ? ["mon", "wed", "fri"] : []);
-  const options: WeekdaySelectorOption[] = days.map((value, index) => ({ value, label: m.short[index], accessibleLabel: m.full[index] }));
+  const options: WeekdaySelectorOption[] = days.map((value, index) => ({ value, label: m.short[index], accessibleLabel: `${m.short[index]} ${m.full[index]}` }));
   const first = useRef<HTMLButtonElement>(null), hint = value === null ? m.unanswered : !value.length ? m.empty : null;
   return <div style={{ display: "grid", gap: "var(--layout-space-fixed-md)", maxInlineSize: "40rem" }}>
     <WeekdaySelector label={m.label} options={options} value={value ?? []} onValueChange={setValue} size={size} disabled={disabled}
@@ -29,8 +29,8 @@ const meta = {
   title: "Patterns/Forms & Validation/WeekdaySelector", id: "patterns-weekday-selector", tags: ["test", "context-matrix"],
   args: { state: "some", size: "md", disabled: false },
   argTypes: { state: { control: "inline-radio", options: ["unanswered", "none", "some", "all"] }, size: { control: "inline-radio", options: ["md", "lg"] } },
-  parameters: { layout: "fullscreen", controls: { include: ["state", "size", "disabled"] },
-    docs: { description: { component: "Controlled independent native Button composition. Caller supplies display order, short/full labels and selection; unanswered/closed meaning, hints, validation, scheduling and persistence stay outside the pattern. Existing MD/LG controls wrap without a custom keyboard model or control restyling. [Figma component](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9475-3) · [Native examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9477-23)." } } },
+  parameters: { figma: {"label":"WeekdaySelector in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9475-3"}, layout: "fullscreen", controls: { include: ["state", "size", "disabled"] },
+    docs: { description: { component: "Controlled independent native Button composition. Caller supplies display order, short/full labels and selection; unanswered/closed meaning, hints, validation, scheduling and persistence stay outside the pattern. Existing MD/LG controls wrap without a custom keyboard model or control restyling. [Figma component](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9475-3) · [Native examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9477-23)." } } },
   render: (args, { globals }) => <FoundationStoryPage title="WeekdaySelector" description="Seven independent toggle buttons with caller-owned content and state." width="wide">
     <Example key={`${args.state}:${args.size}:${args.disabled}:${globals.storyContentProfile}`} {...args} portuguese={String(globals.storyContentProfile).startsWith("pt")} />
   </FoundationStoryPage>,
@@ -55,7 +55,7 @@ export const Unanswered: Story = { args: { state: "unanswered" }, play: async ({
   const canvas = within(canvasElement), m = copy[String(globals.storyContentProfile).startsWith("pt") ? "pt" : "en"];
   await expect(canvas.getByRole("group")).toHaveAccessibleDescription(m.unanswered);
   await expect(canvas.getByRole("status")).toHaveTextContent("unknown");
-  await userEvent.click(canvas.getByRole("button", { name: m.full[0] }));
+  await userEvent.click(canvas.getByRole("button", { name: `${m.short[0]} ${m.full[0]}` }));
   await expect(canvas.getByRole("status")).toHaveTextContent('["mon"]');
   await checkLayout(canvasElement, "md");
 } };
@@ -87,12 +87,12 @@ export const Disabled: Story = { args: { disabled: true }, play: async ({ canvas
 export const LargeTargets: Story = { args: { size: "lg" }, play: async ({ canvasElement }) => checkLayout(canvasElement, "lg") };
 export const NativeKeyboard: Story = { play: async ({ canvasElement, globals }) => {
   const canvas = within(canvasElement), m = copy[String(globals.storyContentProfile).startsWith("pt") ? "pt" : "en"];
-  const monday = canvas.getByRole("button", { name: m.full[0] }), tuesday = canvas.getByRole("button", { name: m.full[1] });
+  const monday = canvas.getByRole("button", { name: `${m.short[0]} ${m.full[0]}` }), tuesday = canvas.getByRole("button", { name: `${m.short[1]} ${m.full[1]}` });
   monday.focus(); await userEvent.keyboard(" ");
   await expect(monday).toHaveFocus(); await expect(monday).toHaveAttribute("aria-pressed", "false");
   await userEvent.keyboard("{Tab}{Enter}");
   await expect(tuesday).toHaveFocus(); await expect(tuesday).toHaveAttribute("aria-pressed", "true");
-  await expect(canvas.getByRole("button", { name: m.full[2] })).toHaveAttribute("aria-pressed", "true");
+  await expect(canvas.getByRole("button", { name: `${m.short[2]} ${m.full[2]}` })).toHaveAttribute("aria-pressed", "true");
   await expect(canvas.getByRole("status")).toHaveTextContent('["tue","wed","fri"]');
   await checkLayout(canvasElement, "md");
 } };

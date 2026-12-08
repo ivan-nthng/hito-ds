@@ -77,7 +77,7 @@ const meta = {
   title: "Components/Collections/Card",
   component: Card,
   tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["size", "layout", "elevation", "content"] } },
+  parameters: { figma: {"label":"Card in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8815-178","related":[{"exportName":"CardHeader","label":"CardHeader in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9228-418"}]}, layout: "fullscreen", controls: { include: ["size", "layout", "elevation", "content"] } },
   args: { size: "compact", layout: "responsive", elevation: "none", content: "actions" },
   argTypes: {
     size: { control: "select", options: cardSizes },
@@ -86,7 +86,7 @@ const meta = {
     content: { control: "select", options: ["text", "header", "actions"] },
   },
   render: (args, { globals }) => (
-    <FoundationStoryPage title="Card" description="A content container. In Figma, Card/Compact padding and Card/Comfortable padding are in Layout · density. Responsive padding and radius are in Layout · viewport.">
+    <FoundationStoryPage title="Card" description="A content container. Fixed or responsive geometry controls padding and radius together; the parent controls width.">
       <Example {...args} profile={globals.storyContentProfile} />
     </FoundationStoryPage>
   ),
@@ -96,10 +96,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Card in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8815-178",
-    },
+    figma: {"label":"Card in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8815-178","related":[{"exportName":"CardHeader","label":"CardHeader in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9228-418"}]},
   },
   tags: ["context-matrix"],
   play: async ({ args, canvasElement, globals }) => {
@@ -233,7 +230,7 @@ async function checkHeaders(canvasElement: HTMLElement, profile: unknown) {
 export const Header: Story = {
   args: { headerContent: "both", headingLevel: 2 },
   parameters: { controls: { include: ["size", "layout", "elevation", "headerContent", "headingLevel"] },
-    figma: { label: "Shared CardHeader", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9228-446" } },
+    figma: { label: "Shared CardHeader", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9228-446" } },
   argTypes: { headerContent: { control: "select", options: headerContents }, headingLevel: { control: "select", options: [1, 2, 3] } },
   render: ({ headerContent = "both", headingLevel, size, layout, elevation }, { globals }) => <FoundationStoryPage title="CardHeader" description="An optional section title with adjacent and overflow actions. Card owns its geometry; callers own native controls, copy and permissions.">
     <HeaderExample headingLevel={headingLevel} size={size} layout={layout} elevation={elevation} mode={headerContent} profile={globals.storyContentProfile} />
@@ -298,7 +295,7 @@ function HeaderFeedbackExample({ profile }: { profile: unknown }) {
 }
 export const HeaderSaveFeedback: Story = {
   tags: ["context-matrix"],
-  parameters: { controls: { disable: true }, figma: { label: "Reused CardHeader primitive · caller owns save feedback", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9228-446" } },
+  parameters: { controls: { disable: true }, figma: { label: "Reused CardHeader primitive · caller owns save feedback", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9228-446" } },
   render: (_, { globals }) => <FoundationStoryPage title="CardHeader · Save feedback" description="Caller-owned status beside CardHeader. A reserved row prevents layout shifts; the standard Popover holds recovery details. The caller owns persistence and confirmed-save truth.">
     <HeaderFeedbackExample profile={globals.storyContentProfile} />
   </FoundationStoryPage>,
@@ -375,7 +372,7 @@ export const Geometry: Story = {
   render: (_, { globals }) => {
     const copy = getCopy(globals.storyContentProfile);
     return (
-      <FoundationStoryPage title="Card geometry" description="Compare Padding/Responsive compact, Padding/Responsive comfortable, Radius/Compact Card and Radius/Comfortable Card. Elevation is independent.">
+      <FoundationStoryPage title="Card geometry" description="Size, responsive geometry and elevation remain independent.">
         <FoundationSpecimenGrid lang={copy.lang}>
           {cardLayouts.flatMap(layout => cardSizes.flatMap(size => cardElevations.map(elevation => (
             <FoundationSpecimen key={`${layout}-${size}-${elevation}`} label={`${size} · ${layout} · ${elevation}`}>

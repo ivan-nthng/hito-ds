@@ -22,7 +22,7 @@ const meta = {
     error: "",
     disabled: false,
   },
-  parameters: {
+  parameters: { figma: {"label":"RadioGroup in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13348-723"},
     controls: {
       include: [
         "legend",

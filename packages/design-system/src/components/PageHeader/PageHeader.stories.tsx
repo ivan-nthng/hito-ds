@@ -12,7 +12,7 @@ const meta = {
   component: PageHeader,
   tags: ["test"],
   args: { title: "" },
-  parameters: { layout: "fullscreen" },
+  parameters: { figma: {"label":"PageHeader in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9534-15"}, layout: "fullscreen" },
 } satisfies Meta<typeof PageHeader>;
 
 export default meta;

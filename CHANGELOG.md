@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — coordinated release candidate, 2026-12-08
+
+- Add26 existing native monochrome icons through the public Icon catalogue; retain existing glyphs and complete the inherited Plus-S node reference.
+- Link69 React families /82 component exports to canonical native representations and exact Storybook examples. Text styles, composed slots, supporting states and static/manual limits remain explicit.
+- Validate public props, literal values, tokens, built story IDs and reciprocal node links after Storybook build; generated API navigation distinguishes components, types and utilities.
+- Retain the accepted Tab-only focus indicator and AppShell behavior. Native Code Connect remains unavailable for this library plan; registration and publication are separate from checked source links.
+
+This local candidate is not a registry, team-library or Community publication receipt. Integration Manager records the coordinated release identities and actual published states.
+
 ## 2026-11-19 — Agent-assisted setup
 
 - Published the [agent setup guide](https://github.com/ivan-nthng/hito-ds/blob/main/docs/ai.md#agent-assisted-setup): configure colors, fonts, radius and density through the installed package while preserving existing preferences.

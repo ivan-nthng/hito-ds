@@ -60,6 +60,8 @@ export type DateFieldProps = {
   draftResetKey?: number;
   readOnly?: boolean;
   required?: boolean;
+  /** Show the locale format alongside any caller hint. */
+  showFormatHint?: boolean;
   size?: ControlSize;
   /** Native form validity for a composite control's day-level restriction. */
   validationMessage?: string;
@@ -97,6 +99,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       draftResetKey,
       readOnly = false,
       required = false,
+      showFormatHint = true,
       size = "md",
       validationMessage,
       value,
@@ -230,12 +233,12 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       <Field
         controlId={controlId}
         error={visibleError}
-        hint={
+        hint={showFormatHint ? (
           <>
             {segmentCopy[locale].format}: {dateFormatHint(locale)}
             {hint ? <> · {hint}</> : null}
           </>
-        }
+        ) : hint}
         label={label}
         labelSize={labelSize}
         required={required}

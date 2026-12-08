@@ -24,6 +24,10 @@ test("package adapter validates outside the repository and still rejects missing
   const missing = run();
   assert.notEqual(missing.status, 0);
   assert.match(missing.stderr, /Registry CSS variable is missing: --color-surface-canvas/u);
+  await writeFile(cssPath, css + "\n:root { --hito-tint-surface-unknown: initial; }\n");
+  const unowned = run();
+  assert.notEqual(unowned.status, 0);
+  assert.match(unowned.stderr, /Unowned writable CSS custom property remains: --hito-tint-surface-unknown/u);
   await writeFile(cssPath, css);
 
   const changed = JSON.parse(manifest);

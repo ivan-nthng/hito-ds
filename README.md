@@ -34,7 +34,7 @@ The site dev server prints its local URL. Run `npm run storybook` for the separa
 ## Install and start setup
 
 ```sh
-npm install @hito-ds/react@0.3.1 --save-exact
+npm install @hito-ds/react@0.4.0 --save-exact
 ```
 
 **Installing in a terminal:** npm installs the package; it does not start a conversation or wire it into your app. Copy this request into your coding agent:

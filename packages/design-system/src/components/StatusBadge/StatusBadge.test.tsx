@@ -4,6 +4,18 @@ import { describe, expect, it, vi } from "vitest";
 import { StatusBadge } from "./StatusBadge";
 
 describe("StatusBadge", () => {
+  it("owns the status marker while preserving a caller callback ref", () => {
+    const cleanup = vi.fn();
+    const ref = vi.fn(() => cleanup);
+    const { rerender } = render(<StatusBadge as="button" ref={ref} intent="success" label="Done"
+      icon="general/status-check-circle" data-hito-status-badge-paint="success-solid" />);
+    const node = screen.getByRole("button", { name: "Done" });
+    expect(ref).toHaveBeenCalledWith(node);
+    expect(node.hasAttribute("data-hito-status-badge-paint")).toBe(false);
+    rerender(<StatusBadge intent="success" label="Done" icon="general/status-check-circle" />);
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
   it("opts into one native button with a forwarded ref, internal chevron and unchanged pending label", () => {
     const ref = createRef<HTMLButtonElement>(), action = vi.fn();
     const { rerender } = render(<StatusBadge as="button" ref={ref} label="Not started" icon="general/status-dashed-circle" size="sm" onClick={action} />);

@@ -27,7 +27,7 @@ function Example({ loading, profile }: Args & { profile: unknown }) {
 }
 const meta = {
   id: "patterns-sign-in-prompt", title: "Patterns/Forms & Validation/SignInPrompt", tags: ["test"],
-  args: { loading: false }, parameters: { layout: "fullscreen", controls: { include: ["loading"] } },
+  args: { loading: false }, parameters: { figma: {"label":"SignInPrompt in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9451-71"}, layout: "fullscreen", controls: { include: ["loading"] } },
   argTypes: { loading: { control: "boolean" } },
   render: (args, { globals }) => <FoundationStoryPage title="SignInPrompt" description="An explicit Google action in a contextual desktop popover or compact mobile sheet. The caller owns authentication.">
     <Example {...args} profile={globals.storyContentProfile} />

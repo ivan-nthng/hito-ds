@@ -85,11 +85,11 @@
     background: var(--color-surface-neutral-subtle-pressed);
   }
 
-  .root:focus-visible {
+  .root:focus {
     outline: none;
   }
 
-  .root:focus-visible::before {
+  :global(:root[data-hito-keyboard-navigation]) .root:focus:not(:disabled, [aria-disabled="true"])::before {
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
   }

@@ -8,7 +8,7 @@
   .menu > * { border: 0; }
   .item { --menu-command-color: var(--color-text-primary); cursor: pointer; }
   .itemLabel, .item > [aria-hidden="true"] [data-icon-name] { color: var(--menu-command-color); }
-  .item:focus-visible { outline-offset: calc(var(--focus-indicator-width) * -1); background: var(--color-surface-neutral-subtle-default); }
+  :global(:root[data-hito-keyboard-navigation]) .item:focus{ outline-offset: calc(var(--focus-indicator-width) * -1); background: var(--color-surface-neutral-subtle-default); }
   .item[data-destructive] { --menu-command-color: var(--color-text-destructive-default); }
   .item[aria-disabled="true"] { --menu-command-color: var(--color-text-disabled); --color-text-secondary: var(--menu-command-color); cursor: default; }
   .item[aria-disabled="true"]:hover { background: transparent; }

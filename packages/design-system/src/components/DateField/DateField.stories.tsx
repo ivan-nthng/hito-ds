@@ -61,7 +61,7 @@ const meta = {
     value: { control: "text" },
     width: { control: "inline-radio", options: ["fill", "hug"] },
   },
-  parameters: { layout: "fullscreen" },
+  parameters: { figma: {"label":"DateField in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13350-2389"}, layout: "fullscreen" },
 } satisfies Meta<DateFieldProps>;
 
 export default meta;

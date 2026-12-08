@@ -79,7 +79,7 @@ const meta = {
     onValueChange: { control: false },
     onQuickPeriodChange: { control: false },
   },
-  parameters: { layout: "fullscreen", figma: { label: "Assembled Calendar in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9080-653" } },
+  parameters: { layout: "fullscreen", figma: {"label":"DateRangePicker in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13351-2473"} },
 } satisfies Meta<DateRangePickerProps>;
 
 export default meta;
@@ -87,7 +87,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   tags: ["context-matrix"],
-  parameters: { figma: { label: "Regular desktop Calendar in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9082-739" } },
+  parameters: { figma: {"label":"DateRangePicker in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13351-2473"} },
   render: (args) => <main className={styles.page}>
     <Text as="h1" variant="heading-lg">DateRangePicker</Text>
     <Text className={styles.secondary} variant="body-base">Choose two inclusive endpoints or a caller-supplied quick period, then Apply.</Text>
@@ -95,6 +95,12 @@ export const Playground: Story = {
   </main>,
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("button", { name: /Open date range picker/ }));
+    const panel = within(canvas.getByRole("dialog"));
+    const start = panel.getByRole("textbox", { name: "Start date Month" });
+    const grid = panel.getAllByRole("grid")[0];
+    expect(grid.compareDocumentPosition(start) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(panel.queryByText(/^Format:/)).toBeNull();
+    expect(panel.getByText(/^Selected range:/).getBoundingClientRect().width).toBe(1);
     if (window.matchMedia("(max-width: 39.999rem)").matches) {
       await expect(canvas.getByRole("grid", { name: "September 2026" })).toBeVisible();
       await expect(canvas.queryByRole("grid", { name: "August 2026" })).toBeNull();
@@ -115,7 +121,7 @@ export const CompactDesktop: Story = {
   name: "Compact desktop",
   args: { calendarLayout: "compact" },
   tags: ["context-matrix"],
-  parameters: { figma: { label: "Compact desktop Calendar in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9082-1311" } },
+  parameters: { figma: { label: "Compact desktop Calendar in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9082-1311" } },
   render: (args) => <main className={styles.page}>
     <Text as="h1" variant="heading-lg">Compact Calendar</Text>
     <div className={styles.measure}><StatefulPicker {...args} /></div>
@@ -208,7 +214,7 @@ export const ResponsiveCompact: Story = {
 
 export const MonthYearNavigation: Story = {
   name: "Month and year",
-  parameters: { viewport: { defaultViewport: "narrow" }, figma: { label: "Mobile month and year navigation in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9084-1825" } },
+  parameters: { viewport: { defaultViewport: "narrow" }, figma: { label: "Mobile month and year navigation in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9084-1825" } },
   render: (args) => <main className={styles.page}>
     <Text as="h1" variant="heading-lg">Month and year</Text>
     <div className={styles.measure}><StatefulPicker {...args} /></div>
@@ -227,7 +233,7 @@ export const MonthYearNavigation: Story = {
 
 export const MobilePresets: Story = {
   name: "Mobile presets",
-  parameters: { viewport: { defaultViewport: "narrow" }, figma: { label: "Mobile preset navigation in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9084-1584" } },
+  parameters: { viewport: { defaultViewport: "narrow" }, figma: { label: "Mobile preset navigation in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9084-1584" } },
   render: (args) => <main className={styles.page}>
     <Text as="h1" variant="heading-lg">Mobile presets</Text>
     <div className={styles.measure}><StatefulPicker {...args} /></div>
@@ -245,7 +251,7 @@ export const MobilePresets: Story = {
 export const DarkMobile: Story = {
   name: "Dark mobile",
   globals: { colorScheme: "dark" },
-  parameters: { viewport: { defaultViewport: "narrow" }, figma: { label: "Dark mobile Calendar in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9084-2587" } },
+  parameters: { viewport: { defaultViewport: "narrow" }, figma: { label: "Dark mobile Calendar in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9084-2587" } },
   render: (args) => <main className={styles.page}>
     <Text as="h1" variant="heading-lg">Dark mobile Calendar</Text>
     <div className={styles.measure}><StatefulPicker {...args} /></div>
@@ -269,7 +275,7 @@ export const PortugueseLongCopy: Story = {
 export const NarrowPortuguese: Story = {
   name: "Narrow Portuguese",
   tags: ["context-matrix"],
-  parameters: { controls: { disable: true }, viewport: { defaultViewport: "narrow" }, figma: { label: "Mobile Calendar in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9084-1316" } },
+  parameters: { controls: { disable: true }, viewport: { defaultViewport: "narrow" }, figma: { label: "Mobile Calendar in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9084-1316" } },
   render: () => <main className={styles.page}>
     <Text as="h1" variant="heading-lg">Período de relatório</Text>
     <div className={styles.measure}><StatefulPicker legend="Período" locale="pt" quickPeriods={exampleQuickPeriods} todayDay={exampleReferenceDay} value={{ startDay: "2026-09-24", endDay: "2026-09-30" }} /></div>

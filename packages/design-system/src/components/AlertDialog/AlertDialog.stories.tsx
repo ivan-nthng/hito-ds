@@ -1,3 +1,4 @@
+import { AlertDialog } from "./AlertDialog";
 import { StrictMode } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
@@ -7,8 +8,9 @@ import { alertDialogCopy } from "./AlertDialog.content.story";
 import { AlertDialogLifecycleExample } from "./AlertDialog.lifecycle.story";
 
 const meta = {
+  subcomponents: { AlertDialog },
   id: "overlays-alert-dialog", title: "Components/Overlays/AlertDialog", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["scenario", "confirmIntent"] } },
+  parameters: { figma: {"label":"AlertDialog in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8569-7"}, layout: "fullscreen", controls: { include: ["scenario", "confirmIntent"] } },
   args: { scenario: "confirmation", confirmIntent: "destructive" },
   argTypes: {
     scenario: { control: "select", options: ["confirmation", "pending-error", "long-content"], description: "A consequential decision, caller-owned pending/error, or supporting content." },
@@ -91,10 +93,7 @@ function geometry(dialog: HTMLElement, safeArea = { top: 0, right: 0, bottom: 0,
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "AlertDialog in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8569-7",
-    },
+    figma: {"label":"AlertDialog in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8569-7"},
   },
   tags: ["context-matrix"],
 };

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { FoundationStoryPage } from "../../foundations/FoundationStoryLayout";
 import { commentActionName, getTableCopy, TableCellPatterns, TableExample, type TableExampleArgs, type TableExampleState } from "../../storybook/table.story";
-import { Table, TableBody, TableCaption, TableCell, TableHeader, TableHeaderCell, TableRow, tableDensities } from "./Table";
+import { Table, TableBody, TableCaption, TableCell, TableHeader, TableHeaderCell, TableHeaderContent, TableRow, tableDensities } from "./Table";
 import { StatusBadge } from "../StatusBadge/StatusBadge";
 import { FilterBarExample } from "../../storybook/filter-bar.story";
 import { filterBarCopy } from "../../storybook/filter-bar-content.story";
@@ -10,13 +10,14 @@ import { TableBasicRecipes, TableInteractiveRecipes, TableRichRecipes } from "..
 
 type Args = TableExampleArgs & { state: TableExampleState };
 const meta = {
+  subcomponents: { Table, TableBody, TableCaption, TableCell, TableHeader, TableHeaderCell, TableHeaderContent, TableRow },
   id: "data-table",
   title: "Components/Collections/Table",
   tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"Table in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128","related":[{"exportName":"TableCaption","label":"TableCaption in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128"},{"exportName":"TableHeader","label":"TableHeader in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128"},{"exportName":"TableBody","label":"TableBody in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128"},{"exportName":"TableRow","label":"TableRow in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8875-38"},{"exportName":"TableHeaderCell","label":"TableHeaderCell in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8874-2"},{"exportName":"TableCell","label":"TableCell in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8874-2"},{"exportName":"TableHeaderContent","label":"TableHeaderContent in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9599-7606"}]},
     layout: "fullscreen",
     controls: { include: ["density", "rowHighlight", "selection", "editableComments"] },
-    docs: { description: { component: "[Table toolbar and states composition in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8940-2230)" } },
+    docs: { description: { component: "[Table toolbar and states composition in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8940-2230)" } },
   },
   args: { density: "compact", rowHighlight: true, selection: true, editableComments: true, state: "loading" },
   argTypes: {
@@ -52,11 +53,8 @@ async function checkStructure(canvasElement: HTMLElement) {
 export const Playground: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: {
-      label: "Compact data table in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-18213",
-    },
-    docs: { description: { story: "[Table master in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8876-128)" } },
+    figma: {"label":"Table in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128","related":[{"exportName":"TableCaption","label":"TableCaption in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128"},{"exportName":"TableHeader","label":"TableHeader in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128"},{"exportName":"TableBody","label":"TableBody in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8876-128"},{"exportName":"TableRow","label":"TableRow in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8875-38"},{"exportName":"TableHeaderCell","label":"TableHeaderCell in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8874-2"},{"exportName":"TableCell","label":"TableCell in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8874-2"},{"exportName":"TableHeaderContent","label":"TableHeaderContent in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9599-7606"}]},
+    docs: { description: { story: "[Table master in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8876-128)" } },
   },
   play: async ({ canvasElement }) => checkStructure(canvasElement),
 };
@@ -64,7 +62,7 @@ export const ComfortableData: Story = {
   name: "Comfortable data",
   tags: ["context-matrix"],
   args: { density: "comfortable" },
-  parameters: { figma: { label: "Comfortable data table in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-18651" } },
+  parameters: { figma: { label: "Comfortable data table in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-18651" } },
   play: async ({ canvasElement }) => checkStructure(canvasElement),
 };
 export const WithFilters: Story = {
@@ -72,7 +70,7 @@ export const WithFilters: Story = {
   tags: ["context-matrix"],
   parameters: {
     controls: { include: ["density"] },
-    figma: { label: "Table with applied filters in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-2685" },
+    figma: { label: "Table with applied filters in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-2685" },
   },
   render: (args, { globals }) => <FilterBarExample density={args.density} initialFilters selection profile={globals.storyContentProfile} />,
   play: async ({ canvasElement }) => checkStructure(canvasElement),
@@ -129,8 +127,8 @@ export const CellPatterns: Story = {
   tags: ["context-matrix"],
   parameters: {
     controls: { include: ["density"] },
-    figma: { label: "Basic Table cells in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8886-222" },
-    docs: { description: { story: "[ProgressBar component in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8988-62)" } },
+    figma: { label: "Basic Table cells in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8886-222" },
+    docs: { description: { story: "[ProgressBar component in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8988-62)" } },
   },
   render: (args, { globals }) => <FoundationStoryPage title="Table cell patterns" description="Plain and stacked text, real contact links, localized numbers, missing values and the public ProgressBar. Status, avatar, primary link, selection and actions are in Playground." width="wide">
     <TableCellPatterns density={args.density} profile={globals.storyContentProfile} />
@@ -151,7 +149,7 @@ export const CellPatterns: Story = {
 export const HeaderAndBasicRecipes: Story = {
   name: "Header & basic recipes",
   tags: ["context-matrix"],
-  parameters: { controls: { include: ["density"] }, figma: { label: "T1/T2 Table catalogue in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9569-3" } },
+  parameters: { controls: { include: ["density"] }, figma: { label: "Table cells in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8886-222" } },
   render: (args, { globals }) => <FoundationStoryPage title="Table header & basic cells" width="wide" description="Start, center and end alignment; column menu, settings and information; icon-only and icon-plus-text actions.">
     <TableBasicRecipes density={args.density} profile={globals.storyContentProfile} />
   </FoundationStoryPage>,
@@ -207,7 +205,7 @@ export const ComfortableHeaderRegression: Story = { ...HeaderBasicRegression, ta
 export const InteractiveCells: Story = {
   name: "Interactive cells",
   tags: ["context-matrix"],
-  parameters: { controls: { include: ["density"] }, figma: { label: "T2 interactive Table cells in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8886-222" } },
+  parameters: { controls: { include: ["density"] }, figma: { label: "T2 interactive Table cells in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8886-222" } },
   render: (args, { globals }) => <FoundationStoryPage title="Table interactive cells" width="wide" description="Header and row selection, Select and Combobox values, plus one or two independent icon actions.">
     <TableInteractiveRecipes density={args.density} profile={globals.storyContentProfile} />
   </FoundationStoryPage>,
@@ -245,7 +243,7 @@ export const InteractiveCellsRegression: Story = {
 export const RichCells: Story = {
   name: "Rich cells",
   tags: ["context-matrix"],
-  parameters: { controls: { include: ["density"] }, figma: { label: "T3 rich Table cells in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8923-1818" } },
+  parameters: { controls: { include: ["density"] }, figma: { label: "T3 rich Table cells in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8923-1818" } },
   render: (args, { globals }) => <FoundationStoryPage title="Table rich cells" width="wide" description="Avatar, StatusBadge and passive Tag alongside a selectable Chip.">
     <TableRichRecipes density={args.density} profile={globals.storyContentProfile} />
   </FoundationStoryPage>,
@@ -267,7 +265,7 @@ export const States: Story = {
   tags: ["context-matrix"],
   parameters: {
     controls: { include: ["density", "state"] },
-    figma: { label: "Loading table in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-19084" },
+    figma: { label: "Loading table in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-19084" },
   },
   render: (args, { globals }) => <FoundationStoryPage title="Table states" description="Keep the native headers and caption while loading, empty, or unable to load. Change the state using Controls." width="wide">
     <TableExample key={args.state} {...args} profile={globals.storyContentProfile} />
@@ -277,7 +275,7 @@ export const States: Story = {
 export const Empty: Story = {
   ...States,
   args: { state: "empty" },
-  parameters: { ...States.parameters, figma: { label: "Empty table in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-19224" } },
+  parameters: { ...States.parameters, figma: { label: "Empty table in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-19224" } },
   play: async ({ canvasElement, globals }) => {
     await checkStructure(canvasElement);
     await expect(within(canvasElement).getByRole("status")).toHaveTextContent(getTableCopy(globals.storyContentProfile).empty);
@@ -287,7 +285,7 @@ export const ErrorRetry: Story = {
   ...States,
   name: "Error & retry",
   args: { state: "error" },
-  parameters: { ...States.parameters, figma: { label: "Error and retry in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-19360" } },
+  parameters: { ...States.parameters, figma: { label: "Error and retry in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-19360" } },
   play: async ({ canvasElement, globals }) => {
     await checkStructure(canvasElement);
     const canvas = within(canvasElement);
@@ -301,7 +299,7 @@ export const NarrowLong: Story = {
   tags: ["context-matrix"],
   parameters: {
     viewport: { defaultViewport: "mobile1" },
-    figma: { label: "Narrow long-copy table in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-19505" },
+    figma: { label: "Narrow long-copy table in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-19505" },
   },
   render: args => <FoundationStoryPage title="Table · narrow long copy" width="wide" description="Long Portuguese content in a constrained viewport; columns remain scrollable.">
     <TableExample {...args} state="data" profile="pt-long" />
@@ -421,7 +419,7 @@ export const SaveFailure: Story = {
   ...SaveFailureRegression,
   name: "Save failure",
   tags: ["context-matrix"],
-  parameters: { figma: { label: "Table save failure in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-19937" } },
+  parameters: { figma: { label: "Table save failure in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-19937" } },
   play: async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
     const copy = getTableCopy(globals.storyContentProfile);

@@ -20,7 +20,7 @@ const familyDefinitions = [
     preferredFamily: "Poppins",
     figmaAdapterFamily: "Poppins",
     webFallbacks: Object.freeze([
-      'var(--font-hito-base-source, "Instrument Sans")',
+      'var(--font-hito-base-selection, var(--font-hito-base-source, "Instrument Sans"))',
       "system-ui",
       "-apple-system",
       "BlinkMacSystemFont",
@@ -47,17 +47,13 @@ const familyDefinitions = [
 ];
 
 export const semanticFontFamilies = Object.freeze(
-  familyDefinitions.map((definition) =>
-    Object.freeze({
-      ...definition,
-      webValue: [
-        `var(${definition.sourceCssVariable}, "${definition.preferredFamily}")`,
-        ...definition.webFallbacks,
-      ].join(", "),
-      identityStatus: "active-replaceable-adapter",
-      source: "google-fonts-vendored-woff2",
-    }),
-  ),
+  familyDefinitions.map((definition) => {
+    const selectionCssVariable = definition.sourceCssVariable.replace("-source", "-selection");
+    const webValue = [`var(${selectionCssVariable}, var(${definition.sourceCssVariable}, "${definition.preferredFamily}"))`, ...definition.webFallbacks].join(", ");
+    return Object.freeze({ ...definition, selectionCssVariable, webValue,
+      neutralWebValue: definition.id === "font/family/display" ? `var(${selectionCssVariable}, var(--type-family-base))` : webValue,
+      identityStatus: "active-replaceable-adapter", source: "google-fonts-vendored-woff2" });
+  }),
 );
 
 export const semanticFontFamiliesById = Object.freeze(

@@ -1,3 +1,4 @@
+import { FilterBar } from "./FilterBar";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { tableDensities, type TableDensity } from "../../components/Table/Table";
@@ -7,13 +8,14 @@ import { resolvedBackground } from "../../storybook/open-trigger-paint.story";
 
 type Args = { density: TableDensity; initialFilters: boolean; onAction?: (id: "export" | "share") => void };
 const meta = {
+  subcomponents: { FilterBar },
   id: "patterns-filter-bar",
   title: "Patterns/Search & Filtering/FilterBar",
   tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"FilterBar in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8940-2312"},
     layout: "fullscreen",
     controls: { include: ["density", "initialFilters"] },
-    docs: { description: { component: "[FilterBar master in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8940-2312) · [Approved Table interactions](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9648-483) · [Corrected filter search](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9665-1472). Synthetic fields demonstrate caller-owned interactions; product readers define their supported fields." } },
+    docs: { description: { component: "[FilterBar master in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8940-2312) · [Approved Table interactions](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9648-483) · [Corrected filter search](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9665-1472). Synthetic fields demonstrate caller-owned interactions; product readers define their supported fields." } },
   },
   args: { density: "comfortable", initialFilters: false, onAction: fn() },
   argTypes: {
@@ -61,7 +63,7 @@ async function checkFilterAction(canvasElement: HTMLElement, copy: ReturnType<ty
 }
 export const Playground: Story = {
   tags: ["context-matrix"],
-  parameters: { figma: { label: "FilterBar playground in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-2311" } },
+  parameters: { figma: {"label":"FilterBar in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8940-2312"} },
   play: async ({ canvasElement, globals }) => {
     await checkStructure(canvasElement);
     await checkFilterAction(canvasElement, filterBarCopy(globals.storyContentProfile), 0);
@@ -70,7 +72,7 @@ export const Playground: Story = {
 export const AppliedFilters: Story = {
   args: { initialFilters: true },
   tags: ["context-matrix"],
-  parameters: { figma: { label: "Applied filters in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-2685" } },
+  parameters: { figma: { label: "Applied filters in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-2685" } },
   play: async ({ canvasElement, globals }) => {
     await checkStructure(canvasElement);
     await checkFilterAction(canvasElement, filterBarCopy(globals.storyContentProfile), 2);
@@ -82,7 +84,7 @@ export const MultipleSorts: Story = {
   tags: ["context-matrix"],
   parameters: {
     controls: { include: ["density"] },
-    figma: { label: "Multiple sorts in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-2996" },
+    figma: { label: "Multiple sorts in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-2996" },
   },
   render: (args, { globals }) => <FilterBarExample {...args} initialFilters={false} initialSorts profile={globals.storyContentProfile} />,
   play: async ({ canvasElement }) => checkStructure(canvasElement),
@@ -92,14 +94,14 @@ export const MobileActions: Story = {
   args: { initialFilters: true },
   parameters: {
     viewport: { defaultViewport: "mobile1" },
-    figma: { label: "Mobile actions in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-3581" },
+    figma: { label: "Mobile actions in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-3581" },
   },
   play: async ({ canvasElement }) => checkStructure(canvasElement),
 };
 export const NoMatches: Story = {
   name: "No matches",
   tags: ["context-matrix"],
-  parameters: { figma: { label: "No matches in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8941-3371" } },
+  parameters: { figma: { label: "No matches in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8941-3371" } },
   play: async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
     const copy = filterBarCopy(globals.storyContentProfile);
@@ -112,7 +114,7 @@ export const NoMatches: Story = {
 export const MoreActions: Story = {
   name: "More actions",
   tags: ["context-matrix"],
-  parameters: { figma: { label: "Table More menu in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8952-6420" } },
+  parameters: { figma: { label: "Table More menu in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8952-6420" } },
   play: async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
     const copy = filterBarCopy(globals.storyContentProfile);

@@ -1,4 +1,9 @@
 "use client";
+
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
+
+
+import "../../focus-navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { List } from "../List/List";
 import type { ListItemSize } from "../ListItem/ListItem";
@@ -25,6 +30,7 @@ export function Listbox({
   onCommit: (value: string) => void;
   className?: string;
 }) {
+  const ownerFocusRef = useFieldFocusRef(focusRef);
   const enabled = options.filter((option) => !option.disabled);
   const initial =
     enabled.find((option) => option.value === value)?.value ??
@@ -44,7 +50,7 @@ export function Listbox({
   return (
     <List
       id={id}
-      ref={focusRef}
+      ref={ownerFocusRef}
       role="listbox"
       className={classNames(styles.list, className)}
       aria-label={label}

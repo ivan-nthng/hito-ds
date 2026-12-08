@@ -10,7 +10,7 @@ import { resolvedBackground } from "../../storybook/open-trigger-paint.story";
 
 const meta = {
   id: "overlays-menu", title: "Components/Overlays/Menu", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["scenario", "anchor", "size"] } },
+  parameters: { figma: {"label":"Menu in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8553-174"}, layout: "fullscreen", controls: { include: ["scenario", "anchor", "size"] } },
   args: { scenario: "commands", anchor: "start", size: "sm" },
   argTypes: {
     scenario: { control: "select", options: ["commands", "all-disabled", "long-menu", "submenus", "artwork"] },
@@ -49,10 +49,7 @@ function geometry(menu: HTMLElement) {
 }
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Menu in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8553-174",
-    },
+    figma: {"label":"Menu in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8553-174"},
   },
   tags: ["context-matrix"],
 };

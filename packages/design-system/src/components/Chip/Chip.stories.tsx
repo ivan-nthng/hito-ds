@@ -74,7 +74,7 @@ function Collection({ size, elevation, profile }: { size: ChipSize; elevation: C
 
 const meta = {
   id: "data-chip", title: "Components/Collections/Chip", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["behavior", "label", "leadingIcon", "size", "selected", "disabled", "elevation"] } },
+  parameters: { figma: {"label":"Chip in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8921-117"}, layout: "fullscreen", controls: { include: ["behavior", "label", "leadingIcon", "size", "selected", "disabled", "elevation"] } },
   args: { behavior: "selectable", label: "", leadingIcon: undefined, size: "md", selected: false, disabled: false, elevation: "flat" },
   argTypes: {
     behavior: { control: "inline-radio", options: chipBehaviors },
@@ -98,10 +98,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: {
-      label: "Selectable Chip in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8921-117",
-    },
+    figma: {"label":"Chip in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8921-117"},
   },
   play: async ({ canvasElement, args, globals }) => {
     const chip = canvasElement.querySelector<HTMLElement>("[data-chip]")!;
@@ -122,7 +119,7 @@ export const SelectedValues: Story = {
     controls: { include: ["size", "elevation"] },
     figma: {
       label: "Removable Chip in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8921-244",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8921-244",
     },
   },
   args: { behavior: "removable" },
@@ -159,7 +156,7 @@ export const GeometryAndInteraction: Story = {
     controls: { disable: true },
     figma: {
       label: "Chip overview in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8921-257",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8921-257",
     },
   },
   render: (_, { globals }) => {

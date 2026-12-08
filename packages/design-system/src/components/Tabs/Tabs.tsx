@@ -129,7 +129,7 @@ export function Tabs({ items, value, onValueChange, label, size = "md", appearan
         role="tab"
         aria-selected={selected === item.id}
         aria-controls={`${instance}-panel-${item.id}`}
-        aria-label={item.count ? `${item.label}, ${item.count.label}` : undefined}
+        aria-label={item.count ? `${item.label} ${item.count.label.startsWith(item.count.display) ? item.count.label : `${item.count.display} (${item.count.label})`}` : undefined}
         tabIndex={!item.disabled && (selected === item.id || (!selected && enabled[0]?.id === item.id)) ? 0 : -1}
         disabled={item.disabled}
         size={size}
@@ -142,7 +142,7 @@ export function Tabs({ items, value, onValueChange, label, size = "md", appearan
         onClick={event => { onValueChange(item.id); reveal(event.currentTarget); }}
       >
         <span className={styles.tabCopy}>
-          {item.label}
+          {item.label}{item.count ? " " : null}
           {item.count ? <span aria-hidden className={styles.count}>{item.count.display}</span> : null}
         </span>
       </Button>)}

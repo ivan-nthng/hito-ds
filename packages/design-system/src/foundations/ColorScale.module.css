@@ -6,4 +6,4 @@
   background: var(--primitive-color);
 }
 
-.region:focus-visible { outline: var(--focus-indicator-width) solid var(--focus-indicator-color); outline-offset: var(--focus-indicator-offset); }
+:global(:root[data-hito-keyboard-navigation]) .region:focus { outline: var(--focus-indicator-width) solid var(--focus-indicator-color); outline-offset: var(--focus-indicator-offset); }

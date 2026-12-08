@@ -58,7 +58,7 @@ const meta = {
       options: validationStates,
     },
   },
-  parameters: {
+  parameters: { figma: {"label":"Textarea in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8409-63"},
     controls: {
       include: [
         "width",
@@ -81,10 +81,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Textarea in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8409-63",
-    },
+    figma: {"label":"Textarea in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8409-63"},
   },
   render: (args) => (
     <div className={styles.measure}>

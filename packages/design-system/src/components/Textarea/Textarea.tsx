@@ -8,6 +8,7 @@ import { classNames } from "../class-names";
 import type { ControlSize } from "../control-size";
 import { Icon } from "../Icon/Icon";
 import type { IconName } from "../Icon/icon-catalog";
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
 import { inputFrameStyles } from "../input-frame/InputFrame";
 import {
   resolveControlState,
@@ -53,6 +54,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref,
   ) {
+    const focusRef = useFieldFocusRef(ref);
     const state = resolveControlState({
       ariaInvalid,
       disabled,
@@ -76,7 +78,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         data-validation-state={state.resolvedValidationState}
         disabled={disabled}
         readOnly={readOnly}
-        ref={ref}
+        ref={focusRef}
         rows={rows}
         style={
           width === "hug"

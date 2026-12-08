@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit --pretty false -p tsconfig.json"
   },
   "dependencies": {
-    "@hito-ds/react": "0.1.0"
+    "@hito-ds/react": "0.4.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.0",

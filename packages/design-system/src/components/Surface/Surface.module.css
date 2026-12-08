@@ -10,6 +10,17 @@
     color: var(--color-text-primary);
   }
 
+  .root[data-hito-standard-tint-boundary] {
+    --surface-standard-background: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
+
+    background: var(--surface-standard-background);
+  }
+  @media (forced-colors: none) {
+    .root[data-hito-owned-tint-paint="surface"] {
+      background: var(--hito-owned-tint-background, var(--surface-background));
+    }
+  }
+
   @media (forced-colors: active) {
     .root {
       border: var(--border-width-default) solid CanvasText;

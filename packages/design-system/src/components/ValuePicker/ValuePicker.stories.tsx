@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
@@ -12,7 +13,7 @@ const options = [
   { value: "blocked", label: "Unavailable", disabled: true },
 ];
 
-const figmaUrl = "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9149-23463";
+const figmaUrl = "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9149-23463";
 const meta = {
   id: "fields-value-picker",
   title: "Components/Fields/ValuePicker",
@@ -20,7 +21,7 @@ const meta = {
   tags: ["test"],
   parameters: {
     layout: "fullscreen",
-    figma: { label: "ValuePicker in Figma", url: figmaUrl },
+    figma: {"label":"ValuePicker in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9149-23463"},
     controls: { include: ["source", "value", "placeholder", "label", "disabled"] },
   },
   args: {
@@ -100,6 +101,12 @@ export const CustomDisabled: Story = { tags: hidden, args: { source: "custom", d
 
 export const KeyboardSelection: Story = {
   tags: hidden,
+  render: function Render(args) {
+    const [value, setValue] = useState(args.value);
+    return <FoundationStoryPage title="Keyboard ValuePicker" description="This controlled fixture owns and commits its selected value.">
+      <ValuePicker {...args} value={value} onValueChange={setValue} />
+    </FoundationStoryPage>;
+  },
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("combobox");
     trigger.focus();

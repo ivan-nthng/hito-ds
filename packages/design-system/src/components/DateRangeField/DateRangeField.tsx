@@ -31,6 +31,7 @@ export type DateRangeFieldProps = {
   required?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
+  showFormatHint?: DateFieldProps["showFormatHint"];
   size?: DateFieldProps["size"];
   labelSize?: DateFieldProps["labelSize"];
   appearance?: DateFieldProps["appearance"];
@@ -68,6 +69,7 @@ export const DateRangeField = forwardRef<HTMLFieldSetElement, DateRangeFieldProp
   required = false,
   disabled = false,
   readOnly = false,
+  showFormatHint,
   size = "md",
   labelSize,
   appearance = "outlined",
@@ -125,6 +127,7 @@ export const DateRangeField = forwardRef<HTMLFieldSetElement, DateRangeFieldProp
         onValueChange={(day) => changeEndpoint("startDay", day)}
         readOnly={readOnly}
         required={endpointsRequired}
+        showFormatHint={showFormatHint}
         size={size}
         value={shownDraft.startDay}
       />
@@ -141,6 +144,7 @@ export const DateRangeField = forwardRef<HTMLFieldSetElement, DateRangeFieldProp
         onValueChange={(day) => changeEndpoint("endDay", day)}
         readOnly={readOnly}
         required={endpointsRequired}
+        showFormatHint={showFormatHint}
         size={size}
         validationMessage={endError ?? pendingValidationMessage}
         value={shownDraft.endDay}

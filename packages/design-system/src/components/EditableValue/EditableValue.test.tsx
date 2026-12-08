@@ -15,7 +15,7 @@ describe("EditableValue explicit Cancel", () => {
     const user = userEvent.setup(); const onCommit = vi.fn(); const onCancel = vi.fn();
     render(<EditableValue label="Name" value="Confirmed" onCommit={onCommit} onCancel={onCancel}
       commitOnBlur cancelLabel="Discard draft" validate={next => next === "invalid" ? "Invalid" : undefined} />);
-    const trigger = screen.getByRole("button", { name: "Edit Name" });
+    const trigger = screen.getByRole("button", { name: /^Name .* Edit$/ });
     await user.click(trigger);
     const input = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(input, { target: { value: draft } });
@@ -25,15 +25,15 @@ describe("EditableValue explicit Cancel", () => {
     expect(cancel.getAttribute("data-intent")).toBe("neutral");
     await user.click(cancel);
     expect(screen.queryByRole("textbox")).toBeNull(); expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.getByRole("button", { name: "Edit Name" }).textContent).toContain("Confirmed");
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Edit Name" }));
+    expect(screen.getByRole("button", { name: /^Name .* Edit$/ }).textContent).toContain("Confirmed");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     expect(onCancel).toHaveBeenCalledOnce(); expect(onCommit).not.toHaveBeenCalled();
   });
 
   it("allows keyboard Cancel, keeping Clear and Save inside the same blur boundary", async () => {
     const user = userEvent.setup(); const onCommit = vi.fn(); const onCancel = vi.fn();
     render(<EditableValue label="Name" value="Confirmed" onCommit={onCommit} onCancel={onCancel} commitOnBlur />);
-    await user.click(screen.getByRole("button", { name: "Edit Name" }));
+    await user.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "Draft" } });
     await user.tab(); await user.tab(); await user.tab();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Cancel" }));
@@ -44,7 +44,7 @@ describe("EditableValue explicit Cancel", () => {
   it("disables Cancel during a pending save and can discard a rejected draft", async () => {
     const pending = deferredCommit(); const onCommit = vi.fn(() => pending.promise); const onCancel = vi.fn();
     render(<EditableValue label="Name" value="Confirmed" onCommit={onCommit} onCancel={onCancel} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "Draft" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     const cancel = screen.getByRole<HTMLButtonElement>("button", { name: "Cancel" });
@@ -57,7 +57,7 @@ describe("EditableValue explicit Cancel", () => {
 
   it("offers no rollback action in automatic change mode", () => {
     render(<EditableValue label="Name" value="Confirmed" onCommit={vi.fn()} commitMode="change" />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
   });
 });
@@ -66,7 +66,7 @@ describe("EditableValue change commits", () => {
   it("validates an enclosing command's Apply, preserving the prefix-free buffer and deduplicating pending Apply", async () => {
     const ref = createRef<EditableValueHandle>(); const pending = deferredCommit(); const onCommit = vi.fn(() => pending.promise);
     render(<EditableValue ref={ref} label="Price" prefix="R$" value="150,00" onCommit={onCommit} validate={value => value === "bad" ? "Invalid amount" : undefined} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Price" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Price .* Edit$/ }));
     const input = screen.getByRole("textbox", { name: "Price" }) as HTMLInputElement;
     expect(input.value).toBe("150,00");
     fireEvent.change(input, { target: { value: "bad" } });
@@ -83,7 +83,7 @@ describe("EditableValue change commits", () => {
   it("follows confirmed autofill in a settled editor without resubmitting or overwriting newer typing", async () => {
     const onCommit = vi.fn();
     const { rerender } = render(<EditableValue label="Street" value="Old street" commitMode="change" onCommit={onCommit} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Street" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Street .* Edit$/ }));
     const input = screen.getByRole("textbox", { name: "Street" }) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "" } });
     await act(async () => undefined);
@@ -120,7 +120,7 @@ describe("EditableValue change commits", () => {
     const first = deferredCommit(); const second = deferredCommit();
     const onCommit = vi.fn().mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
     const { container } = render(<><EditableValue label="Name" value="Original" commitMode="change" onCommit={onCommit} /><button>Elsewhere</button></>);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const input = screen.getByRole("textbox", { name: "Name" }) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "A" } });
     expect(input.readOnly).toBe(false);
@@ -139,7 +139,7 @@ describe("EditableValue change commits", () => {
     const requests = [deferredCommit(), deferredCommit(), deferredCommit()];
     const onCommit = vi.fn().mockReturnValueOnce(requests[0].promise).mockReturnValueOnce(requests[1].promise).mockReturnValueOnce(requests[2].promise);
     const { container } = render(<EditableValue label="Name" value="Original" commitMode="change" onCommit={onCommit} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const input = screen.getByRole("textbox", { name: "Name" });
     for (const value of ["A", "B", "A"]) fireEvent.change(input, { target: { value } });
     await act(async () => { requests[0].resolve(); requests[1].resolve(); });
@@ -154,7 +154,7 @@ describe("EditableValue change commits", () => {
   it("submits IME completion and Clear exactly once, allowing Clear during saving", async () => {
     const pending = deferredCommit(); const onCommit = vi.fn().mockReturnValue(pending.promise); const onDraftChange = vi.fn();
     render(<EditableValue label="Name" value="Original" commitMode="change" onCommit={onCommit} onDraftChange={onDraftChange} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const input = screen.getByRole("textbox", { name: "Name" });
     fireEvent.compositionStart(input); fireEvent.change(input, { target: { value: "あ" } });
     fireEvent.keyDown(input, { key: "Enter", isComposing: true });
@@ -170,7 +170,7 @@ describe("EditableValue change commits", () => {
   it("keeps an Escape draft visible and invalidates unmounted callbacks without claiming a rollback", async () => {
     const first = deferredCommit(); const onCancel = vi.fn(); const onCommit = vi.fn().mockReturnValue(first.promise);
     const { container, rerender } = render(<EditableValue key="first" label="Name" value="Original" commitMode="change" onCommit={onCommit} onCancel={onCancel} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const input = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(input, { target: { value: "New" } }); fireEvent.keyDown(input, { key: "Escape" });
     expect((screen.getByRole("textbox", { name: "Name" }) as HTMLInputElement).value).toBe("New");
@@ -204,7 +204,7 @@ describe("EditableValue", () => {
     const onCommit = vi.fn();
     render(<EditableValue label="Phone" value="5550100" type="tel" inputMode="tel" autoComplete="tel" onCommit={onCommit}
       inputAdapter={draft => ({ placeholder: "Phone number", onChange: event => draft.onChange(event.currentTarget.value.replace(/\D/g, "")) })} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Phone" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Phone .* Edit$/ }));
     const input = screen.getByRole<HTMLInputElement>("textbox", { name: "Phone" });
     expect([input.type, input.inputMode, input.autocomplete]).toEqual(["tel", "tel", "tel"]);
     fireEvent.change(input, { target: { value: "555-0101" } });
@@ -216,7 +216,7 @@ describe("EditableValue", () => {
   it.each([false, true])("commits on leaving the whole field only when opted in (%s)", async commitOnBlur => {
     const onCommit = vi.fn();
     render(<><EditableValue label="Email" value="old@example.test" type="email" autoComplete="email" commitOnBlur={commitOnBlur} onCommit={onCommit} /><button>Next</button></>);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Email" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Email .* Edit$/ }));
     const input = screen.getByRole("textbox", { name: "Email" });
     fireEvent.change(input, { target: { value: "new@example.test" } });
     const clear = screen.getByRole("button", { name: "Clear" });
@@ -231,7 +231,7 @@ describe("EditableValue", () => {
     const onCommit = vi.fn().mockRejectedValue(new Error("Unconfirmed")); const onCancel = vi.fn();
     const field = (value: string, readOnly = false) => <EditableValue label="Email" value={value} readOnly={readOnly} onCommit={onCommit} onCancel={onCancel} />;
     const { rerender } = render(field("old@example.test"));
-    fireEvent.click(screen.getByRole("button", { name: "Edit Email" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Email .* Edit$/ }));
     const input = screen.getByRole<HTMLInputElement>("textbox", { name: "Email" });
     fireEvent.change(input, { target: { value: "new@example.test" } }); fireEvent.keyDown(input, { key: "Enter" });
     await screen.findByRole("alert");
@@ -242,7 +242,7 @@ describe("EditableValue", () => {
     expect(input.value).toBe("new@example.test");
     rerender(field("new@example.test"));
     expect(screen.queryByRole("textbox")).toBeNull(); expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.getByRole("button", { name: "Edit Email" }).textContent).toContain("new@example.test");
+    expect(screen.getByRole("button", { name: /^Email .* Edit$/ }).textContent).toContain("new@example.test");
   });
 
   it("presents a compact label/value chip and enters TextInput", () => {
@@ -250,7 +250,7 @@ describe("EditableValue", () => {
 
     expect(screen.getByText("Name")).toBeTruthy();
     expect(screen.getByText("Ivan Petrov")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
 
     const editor = screen.getByRole("textbox", { name: "Name" });
     expect(document.activeElement).toBe(editor);
@@ -263,7 +263,7 @@ describe("EditableValue", () => {
 
   it("updates intrinsic measurement on the existing control wrapper", () => {
     render(<ControlledEditableValue />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const editor = screen.getByRole("textbox", { name: "Name" });
     const control = editor.parentElement?.parentElement;
 
@@ -330,7 +330,7 @@ describe("EditableValue", () => {
     const { container } = render(
       <EditableValue label="Name" onCommit={onCommit} value="Ivan Petrov" />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const clear = screen.getByRole("button", { name: "Clear" });
     fireEvent.pointerDown(clear);
     fireEvent.click(clear);
@@ -353,7 +353,7 @@ describe("EditableValue", () => {
         value="Ivan Petrov"
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
 
     expect(screen.getByRole("button", { name: "Save" }).dataset.size).toBe(
       "xl",
@@ -363,7 +363,7 @@ describe("EditableValue", () => {
   it("commits with Enter and restores trigger focus", async () => {
     const onCommit = vi.fn();
     render(<ControlledEditableValue onCommit={onCommit} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const editor = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(editor, { target: { value: "Maria Silva" } });
     fireEvent.keyDown(editor, { key: "Enter" });
@@ -371,7 +371,7 @@ describe("EditableValue", () => {
     await waitFor(() => expect(onCommit).toHaveBeenCalledWith("Maria Silva"));
     await waitFor(() =>
       expect(document.activeElement).toBe(
-        screen.getByRole("button", { name: "Edit Name" }),
+        screen.getByRole("button", { name: /^Name .* Edit$/ }),
       ),
     );
   });
@@ -381,7 +381,7 @@ describe("EditableValue", () => {
     render(
       <EditableValue label="Name" onCommit={onCommit} value="Ivan Petrov" />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const editor = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(editor, { target: { value: "Draft" } });
     fireEvent.keyDown(editor, { key: "Escape" });
@@ -393,7 +393,7 @@ describe("EditableValue", () => {
   it("commits exactly once on a real pointer interaction outside", async () => {
     const onCommit = vi.fn();
     render(<ControlledEditableValue onCommit={onCommit} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     fireEvent.change(screen.getByRole("textbox", { name: "Name" }), {
       target: { value: "Ana Costa" },
     });
@@ -407,7 +407,7 @@ describe("EditableValue", () => {
   it("does not treat Clear or Save as an outside interaction", async () => {
     const onCommit = vi.fn();
     render(<ControlledEditableValue onCommit={onCommit} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const editor = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(editor, { target: { value: "Internal action" } });
 
@@ -437,7 +437,7 @@ describe("EditableValue", () => {
         value="Ivan Petrov"
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const editor = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(editor, { target: { value: "" } });
     fireEvent.pointerDown(document.body);
@@ -466,7 +466,7 @@ describe("EditableValue", () => {
         value="Ivan Petrov"
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Edit Name" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Name .* Edit$/ }));
     const editor = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(editor, { target: { value: "Draft value" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -492,7 +492,7 @@ describe("EditableValue", () => {
         value="Disabled"
       />,
     );
-    expect(screen.queryByRole("button", { name: "Edit Name" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Name .* Edit$/ })).toBeNull();
     expect(screen.getByText("Disabled")).toBeTruthy();
 
     rerender(
@@ -503,7 +503,22 @@ describe("EditableValue", () => {
         value="Read only"
       />,
     );
-    expect(screen.queryByRole("button", { name: "Edit Name" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Name .* Edit$/ })).toBeNull();
     expect(screen.getByText("Read only")).toBeTruthy();
+  });
+});
+
+
+describe("EditableValue accessible naming", () => {
+  it("includes confirmed visible label, affix and value in defaults, and updates after caller confirmation", () => {
+    const onCommit = vi.fn();
+    const { rerender } = render(<EditableValue label="Amount" prefix="R$" value="150,00" onCommit={onCommit} />);
+    expect(screen.getByRole("button", { name: "Amount R$150,00 Edit" })).toBeTruthy();
+    rerender(<EditableValue label="Amount" prefix="R$" value="175,50" onCommit={onCommit} />);
+    expect(screen.getByRole("button", { name: "Amount R$175,50 Edit" })).toBeTruthy();
+  });
+  it("preserves an explicit caller action name exactly", () => {
+    render(<EditableValue label="Name" value="Synthetic value" editLabel="Caller supplied action" onCommit={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Caller supplied action", exact: true })).toBeTruthy();
   });
 });

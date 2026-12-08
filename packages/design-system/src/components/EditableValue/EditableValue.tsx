@@ -1,5 +1,10 @@
 "use client";
 
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
+
+
+import "../../focus-navigation";
+
 import { useImperativeHandle, type ChangeEvent, type HTMLAttributes, type InputHTMLAttributes, type Ref } from "react";
 import { Button } from "../Button/Button";
 import { classNames } from "../class-names";
@@ -124,6 +129,7 @@ export function EditableValue({
     validate,
     value,
   });
+  const focusNavigationRoot = useFieldFocusRef(rootRef);
   useImperativeHandle(ref, () => ({ edit: beginEdit, apply: () => commitMode === "explicit" ? commit(false) : Promise.resolve(false), dirty: isEditing && draft !== value }), [beginEdit, commit, commitMode, isEditing, draft, value]);
   const input = inputAdapter?.({ value: draft, onChange: changeDraft });
 
@@ -131,7 +137,7 @@ export function EditableValue({
     <>
       <Text as="span" className={styles.label} variant="label-eyebrow">
         {label}
-      </Text>
+      </Text>{" "}
       <Text as="span" className={styles.value} variant={valueVariant}>
         {!isEmpty && prefix ? <span className={styles.prefix}>{prefix}</span> : null}
         {value || "—"}
@@ -156,7 +162,7 @@ export function EditableValue({
       data-read-only={readOnly || undefined}
       data-size={size}
       data-width={width}
-      ref={rootRef}
+      ref={focusNavigationRoot}
     >
       {!isEditing && isEmpty && canEdit ? (
         <Button
@@ -178,7 +184,7 @@ export function EditableValue({
         <>
           {canEdit ? (
             <button
-              aria-label={editLabel ?? `Edit ${label}`}
+              aria-label={editLabel ?? `${label} ${prefix ?? ""}${value} Edit`}
               className={classNames(styles.surface, styles.restTrigger)}
               data-editable-value-surface="true"
               onClick={beginEdit}

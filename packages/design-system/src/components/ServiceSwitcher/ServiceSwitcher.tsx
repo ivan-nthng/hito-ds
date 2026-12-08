@@ -32,10 +32,12 @@ const ServiceTrigger = forwardRef<HTMLButtonElement, TriggerProps>(function Serv
     <span className={styles.content}>
       {/* eslint-disable-next-line @next/next/no-img-element -- Framework-neutral decorative caller-supplied artwork. */}
       <img src={artwork.src} alt="" className={styles.artwork} />
-      {!compact ? <><Text as="span" variant="heading-sm" className={styles.label}>{label}</Text><Icon name="arrows/compact/down" size="sm" /></> : null}
+
     </span>
   </Button>;
-  return compact && !props.disabled ? <Tooltip trigger={button} content={label} /> : button;
+  return <>{compact && !props.disabled ? <Tooltip trigger={button} content={label} /> : button}
+    <span className={styles.chrome} data-service-chrome="" aria-hidden="true" aria-disabled={props.disabled || undefined}><Text as="span" variant="heading-sm" className={styles.label} data-service-label="">{label}</Text><Icon name="arrows/compact/down" size="sm" /></span>
+  </>;
 });
 
 /** Presentation only: callers supply the permitted commands, routes and current service. */

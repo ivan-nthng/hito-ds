@@ -13,6 +13,6 @@
   .viewport { position: relative; block-size: calc(4 * (var(--ui-control-height-sm) + var(--ui-space-xs)) + var(--ui-space-sm)); overflow-y: auto; overscroll-behavior: contain; }
   .options { gap: var(--ui-space-xs); }
   .options > [role="option"] + [role="option"] { border-block-start: 0; }
-  /* Keep the native focus contour visible inside each independently clipped column. */
-  .options:focus-visible > [data-active="true"] { outline-offset: calc(-1 * var(--focus-indicator-width)); }
+  :global(:root[data-hito-keyboard-navigation]) /* Keep the native focus contour visible inside each independently clipped column. */
+  .options:focus > [data-active="true"]{ outline-offset: calc(-1 * var(--focus-indicator-width)); }
 }

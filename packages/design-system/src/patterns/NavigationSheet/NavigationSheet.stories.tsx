@@ -45,9 +45,7 @@ function Example({ entry, longTitle, profile }: Args & { profile: unknown }) {
 const meta = {
   id: "patterns-navigation-sheet", title: "Patterns/NavigationSheet",
   tags: ["context-matrix"], args: { entry: "root", longTitle: false },
-  parameters: { layout: "fullscreen", controls: { include: ["entry", "longTitle"] }, figma: {
-    label: "NavigationSheet in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9300-26507",
-  } },
+  parameters: { layout: "fullscreen", controls: { include: ["entry", "longTitle"] }, figma: {"label":"NavigationSheet in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9300-26507"} },
   argTypes: { entry: { control: "select", options: ["root", "nested"] }, longTitle: { control: "boolean" } },
   render: (args, { globals }) => <FoundationStoryPage title="NavigationSheet" description="One modal with a root and one nested view. The caller retains query, selection and form data."><Example {...args} profile={globals.storyContentProfile} /></FoundationStoryPage>,
 } satisfies Meta<Args>;

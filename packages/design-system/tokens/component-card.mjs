@@ -1,6 +1,6 @@
 import { fixedLayoutRadii } from "./semantic-radii.mjs";
-import { responsiveLayoutModes, responsiveLayoutSpacingById } from "./responsive-layout-spacing.mjs";
-import { referenceSpacing, referenceSpacingById } from "./reference-spacing.mjs";
+import { responsiveLayoutModes } from "./responsive-layout-spacing.mjs";
+import { referenceSpacingById } from "./reference-spacing.mjs";
 import { radiusScale } from "./radius-geometry.mjs";
 
 function createResponsiveRadius(size, modeIds) {
@@ -57,45 +57,14 @@ export const cardResponsiveRadii = Object.freeze([
   cardComfortableResponsiveRadius,
 ]);
 
-const responsiveCardPadding = [
-  ["compact", "layout/space/responsive/sm"],
-  ["comfortable", "layout/space/responsive/lg"],
-];
-
-export const cardPaddingAliases = Object.freeze(responsiveCardPadding.map(([size, semanticId]) => {
-  const spacing = responsiveLayoutSpacingById[semanticId];
-  return Object.freeze({
-    id: `component/card/padding/responsive-${size}`,
-    cssVariable: `--card-padding-responsive-${size}`,
-    semanticId,
-    webValue: `var(${spacing.cssVariable})`,
-    sourceTask: "HDS-21",
-    lifecycle: "admitted",
-    modes: spacing.modes,
-  });
-}));
-
-const densityFactors = { compact: 0.75, spacious: 1.25 };
-const densityCandidates = referenceSpacing.filter(({ kind, sourcePx }) =>
-  kind === "space" && sourcePx >= 4 && sourcePx <= 40,
-);
-
-export function responsiveCardDensityAdapterCss() {
-  const defaults = cardPaddingAliases.map(({ cssVariable, webValue }) =>
-    `    ${cssVariable}: ${webValue};`,
-  ).join("\n");
-  const rules = responsiveLayoutModes.map(({ id, minWidthWebValue }) => {
-    const selectors = Object.entries(densityFactors).map(([density, factor]) => {
-      const declarations = cardPaddingAliases.map(({ cssVariable, modes }) => {
-        const target = modes[id].resolvedSourcePx * factor;
-        const [nearest] = densityCandidates.toSorted((a, b) =>
-          Math.abs(a.sourcePx - target) - Math.abs(b.sourcePx - target) || b.sourcePx - a.sourcePx,
-        );
-        return `    ${cssVariable}: var(${nearest.cssVariable});`;
-      }).join("\n");
-      return `  :root[data-hito-layout-density="${density}"] {\n${declarations}\n  }\n`;
-    }).join("");
-    return minWidthWebValue ? `  @media (min-width: ${minWidthWebValue}) {\n${selectors}  }\n` : selectors;
-  }).join("");
-  return `/* HDS-21 generated responsive Card padding density. */\n@layer hito.tokens {\n  :root {\n${defaults}\n  }\n${rules}}\n`;
-}
+/** Only Card root padding opts into layout density; header/UI spacing is independent. */
+export const cardPaddingAliases = Object.freeze([
+  ['fixed-compact', 'layout/space/fixed/sm', ['space/2','space/2','space/2','space/2']],
+  ['fixed-comfortable', 'layout/space/fixed/lg', ['space/4','space/4','space/4','space/4']],
+  ['responsive-compact', 'layout/space/responsive/sm', ['space/3','space/4','space/4','space/5']],
+  ['responsive-comfortable', 'layout/space/responsive/lg', ['space/4','space/5','space/6','space/8']],
+].map(([name,semanticId,references]) => Object.freeze({
+  id: `component/card/padding/${name}`, cssVariable: `--card-padding-${name}`, semanticId,
+  webValue: `var(--${semanticId.replaceAll('/','-')})`, sourceTask:'HDS-21', lifecycle:'admitted',
+  modes: Object.freeze(Object.fromEntries(responsiveLayoutModes.map((mode,i)=>[mode.id,Object.freeze({referenceId:references[i],resolvedSourcePx:referenceSpacingById[references[i]].sourcePx})]))),
+})));

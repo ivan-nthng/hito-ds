@@ -8,7 +8,7 @@ const meta = {
   title: "Components/Primitives/KeyboardShortcut",
   component: KeyboardShortcut,
   tags: ["test"],
-  parameters: { layout: "fullscreen" },
+  parameters: { figma: {"label":"KeyboardShortcut in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8849-551"}, layout: "fullscreen" },
   args: { keys: ["command", "shift", { text: "K" }] },
   argTypes: {
     keys: { control: "object" },
@@ -20,10 +20,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "KeyboardShortcut in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8849-551",
-    },
+    figma: {"label":"KeyboardShortcut in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8849-551"},
   },
   render: (args) => (
     <FoundationStoryPage

@@ -42,9 +42,11 @@
   }
   .trigger[data-source="token"]:not(:disabled):hover .visual {
     background: var(--color-surface-info-subtle-hover);
+    color: var(--color-text-info-hover);
   }
   .trigger[data-source="inferred"]:not(:disabled):hover .visual {
     background: var(--color-surface-info-subtle-hover);
+    color: var(--color-text-info-hover);
   }
   .trigger[data-open="true"] .visual,
   .trigger[data-open="true"]:not(:disabled):hover .visual {
@@ -53,10 +55,12 @@
   .trigger[data-source="token"][data-open="true"] .visual,
   .trigger[data-source="token"][data-open="true"]:not(:disabled):hover .visual {
     background: var(--color-surface-info-subtle-pressed);
+    color: var(--color-text-info-hover);
   }
   .trigger[data-source="inferred"][data-open="true"] .visual,
   .trigger[data-source="inferred"][data-open="true"]:not(:disabled):hover .visual {
     background: var(--color-surface-info-subtle-pressed);
+    color: var(--color-text-info-hover);
   }
   .trigger:disabled {
     cursor: not-allowed;
@@ -65,7 +69,8 @@
     background: var(--color-surface-neutral-subtle-default);
     color: var(--color-text-disabled);
   }
-  .trigger:focus-visible {
+
+  :global(:root[data-hito-keyboard-navigation]) .trigger:focus {
     border-radius: var(--radius-ui-xs);
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);

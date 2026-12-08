@@ -122,19 +122,19 @@ export const buttonColorAliases = Object.freeze([
     "component/button/primary/success/background/default",
     "--button-primary-success-background-default",
     "green-success-primary-button-default",
-    { light: "color/green/500", dark: "color/green/700" },
+    { light: "color/green/700", dark: "color/green/700" },
   ),
   createModeColor(
     "component/button/primary/success/background/hover",
     "--button-primary-success-background-hover",
     "green-success-primary-button-hover",
-    { light: "color/green/600", dark: "color/green/800" },
+    { light: "color/green/800", dark: "color/green/800" },
   ),
   createModeColor(
     "component/button/primary/success/background/pressed",
     "--button-primary-success-background-pressed",
     "green-success-primary-button-pressed",
-    { light: "color/green/700", dark: "color/green/900" },
+    { light: "color/green/900", dark: "color/green/900" },
   ),
   createModeColor(
     "component/button/primary/success/foreground",

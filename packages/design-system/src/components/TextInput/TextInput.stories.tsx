@@ -3,6 +3,8 @@ import { expect, userEvent, waitFor } from "storybook/test";
 import { Field } from "../Field/Field";
 import { iconCatalog } from "../Icon/icon-catalog";
 import { Text } from "../Text/Text";
+import { Combobox } from "../Combobox/Combobox";
+import { DateField } from "../DateField/DateField";
 import {
   TextInput,
   type TextInputAppearance,
@@ -11,6 +13,7 @@ import {
   type TextInputValidationState,
 } from "./TextInput";
 import styles from "./TextInput.stories.module.css";
+import { resolvedBackground } from "../../storybook/open-trigger-paint.story";
 
 const appearances: TextInputAppearance[] = ["outlined", "soft"];
 const sizes: TextInputSize[] = ["sm", "md", "lg", "xl"];
@@ -28,7 +31,7 @@ const inputTypeExamples: Record<TextInputType, string> = {
   url: "https://example.com",
 };
 
-const meta = {
+const meta = { parameters: { figma: {"label":"TextInput in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8374-14"} },
   id: "forms-text-input",
   title: "Components/Forms/TextInput",
   component: TextInput,
@@ -63,10 +66,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "TextInput in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8374-14",
-    },
+    figma: {"label":"TextInput in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8374-14"},
   },
   render: (args) => {
     const type = args.type ?? "text";
@@ -229,13 +229,18 @@ export const StatesAndComposition: Story = {
 
       const style = getComputedStyle(shell);
       await expect(style.borderTopWidth).toBe("1px");
-      await expect(style.outlineWidth).toBe("1px");
-      await expect(style.outlineOffset).toBe("0px");
+      await expect(style.outlineWidth).toBe("2px");
+      await expect(style.outlineOffset).toBe("2px");
       await expect(style.transitionProperty).toContain("border-color");
       await expect(style.transitionProperty).toContain("outline-color");
+      const expectedRing = resolvedBackground(shell, "--focus-indicator-color");
+      const expectedBorder = resolvedBackground(shell, "--input-frame-active-border-color");
+      const expectedBackground = resolvedBackground(shell, "--color-surface-neutral-subtle-pressed");
       await waitFor(() => {
         const settledStyle = getComputedStyle(shell);
-        expect(settledStyle.outlineColor).toBe(settledStyle.borderTopColor);
+        expect(settledStyle.outlineColor).toBe(expectedRing);
+        expect(settledStyle.borderTopColor).toBe(expectedBorder);
+        expect(settledStyle.backgroundColor).toBe(expectedBackground);
       });
     }
 
@@ -250,5 +255,56 @@ export const StatesAndComposition: Story = {
     await expect(readOnlyStyle.borderTopColor).not.toBe(
       readOnlyStyle.outlineColor,
     );
+  },
+};
+
+
+export const ActivePlaceholderContrast: Story = {
+  name: "Active placeholder contrast",
+  tags: ["context-matrix"],
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <section className={styles.stack} data-h57-placeholder-proof style={{ background: "var(--color-surface-raised)", padding: 16, maxWidth: 416 }}>
+      <TextInput aria-label="Active placeholder" placeholder="Synthetic email" />
+      <TextInput aria-label="Value control" value="Synthetic value" readOnly />
+      <TextInput aria-label="Disabled placeholder" placeholder="Disabled" disabled />
+      <TextInput aria-label="Readonly placeholder" placeholder="Readonly" readOnly />
+      <TextInput aria-label="Loading placeholder" placeholder="Loading" loading />
+      <fieldset disabled style={{ border: 0, padding: 0, margin: 0 }}>
+        <TextInput aria-label="Fieldset disabled placeholder" placeholder="Fieldset disabled" />
+      </fieldset>
+      <Combobox options={[]} label="Unavailable city" placeholder="No cities available"
+        clearLabel="Clear city" closeLabel="Close cities" emptyLabel="No cities" />
+      <DateField label="Empty date" locale="en" value={null} />
+    </section>
+  ),
+  play: async ({ canvas }) => {
+    const active = canvas.getByRole("textbox", { name: "Active placeholder" });
+    const resolve = (input: HTMLElement, variable: string) => {
+      const probe = input.ownerDocument.createElement("span");
+      probe.style.color = `var(${variable})`; input.parentElement!.append(probe);
+      const color = getComputedStyle(probe).color; probe.remove(); return color;
+    };
+    expect(active).toHaveValue(""); expect(active.matches(":placeholder-shown")).toBe(true);
+    expect(getComputedStyle(active, "::placeholder").color).toBe(resolve(active, "--input-frame-placeholder-active-color"));
+    expect(getComputedStyle(active, "::placeholder").opacity).toBe("1");
+    await userEvent.click(active); expect(active).toHaveFocus();
+    const frame = active.closest("[data-hito-input-frame]") as HTMLElement;
+    const probe = active.ownerDocument.createElement("span");
+    probe.style.background = "var(--color-surface-neutral-subtle-pressed)"; frame.append(probe);
+    const pressed = getComputedStyle(probe).backgroundColor; probe.remove();
+    await waitFor(() => expect(getComputedStyle(frame).backgroundColor).toBe(pressed));
+    const unavailable = canvas.getByRole("combobox", { name: "Unavailable city" });
+    expect(unavailable).toHaveAttribute("readonly");
+    expect(unavailable.closest("[data-hito-input-frame]")).not.toHaveAttribute("data-read-only");
+    for (const input of [unavailable, ...["Disabled placeholder", "Readonly placeholder", "Loading placeholder", "Fieldset disabled placeholder"]
+      .map(name => canvas.getByRole("textbox", { name }))]) {
+      expect(getComputedStyle(input, "::placeholder").color).toBe(resolve(input, "--color-text-muted"));
+    }
+    expect(canvas.getByRole("textbox", { name: "Fieldset disabled placeholder" })).toBeDisabled();
+    const date = canvas.getByRole("textbox", { name: /Empty date.*Month/ });
+    expect(date.parentElement).not.toBe(date.closest("[data-hito-input-frame]"));
+    expect(getComputedStyle(date, "::placeholder").color).toBe(resolve(date, "--input-frame-placeholder-active-color"));
+    expect(canvas.getByRole("textbox", { name: "Value control" })).toHaveValue("Synthetic value");
   },
 };

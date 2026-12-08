@@ -1,5 +1,5 @@
-import { responsiveCardDensityAdapterCss } from "./component-card.mjs";
-import { segmentedTabsRadii, selectionPanelRadii, switchThumbRadius } from "./component-radii.mjs";
+import { cardDensityAdapterCss, pilotDensityAdapterCss } from "./layout-density-presets.mjs";
+import { segmentedTabsRadii, selectionPanelRadii, switchThumbRadius, checkboxRadii } from "./component-radii.mjs";
 import { cardResponsiveRadii } from "./component-card.mjs";
 import { readdir, readFile } from "node:fs/promises";
 
@@ -564,7 +564,7 @@ for (const mode of cardCoordinateModes) {
     mode.webValue === `calc(var(${reference.cssVariable}) * var(${radiusScale.cssVariable}))`,
     "Card coordinate recipe must scale its existing space reference exactly once");
 }
-assert((css.match(/var\(--radius-scale\)/gu) ?? []).length === fixedUiRadii.length + fixedLayoutRadii.length + Object.keys(responsiveLayoutOuterRadius.modes).length + 1 + cardCoordinateModes.length + segmentedTabsRadii.length,
+assert((css.match(/var\(--radius-scale\)/gu) ?? []).length === fixedUiRadii.length + fixedLayoutRadii.length + Object.keys(responsiveLayoutOuterRadius.modes).length + cardCoordinateModes.length + segmentedTabsRadii.length,
   "Scale must appear only in independent semantic/component radius outputs");
 const panelCss = await readFile(new URL("../src/components/selection-panel/SelectionPanel.module.css", import.meta.url), "utf8");
 for (const [index, [size, inset, strict, referenceId]] of [["sm", "2xs", 8, "space/2"], ["md", "xs", 12, "space/3"], ["lg", "sm", 16, "space/4"]].entries()) {
@@ -601,13 +601,16 @@ for (const token of [
     `CSS reference adapter drifted: ${token.cssVariable}`,
   );
 }
-for (const token of [...fixedUiRadii, ...fixedLayoutRadii, intrinsicRoundRadius, switchThumbRadius]) {
+for (const token of [...fixedUiRadii, ...fixedLayoutRadii, intrinsicRoundRadius]) {
   assert(
     cssProperties.get(token.cssVariable) === (token.referenceId === fullRadius.id
       ? `var(${fullRadius.cssVariable})`
       : getRadiusWebValue(token.referenceId)),
     `CSS semantic radius adapter drifted: ${token.cssVariable}`,
   );
+}
+for (const token of [switchThumbRadius, ...checkboxRadii]) {
+  assert(token.invariant === true && cssProperties.get(token.cssVariable) === token.resolvedWebValue && !token.resolvedWebValue.includes('--radius-scale'), `Protected geometry must stay invariant: ${token.id}`);
 }
 for (const token of semanticBorderWidths) {
   const reference = referenceBorderWidths.find(
@@ -792,15 +795,6 @@ const choiceCss = await readFile(new URL("../src/components/choice-control/Choic
 assert(choiceCss.includes("border-radius: var(--switch-thumb-radius)"), "Switch thumb must use its component radius");
 assert((choiceCss.match(/border-radius: var\(--radius-shape-round\)/gu) ?? []).length === 3, "Radio/dot/indeterminate must use round shape semantics");
 
-const cardDensityMarker = "/* HDS-21 generated responsive Card padding density. */";
-const cardDensityStart = css.indexOf(cardDensityMarker);
-const cardDensityEnd = css.indexOf("/* HDS-41 media recipe start */", cardDensityStart);
-assert(
-  cardDensityStart >= 0 && cardDensityEnd > cardDensityStart &&
-    css.slice(cardDensityStart, cardDensityEnd).trimEnd() === responsiveCardDensityAdapterCss().trimEnd(),
-  "Responsive Card density adapter is stale",
-);
-
 console.log(
   [
     "SAVI-73 geometry/effects/motion registry validation PASS",
@@ -820,3 +814,9 @@ console.log(
     "flattenedAlpha=ABSENT",
   ].join(" "),
 );
+
+const densityMarker = "/* HDS-21 generated Card padding density";
+const densityStart = css.indexOf(densityMarker), densityEnd = css.indexOf("/* HITO-001 generated theme adapter", densityStart);
+assert(densityStart >= 0 && css.slice(densityStart, densityEnd).trimEnd() === cardDensityAdapterCss().trimEnd(), "Card density adapter is stale");
+const pilotDensityCss = await readFile(new URL("../src/foundations/NeutralPilot.module.css", import.meta.url), "utf8");
+assert(pilotDensityCss.slice(pilotDensityCss.indexOf("/* HDS-21 generated opted-in Pilot properties")).trimEnd() === pilotDensityAdapterCss().trimEnd(), "Pilot density opt-in adapter is stale");

@@ -8,18 +8,24 @@
     "node": ">=24 <25"
   },
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "packages/design-system",
+    "apps/storybook"
   ],
   "scripts": {
     "storybook": "npm run storybook --workspace=@hito-ds/storybook",
-    "build": "node scripts/build-public-site.mjs",
+    "build": "npm run build:package && npm run build:storybook",
     "typecheck": "npm run typecheck --workspaces",
     "test": "vitest run --config vitest.config.ts",
     "test:stories": "npm run test --workspace=@hito-ds/storybook",
     "validate:tokens": "npm run validate:tokens --workspace=@hito-ds/react",
-    "check": "npm run typecheck && npm test && npm run validate:tokens && npm run build && npm run verify:site",
-    "verify:site": "node scripts/verify-public-site.mjs"
+    "check": "npm run typecheck && npm test && npm run validate:tokens && npm run build && npm run test:metadata && npm run check:ai && npm run check:mappings",
+    "verify:site": "node scripts/verify-public-site.mjs",
+    "build:package": "npm run build:package --workspace=@hito-ds/react -- --final-version",
+    "build:storybook": "npm run build --workspace=@hito-ds/storybook",
+    "generate:ai": "node scripts/generate-ai-indexes.mjs --write",
+    "check:ai": "node scripts/generate-ai-indexes.mjs --check",
+    "check:mappings": "node scripts/generate-ai-indexes.mjs --check-mappings apps/storybook/storybook-static/index.json",
+    "test:metadata": "node --test scripts/generate-ai-indexes.test.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "10.4.1",

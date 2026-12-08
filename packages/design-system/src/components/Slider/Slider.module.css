@@ -167,12 +167,12 @@
     background: var(--slider-thumb-color);
   }
 
-  .input:focus-visible::-webkit-slider-thumb {
+  :global(:root[data-hito-keyboard-navigation]) .input:focus::-webkit-slider-thumb {
     outline: var(--focus-indicator-width) solid var(--slider-focus-color);
     outline-offset: var(--focus-indicator-offset);
   }
 
-  .input:focus-visible::-moz-range-thumb {
+  :global(:root[data-hito-keyboard-navigation]) .input:focus::-moz-range-thumb {
     outline: var(--focus-indicator-width) solid var(--slider-focus-color);
     outline-offset: var(--focus-indicator-offset);
   }

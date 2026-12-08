@@ -17,7 +17,7 @@ const meta = {
     disabled: false,
   },
   parameters: {
-    figma: { label: "Switch component set in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8445-2" },
+    figma: {"label":"Switch in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8445-2"},
     controls: {
       include: ["label", "description", "size", "disabled", "defaultChecked"],
     },

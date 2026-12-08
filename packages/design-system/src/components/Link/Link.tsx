@@ -1,3 +1,7 @@
+"use client";
+
+import "../../focus-navigation";
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { classNames } from "../class-names";
 import type { ControlSize } from "../control-size";
@@ -46,6 +50,7 @@ export function Link({
   trailingIcon,
   ...props
 }: LinkProps) {
+  const focusRef = useFieldFocusRef<HTMLAnchorElement>();
   const safeRel =
     target === "_blank"
       ? `noopener noreferrer${rel ? ` ${rel}` : ""}`
@@ -68,6 +73,7 @@ export function Link({
   return (
     <a
       {...props}
+      ref={focusRef}
       aria-label={ariaLabel}
       className={classNames(styles.root, className)}
       data-icon-position={iconPosition}

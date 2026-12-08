@@ -90,7 +90,7 @@ const meta = {
   title: "Components/Forms/InlineEdit",
   component: InlineEdit,
   tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"InlineEdit in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8769-34"},
     controls: {
       include: [
         "bodySize",
@@ -185,10 +185,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "InlineEdit in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8769-34",
-    },
+    figma: {"label":"InlineEdit in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8769-34"},
   },
   play: async ({ canvas }) => {
     await userEvent.tab();

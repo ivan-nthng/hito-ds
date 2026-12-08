@@ -18,7 +18,7 @@ const meta = {
   title: "Components/Collections/ListItem",
   component: ListItem,
   tags: ["test"],
-  parameters: { layout: "fullscreen" },
+  parameters: { figma: {"label":"ListItem in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8837-133"}, layout: "fullscreen" },
   argTypes: {
     size: {
       control: "select",
@@ -175,7 +175,7 @@ export const Playground: Story = {
   parameters: {
     figma: {
       label: "ListItem in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8837-133",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8837-133",
     },
   },
   args: {

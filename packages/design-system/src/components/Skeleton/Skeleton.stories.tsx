@@ -7,10 +7,10 @@ import styles from "./Skeleton.stories.module.css";
 
 const meta = {
   id: "feedback-skeleton", title: "Components/Feedback/Skeleton", component: Skeleton, tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"Skeleton in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9020-5"},
     layout: "fullscreen",
     controls: { include: ["shape"] },
-    docs: { description: { component: "[Skeleton component in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9020-5) · [Light wide examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9021-5) · [Dark wide examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9021-33) · [Light narrow examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9021-61) · [Dark narrow examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9021-88)" } },
+    docs: { description: { component: "[Skeleton component in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9020-5) · [Light wide examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9021-5) · [Dark wide examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9021-33) · [Light narrow examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9021-61) · [Dark narrow examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9021-88)" } },
   },
   args: { shape: "text" },
   argTypes: { shape: { control: "select", options: skeletonShapes } },
@@ -26,7 +26,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   tags: ["context-matrix"],
-  parameters: { figma: { label: "Skeleton text shape in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9021-8" } },
+  parameters: { figma: {"label":"Skeleton in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9020-5"} },
   play: async ({ canvasElement }) => {
     const bone = canvasElement.querySelector<HTMLElement>("[data-skeleton]")!;
     await expect(bone).toHaveAttribute("aria-hidden", "true");
@@ -38,7 +38,7 @@ export const Playground: Story = {
 
 export const Compositions: Story = {
   tags: ["context-matrix"],
-  parameters: { controls: { disable: true }, figma: { label: "Skeleton compositions in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9021-5" } },
+  parameters: { controls: { disable: true }, figma: { label: "Skeleton compositions in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9021-5" } },
   render: (_, { globals }) => {
     const copy = getLoadingStateContent(globals.storyContentProfile);
     return <FoundationStoryPage title="Skeleton compositions" description="Text, a list row and media reuse the same hidden shapes.">

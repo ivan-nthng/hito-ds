@@ -12,7 +12,7 @@ import { resolvedBackground } from "../../storybook/open-trigger-paint.story";
 
 const meta = {
   id: "overlays-disclosure", title: "Components/Overlays/Disclosure", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["open", "disabled", "content", "variant"] } },
+  parameters: { figma: {"label":"Disclosure in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8801-87"}, layout: "fullscreen", controls: { include: ["open", "disabled", "content", "variant"] } },
   args: { open: false, disabled: false, content: "text", variant: "ghost" },
   argTypes: {
     open: { control: "boolean", description: "Show or hide this section. Toggling the trigger updates this control." },
@@ -67,10 +67,7 @@ function InteractiveExample({ profile, inCard = false, ...args }: DisclosureStor
 export const Playground: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: {
-      label: "Disclosure in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8801-87",
-    },
+    figma: {"label":"Disclosure in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8801-87"},
   },
   play: async ({ canvasElement, globals, args }) => {
     const canvas = within(canvasElement); const trigger = canvas.getByRole("button", { name: disclosureCopy(globals.storyContentProfile).title });
@@ -107,7 +104,7 @@ export const KeyboardAndDraft: Story = {
 
 export const SoftInCard: Story = {
   tags: ["context-matrix"], args: { variant: "soft", content: "form" },
-  parameters: { controls: { disable: true }, figma: { label: "Nutrition Disclosure in Figma", url: "https://github.com/ivan-nthng/hito-ds/blob/main/docs/figma-and-code.md#figma-file-and-mappings" } },
+  parameters: { controls: { disable: true }, figma: { label: "Nutrition Disclosure in Figma", url: "https://github.com/ivan-nthng/hito-runner/blob/main/docs/figma-and-code.md#figma-file-and-mappings" } },
   render: (args, { globals }) => <InteractiveExample {...args} profile={globals.storyContentProfile} inCard />,
   play: async context => {
     const trigger = within(context.canvasElement).getByRole("button", { name: disclosureCopy(context.globals.storyContentProfile).title });

@@ -62,7 +62,7 @@ const meta = {
     value: { control: "object" },
     onValueChange: { control: false },
   },
-  parameters: { layout: "fullscreen" },
+  parameters: { figma: {"label":"DateRangeField in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13351-2460"}, layout: "fullscreen" },
 } satisfies Meta<DateRangeFieldProps>;
 
 export default meta;

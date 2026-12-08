@@ -4,3 +4,18 @@
   gap: var(--layout-space-fixed-md);
   padding: var(--layout-space-responsive-lg);
 }
+
+.boundaryExample {
+  --hito-tint-surface-raised: #3D3D48;
+  display: grid;
+  gap: var(--layout-space-fixed-md);
+}
+
+.boundary, .caption {
+  padding: var(--layout-space-fixed-md);
+}
+
+.caption {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+}

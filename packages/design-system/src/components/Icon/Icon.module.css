@@ -553,3 +553,107 @@
 .icon[data-icon-name="controls/pin"] {
   mask-image: url("./assets/controls/pin.svg");
 }
+
+.icon[data-icon-name="arrows/sort/a-z"] {
+  mask-image: url("./assets/arrows/sort/a-z.svg");
+}
+
+.icon[data-icon-name="arrows/sort/z-a"] {
+  mask-image: url("./assets/arrows/sort/z-a.svg");
+}
+
+.icon[data-icon-name="arrows/sort/ascending"] {
+  mask-image: url("./assets/arrows/sort/ascending.svg");
+}
+
+.icon[data-icon-name="arrows/sort/descending"] {
+  mask-image: url("./assets/arrows/sort/descending.svg");
+}
+
+.icon[data-icon-name="arrows/sort/numeric-ascending"] {
+  mask-image: url("./assets/arrows/sort/numeric-ascending.svg");
+}
+
+.icon[data-icon-name="arrows/sort/numeric-descending"] {
+  mask-image: url("./assets/arrows/sort/numeric-descending.svg");
+}
+
+.icon[data-icon-name="arrows/from-line/down"] {
+  mask-image: url("./assets/arrows/from-line/down.svg");
+}
+
+.icon[data-icon-name="arrows/from-line/up"] {
+  mask-image: url("./assets/arrows/from-line/up.svg");
+}
+
+.icon[data-icon-name="arrows/from-line/left"] {
+  mask-image: url("./assets/arrows/from-line/left.svg");
+}
+
+.icon[data-icon-name="arrows/from-line/right"] {
+  mask-image: url("./assets/arrows/from-line/right.svg");
+}
+
+.icon[data-icon-name="general/calories"] {
+  mask-image: url("./assets/general/calories.svg");
+}
+
+.icon[data-icon-name="controls/aspect-ratio"] {
+  mask-image: url("./assets/controls/aspect-ratio.svg");
+}
+
+.icon[data-icon-name="controls/rotate-counterclockwise"] {
+  mask-image: url("./assets/controls/rotate-counterclockwise.svg");
+}
+
+.icon[data-icon-name="controls/rotate-clockwise"] {
+  mask-image: url("./assets/controls/rotate-clockwise.svg");
+}
+
+.icon[data-icon-name="controls/refresh-clockwise"] {
+  mask-image: url("./assets/controls/refresh-clockwise.svg");
+}
+
+.icon[data-icon-name="controls/sync"] {
+  mask-image: url("./assets/controls/sync.svg");
+}
+
+.icon[data-icon-name="controls/search-table"] {
+  mask-image: url("./assets/controls/search-table.svg");
+}
+
+.icon[data-icon-name="controls/search-line"] {
+  mask-image: url("./assets/controls/search-line.svg");
+}
+
+.icon[data-icon-name="controls/auto-enhance"] {
+  mask-image: url("./assets/controls/auto-enhance.svg");
+}
+
+.icon[data-icon-name="controls/filter-lines"] {
+  mask-image: url("./assets/controls/filter-lines.svg");
+}
+
+.icon[data-icon-name="controls/filter-lines-clear"] {
+  mask-image: url("./assets/controls/filter-lines-clear.svg");
+}
+
+.icon[data-icon-name="controls/wrap-text"] {
+  mask-image: url("./assets/controls/wrap-text.svg");
+}
+
+.icon[data-icon-name="controls/hug-width"] {
+  mask-image: url("./assets/controls/hug-width.svg");
+}
+
+.icon[data-icon-name="controls/hug-height"] {
+  mask-image: url("./assets/controls/hug-height.svg");
+}
+
+.icon[data-icon-name="controls/fill-width"] {
+  mask-image: url("./assets/controls/fill-width.svg");
+}
+
+.icon[data-icon-name="controls/fill-height"] {
+  mask-image: url("./assets/controls/fill-height.svg");
+}

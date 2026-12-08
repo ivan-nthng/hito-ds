@@ -18,18 +18,26 @@
   }
 
   .root[data-layout="fixed"] {
-    padding: var(--layout-space-fixed-sm);
+    padding: var(--card-padding-fixed-compact);
     border-radius: var(--radius-layout-fixed-lg);
   }
 
   .root[data-layout="fixed"][data-size="comfortable"] {
-    padding: var(--layout-space-fixed-lg);
+    padding: var(--card-padding-fixed-comfortable);
     border-radius: var(--radius-layout-fixed-xl);
   }
 
   .root[data-elevation="raised"] {
     background: var(--color-surface-raised);
     box-shadow: var(--elevation-raised);
+  }
+  @media (forced-colors: none) {
+    .root[data-card][data-hito-owned-tint-paint="card"] {
+      background: var(--hito-owned-tint-background, var(--color-surface-base));
+    }
+    .root[data-card][data-elevation="raised"][data-hito-owned-tint-paint="card"] {
+      background: var(--hito-owned-tint-background, var(--color-surface-raised));
+    }
   }
 
   .header {

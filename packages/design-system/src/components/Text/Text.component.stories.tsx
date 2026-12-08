@@ -29,7 +29,7 @@ const meta = {
   parameters: {
     figma: {
       label: "Text styles in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8213-23",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8213-23",
     },
     docs: {
       description: {

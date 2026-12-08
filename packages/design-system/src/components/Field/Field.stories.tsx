@@ -103,7 +103,7 @@ const meta = {
     showHelpAction: { control: "boolean", name: "help action" },
     showHint: { control: "boolean", name: "hint" },
   },
-  parameters: { layout: "fullscreen", figma: { label: "Field in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8371-3" } },
+  parameters: { layout: "fullscreen", figma: {"label":"Field in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8371-3"} },
 } satisfies Meta<FieldStoryProps>;
 
 export default meta;

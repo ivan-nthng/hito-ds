@@ -221,21 +221,18 @@ const familySpecimens = [
   {
     family: "Instrument Sans",
     role: "Base",
-    label: "Interface",
     sample: "Operational interfaces should stay clear and quiet.",
     variant: "body-lg" as const,
   },
   {
     family: "Poppins",
     role: "Display",
-    label: "Headings",
     sample: "A distinct voice for hierarchy and expression.",
     variant: "heading-lg" as const,
   },
   {
     family: "Fira Mono",
     role: "Data",
-    label: "Data",
     sample: "08:45  ·  R$ 1.248,90  ·  ORD-2026-1048",
     variant: "data-base" as const,
   },
@@ -312,7 +309,7 @@ const meta = {
   title: "Foundations/Typography",
   tags: ["test"],
   parameters: {
-    figma: { label: "Text Styles in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8213-23" },
+    figma: {"label":"Text in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8213-23"},
     docs: {
       description: {
         component:
@@ -339,7 +336,7 @@ export const Overview: Story = {
 export const Families: Story = {
   render: () => (
     <main className={styles.page}>
-      <StoryIntro title="Fonts">
+      <StoryIntro title="Font families">
         Three replaceable family slots. Components consume roles, never font
         names directly.
       </StoryIntro>
@@ -348,7 +345,7 @@ export const Families: Story = {
           <section className={styles.familyRow} key={specimen.role}>
             <div className={styles.identity}>
               <Text as="h2" variant="label-base">
-                {specimen.label}
+                {specimen.role}
               </Text>
               <Text className={styles.muted} variant="technical-sm">
                 {specimen.family}
@@ -367,7 +364,7 @@ export const Families: Story = {
 export const UI: Story = {
   render: () => (
     <SpecimenPage
-      description="Text/Size and Text/Line height for controls and interactive items."
+      description="Text inside controls and interactive items."
       specimens={uiSpecimens}
       title="UI text"
     />

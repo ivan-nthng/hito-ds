@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { createThemeConfigController } from "../../theme-config";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within, waitFor } from "storybook/test";
 import { FoundationStoryPage, FoundationStorySection, FoundationSpecimenGrid } from "../../foundations/FoundationStoryLayout";
@@ -16,7 +17,7 @@ const samples: StatusBadgeProps[] = [
 ];
 const meta = {
   id: "feedback-status-badge", title: "Components/Feedback/StatusBadge", component: StatusBadge,
-  tags: ["test"], parameters: { layout: "fullscreen", controls: { include: ["label", "icon", "variant", "intent", "size", "collapsed"] } },
+  tags: ["test"], parameters: { figma: {"label":"StatusBadge in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8919-15214"}, layout: "fullscreen", controls: { include: ["label", "icon", "variant", "intent", "size", "collapsed"] } },
   args: { ...samples[0], size: "md", variant: "soft", collapsed: false },
   argTypes: {
     label: { control: "text", description: "Visible status text, retained when collapsed." },
@@ -32,10 +33,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "StatusBadge in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8919-15214",
-    },
+    figma: {"label":"StatusBadge in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8919-15214"},
   },
 };
 export const Variants: Story = {
@@ -43,7 +41,7 @@ export const Variants: Story = {
     controls: { include: ["label", "icon", "intent", "size", "collapsed"] },
     figma: {
       label: "StatusBadge overview in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8919-15215",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8919-15215",
     },
   },
   render: args => <FoundationStoryPage title="Appearances" description="Compare Solid and Soft. Controls apply to both examples.">
@@ -119,5 +117,44 @@ export const InteractiveSolid: Story = {
     expect(getComputedStyle(pending).color).toBe(getComputedStyle(passive).color);
     expect(pending).toBeDisabled();
     expect(passive.querySelector("button,[tabindex]")).toBeNull();
+  },
+};
+
+function SharedStatusBadges() {
+  const main = useRef<HTMLElement>(null);
+  const [collapsed, setCollapsed] = useState(false);
+  useLayoutEffect(() => {
+    const canvas = main.current?.closest<HTMLElement>("[data-hito-story-canvas]");
+    const attributes = ["data-hito-theme", "data-hito-color-scheme"].map(name => [name, canvas?.getAttribute(name)] as const);
+    const colorScheme = canvas?.style.colorScheme;
+    for (const [name] of attributes) canvas?.removeAttribute(name);
+    canvas?.style.removeProperty("color-scheme");
+    const controller = createThemeConfigController(document.documentElement);
+    void controller.apply({ scheme: "dark", colors: { statuses: { success: "#177531", destructive: "#EF4444" } } });
+    return () => {
+      controller.dispose();
+      for (const [name, value] of attributes) if (value != null) canvas?.setAttribute(name, value);
+      if (canvas && colorScheme) canvas.style.colorScheme = colorScheme;
+    };
+  }, []);
+  return <main ref={main} style={{ display: "flex", alignItems: "center", gap: "var(--ui-space-md)",
+    background: "var(--color-surface-raised)", padding: "var(--layout-space-fixed-lg)" }}>
+    <StatusBadge intent="success" variant="soft" label="Complete" icon="general/status-check-circle" />
+    <StatusBadge as="button" intent="destructive" variant="solid" label="Removed" icon="general/status-cross-circle"
+      collapsed={collapsed} onClick={() => setCollapsed(value => !value)} />
+  </main>;
+}
+
+export const SharedStatus: Story = {
+  tags: ["!autodocs"],
+  render: () => <SharedStatusBadges />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const badge = canvas.getByRole("button", { name: "Removed" });
+    await waitFor(() => expect(badge).toHaveAttribute("data-hito-status-badge-paint", "destructive-solid"));
+    await userEvent.click(badge);
+    await waitFor(() => expect(badge).not.toHaveAttribute("data-hito-status-badge-paint"));
+    await userEvent.click(badge);
+    await waitFor(() => expect(badge).toHaveAttribute("data-hito-status-badge-paint", "destructive-solid"));
   },
 };

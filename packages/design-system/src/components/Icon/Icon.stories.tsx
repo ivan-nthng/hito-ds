@@ -70,6 +70,7 @@ function CatalogStory({
 }
 
 const arrowSections = [
+  { label: "From line", names: arrowsIconNames.filter((name) => name.startsWith("arrows/from-line/")) },
   {
     label: "Chevrons",
     names: arrowsIconNames.filter((name) => name.startsWith("arrows/basic/")),
@@ -88,7 +89,7 @@ const arrowSections = [
   },
   {
     label: "Sorting",
-    names: arrowsIconNames.filter((name) => name === "arrows/sorting"),
+    names: arrowsIconNames.filter((name) => name === "arrows/sorting" || name.startsWith("arrows/sort/")),
   },
 ] as const;
 
@@ -147,7 +148,7 @@ const meta = {
       ],
     },
   },
-  parameters: { layout: "fullscreen" },
+  parameters: { layout: "fullscreen", figma: {"label":"Icon in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8221-2"} },
 } satisfies Meta<typeof Icon>;
 
 export default meta;
@@ -156,7 +157,7 @@ type Story = StoryObj<typeof meta>;
 export const Arrows: Story = {
   render: (args) => (
     <CatalogStory
-      description="23 exact Figma arrow assets. Size and semantic color are adapters, not duplicated SVGs."
+      description="33 exact Figma arrow assets. Size and semantic color are adapters, not duplicated SVGs."
       title="Arrows"
     >
       <div className={styles.sections}>
@@ -182,10 +183,10 @@ export const Arrows: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       canvasElement.querySelectorAll("[data-icon-section]"),
-    ).toHaveLength(5);
+    ).toHaveLength(6);
     await expect(
       canvasElement.querySelectorAll("[data-catalog-icon]"),
-    ).toHaveLength(23);
+    ).toHaveLength(33);
   },
 };
 
@@ -193,7 +194,7 @@ export const General: Story = {
   tags: ["context-matrix"],
   render: (args) => (
     <CatalogStory
-      description="50 registered general-purpose assets, including the simple semicircle beside the outlined progress family."
+      description="51 registered general-purpose assets, including the simple semicircle beside the outlined progress family."
       title="General"
     >
       <IconGrid {...args} names={generalIconNames} />
@@ -202,7 +203,7 @@ export const General: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       canvasElement.querySelectorAll("[data-catalog-icon]"),
-    ).toHaveLength(50);
+    ).toHaveLength(51);
     const half = canvasElement.querySelector<HTMLElement>('[data-catalog-icon="general/status-half-circle"] [data-icon-name]');
     await expect(half).toBeVisible();
     await expect(half).toHaveAttribute("aria-hidden", "true");
@@ -213,16 +214,77 @@ export const General: Story = {
 export const Controls: Story = {
   render: (args) => (
     <CatalogStory
-      description="39 control assets. Plus S is the compact control glyph; its downstream Figma mapping remains pending."
+      description="55 control assets. Plus S is the compact control glyph linked to its existing native master."
       title="Controls"
     >
       <IconGrid {...args} names={controlsIconNames} />
     </CatalogStory>
   ),
   play: async ({ canvasElement }) => {
-    await expect(
-      canvasElement.querySelectorAll("[data-catalog-icon]"),
-    ).toHaveLength(39);
+    // Independent expected membership: catch a missing/replaced asset as well as count drift.
+    const expected = [
+      "controls/aspect-ratio",
+      "controls/rotate-counterclockwise",
+      "controls/rotate-clockwise",
+      "controls/refresh-clockwise",
+      "controls/sync",
+      "controls/search-table",
+      "controls/search-line",
+      "controls/auto-enhance",
+      "controls/filter-lines",
+      "controls/filter-lines-clear",
+      "controls/wrap-text",
+      "controls/hug-width",
+      "controls/hug-height",
+      "controls/fill-width",
+      "controls/fill-height",
+      "controls/pin",
+      "controls/clear",
+      "controls/close",
+      "controls/close-s",
+      "controls/copy",
+      "controls/crop",
+      "controls/delete",
+      "controls/down",
+      "controls/drag",
+      "controls/edit",
+      "controls/edit-alternate",
+      "controls/edit-fill",
+      "controls/hamburger",
+      "controls/home",
+      "controls/leave",
+      "controls/like-filled",
+      "controls/login",
+      "controls/more",
+      "controls/pause",
+      "controls/play",
+      "controls/plus",
+      "controls/plus-s",
+      "controls/quit",
+      "controls/rate-up",
+      "controls/refresh",
+      "controls/save",
+      "controls/send",
+      "controls/settings",
+      "controls/share",
+      "controls/stop",
+      "controls/up",
+      "controls/view/gallery",
+      "controls/view/table",
+      "controls/upload",
+      "controls/filter",
+      "controls/filter-active",
+      "controls/attach",
+      "controls/minus",
+      "controls/help",
+      "controls/scan",
+    ];
+    const icons = [...canvasElement.querySelectorAll<HTMLElement>("[data-catalog-icon]")];
+    await expect(icons).toHaveLength(55);
+    await expect(icons.map(icon => icon.dataset.catalogIcon).sort()).toEqual(expected.sort());
+    const pin = canvasElement.querySelector<HTMLElement>('[data-catalog-icon="controls/pin"] [data-icon-name]');
+    await expect(pin).toBeVisible();
+    await expect(getComputedStyle(pin!).maskImage).not.toBe("none");
   },
 };
 
@@ -256,7 +318,7 @@ export const ExpandedOperations: Story = {
   parameters: {
     figma: {
       label: "Expanded operations glyphs in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8221-5",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8221-5",
     },
   },
   render: (args) => <CatalogStory title="Expanded operations glyphs" description="Thirty-eight new local glyphs reuse Icon size and semantic color roles. Each glyph has a visible and accessible name."><IconGrid {...args} labelIcons names={expandedOperationsIconNames} /></CatalogStory>,
@@ -287,7 +349,7 @@ export const BoardAdditions: Story = {
   parameters: {
     figma: {
       label: "New library glyphs in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8221-5",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8221-5",
     },
   },
   render: (args) => <CatalogStory title="New library glyphs" description="The 29 selected Figma glyphs use the same Icon size and semantic color adapter."><IconGrid {...args} names={boardSelectedIconNames} /></CatalogStory>,
@@ -320,7 +382,7 @@ export const Keyboard: Story = {
   parameters: {
     figma: {
       label: "Keyboard icons in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8221-5",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8221-5",
     },
   },
   tags: ["context-matrix"],

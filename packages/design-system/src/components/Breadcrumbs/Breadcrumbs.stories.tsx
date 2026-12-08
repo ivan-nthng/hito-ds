@@ -11,7 +11,7 @@ const meta = {
   id: "internal-breadcrumbs-preview",
   title: "Components/Navigation/Breadcrumbs",
   tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["size", "path"] } },
+  parameters: { figma: {"label":"Breadcrumbs in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8544-52"}, layout: "fullscreen", controls: { include: ["size", "path"] } },
   args: { size: "md", path: "deep" },
   argTypes: {
     size: { control: "inline-radio", options: breadcrumbsSizes, description: "MD by default; SM for an explicitly dense context." },
@@ -50,10 +50,7 @@ function checkPage(canvasElement: HTMLElement, currentLabel: string) {
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Breadcrumbs in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8544-52",
-    },
+    figma: {"label":"Breadcrumbs in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8544-52"},
   },
   tags: ["context-matrix"],
   play: async ({ canvasElement, globals, args }) => {

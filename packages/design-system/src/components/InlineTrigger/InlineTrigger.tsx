@@ -1,5 +1,10 @@
 "use client";
 
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
+
+
+import "../../focus-navigation";
+
 import {
   forwardRef,
   type ButtonHTMLAttributes,
@@ -55,6 +60,7 @@ export const InlineTrigger = forwardRef<HTMLButtonElement, InlineTriggerProps>(
     },
     ref,
   ) {
+    const focusRef = useFieldFocusRef(ref);
     if (!label.trim()) {
       throw new Error("InlineTrigger requires a non-empty visible label.");
     }
@@ -79,7 +85,7 @@ export const InlineTrigger = forwardRef<HTMLButtonElement, InlineTriggerProps>(
         data-size={iconSizes[headingSize]}
         data-width={width}
         onClick={handleClick}
-        ref={ref}
+        ref={focusRef}
         type={type}
       >
         <Text

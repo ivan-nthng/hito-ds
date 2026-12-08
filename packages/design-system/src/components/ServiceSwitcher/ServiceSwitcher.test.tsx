@@ -15,8 +15,9 @@ describe("ServiceSwitcher", () => {
     expect(button.querySelector("a,button,input")).toBeNull();
     expect(button.getAttribute("aria-haspopup")).toBe("menu"); expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(button.querySelector("img")?.alt).toBe("");
-    expect(button.querySelector('[data-icon-name="arrows/compact/down"]') !== null).toBe(!compact);
-    expect(button.textContent).toBe(compact ? "" : props.label);
+    expect(container.querySelector('[data-icon-name="arrows/compact/down"]')).not.toBeNull();
+    expect(screen.getByText(props.label, {selector:"span"}).parentElement?.getAttribute("aria-hidden")).toBe("true");
+    expect(button.textContent).toBe("");
     fireEvent.click(button); expect(change).toHaveBeenCalledExactlyOnceWith(true, "trigger");
     if (compact) expect(button.getAttribute("aria-describedby")).toBe(screen.getByRole("tooltip", { hidden: true }).id);
   });
@@ -28,4 +29,17 @@ describe("ServiceSwitcher", () => {
     expect(() => render(<ServiceSwitcher {...props} label=" " />)).toThrow("service label");
     expect(() => render(<ServiceSwitcher {...props} items={[]} />)).toThrow("labelled commands");
   });
+  it("retains decorative chrome through reversal without adding controls or losing the named forwarded trigger", () => {
+    const ref = createRef<HTMLButtonElement>(), view = render(<ServiceSwitcher {...props} ref={ref}/>);
+    const label = screen.getByText(props.label, {selector:"span"}), chevron = view.container.querySelector('[data-icon-name="arrows/compact/down"]');
+    for (const compact of [true, false, true, false]) {
+      view.rerender(<ServiceSwitcher {...props} compact={compact} ref={ref}/>);
+      expect(screen.getByText(props.label, {selector:"span"})).toBe(label);
+      expect(view.container.querySelector('[data-icon-name="arrows/compact/down"]')).toBe(chevron);
+      expect(ref.current).toBe(screen.getByRole("button", { name: props.label }));
+      expect(view.container.querySelectorAll("button")).toHaveLength(1);
+      expect(view.container.querySelector("input,button button")).toBeNull();
+    }
+  });
+
 });

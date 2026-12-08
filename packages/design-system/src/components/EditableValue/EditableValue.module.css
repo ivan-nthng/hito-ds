@@ -39,10 +39,6 @@
     inline-size: fit-content;
   }
 
-  .root[data-width="hug"]:not([data-phase="rest"]) {
-    inline-size: max-content;
-  }
-
   .root[data-width="fill"] {
     inline-size: 100%;
   }
@@ -153,7 +149,7 @@
     transform: translate(-50%, -50%);
   }
 
-  .restTrigger:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .restTrigger:focus {
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
   }
@@ -227,9 +223,8 @@
     max-inline-size: calc(
       100% - var(--editable-value-actions-reserve)
     );
-    min-inline-size: min(
-      var(--ref-space-52), calc(100% - var(--editable-value-actions-reserve))
-    );
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
     font: var(--editable-value-editor-font-weight)
       var(--editable-value-editor-font-size) /
       var(--editable-value-editor-line-height) var(--type-family-base);
@@ -239,6 +234,13 @@
   .editorControl[data-auto-size-text]::before,
   .editorControl[data-auto-size-text] > span {
     grid-area: 1 / 1;
+  }
+
+  /* The hidden mirror owns intrinsic width. The live frame fills that width
+     without contributing the native input's default character-size floor. */
+  .editorControl[data-auto-size-text] > span {
+    inline-size: 0;
+    min-inline-size: 100%;
   }
 
   .root[data-commit-mode="change"] .editorControl[data-auto-size-text] {
@@ -377,8 +379,7 @@
       background: Canvas;
       color: CanvasText;
     }
-
-    .restTrigger:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .restTrigger:focus{
       outline-color: Highlight;
     }
   }

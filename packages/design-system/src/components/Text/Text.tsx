@@ -1,4 +1,5 @@
 import { createElement, type HTMLAttributes } from "react";
+import { tintHostRef, tintSlotProp, type TintSlot } from "../../theme-tint-membership";
 import { classNames } from "../class-names";
 import styles from "./Text.module.css";
 
@@ -86,15 +87,12 @@ const emphasisClasses: Record<TextEmphasis, string> = {
   strong: styles.strong,
 };
 
-export function Text({
-  as = "p",
-  className,
-  emphasis,
-  variant = "body-base",
-  ...props
-}: TextProps) {
+export function Text(input: TextProps) {
+  const { as = "p", className, emphasis, variant = "body-base", [tintSlotProp]: tintSlot, ...props } =
+    input as TextProps & { [tintSlotProp]?: TintSlot };
   return createElement(as, {
     ...props,
+    ...(tintSlot ? { ref: tintHostRef(tintSlot) } : {}),
     className: classNames(
       styles.root,
       variantClasses[variant],

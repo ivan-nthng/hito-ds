@@ -145,7 +145,7 @@ const meta = {
       options: ["editable", "readOnly", "disabled"],
     },
   },
-  parameters: {
+  parameters: { figma: {"label":"Slider in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13355-1367"},
     controls: {
       include: ["max", "min", "size", "step", "storyState", "value"],
     },

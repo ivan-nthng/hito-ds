@@ -19,6 +19,7 @@ function ControlledExample(props: EditableValueProps) {
   return (
     <EditableValue
       {...props}
+      editLabel={props.editLabel ? `${props.label} ${props.prefix ?? ""}${value} ${props.editLabel}` : undefined}
       onCommit={async (nextValue) => {
         const current = ++revision.current;
         await props.onCommit(nextValue);
@@ -29,7 +30,7 @@ function ControlledExample(props: EditableValueProps) {
   );
 }
 
-const meta = {
+const meta = { parameters: { figma: {"label":"EditableValue in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8752-66"} },
   id: "forms-editable-value",
   title: "Components/Forms/EditableValue",
   component: EditableValue,
@@ -98,7 +99,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Prefix: Story = {
-  parameters: { figma: { label: "EditableValue prefix in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9315-300" } },
+  parameters: { figma: {"label":"EditableValue in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8752-66"} },
   args: { label: "Amount", prefix: "R$", value: "150,00", onCommit: fn() },
   render: ({ storyState, ...args }) => <div className={styles.measure}>
     <ControlledExample {...args} disabled={storyState === "disabled"} validate={value => value === "invalid" ? "Check the amount" : undefined} />
@@ -108,12 +109,12 @@ export const Prefix: Story = {
   </div>,
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Edit Amount" }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Amount R\$.* Edit$/ }));
     const input = canvas.getByRole("textbox", { name: "Amount" });
     expect(input).toHaveValue("150,00"); expect(input).not.toHaveAttribute("prefix");
     await userEvent.clear(input); await userEvent.type(input, "175,50{Enter}");
     await waitFor(() => expect(args.onCommit).toHaveBeenCalledWith("175,50"));
-    await userEvent.click(canvas.getByRole("button", { name: "Edit Amount" }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Amount R\$.* Edit$/ }));
     await userEvent.click(canvas.getByRole("button", { name: "Clear" }));
     expect(canvas.getByRole("textbox", { name: "Amount" })).toHaveValue("");
     await userEvent.keyboard("{Escape}");
@@ -125,12 +126,12 @@ export const Playground: Story = {
   parameters: {
     figma: {
       label: "EditableValue in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8752-66",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8752-66",
     },
   },
   play: async ({ canvas }) => {
     await userEvent.tab();
-    const trigger = canvas.getByRole("button", { name: "Edit Name" });
+    const trigger = canvas.getByRole("button", { name: /^Name .* Edit$/ });
     await expect(trigger).toHaveFocus();
     await expect(getComputedStyle(trigger).outlineOffset).toBe("2px");
     trigger.blur();
@@ -149,7 +150,7 @@ export const EmailKeyboardCommit: Story = {
   },
   play: async ({ canvas, globals }) => {
     const content = getStoryContent(globals.storyContentProfile);
-    await userEvent.click(canvas.getByRole("button", { name: "Edit Email" }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Email .* Edit$/ }));
     const input = canvas.getByRole("textbox", { name: "Email" });
     await expect(input).toHaveAttribute("type", "email");
     await expect(input).toHaveAttribute("autocomplete", "email");
@@ -162,7 +163,7 @@ export const EmailKeyboardCommit: Story = {
     await expect(canvas.getByRole("button", { name: content.editableValue.cancelLabel })).toHaveFocus();
     await userEvent.tab();
     await waitFor(() => expect(canvas.queryByRole("textbox")).toBeNull());
-    await expect(canvas.getByRole("button", { name: "Edit Email" })).toHaveTextContent("updated@example.test");
+    await expect(canvas.getByRole("button", { name: /^Email .* Edit$/ })).toHaveTextContent("updated@example.test");
     await expect(canvas.getByRole("button", { name: content.editableValue.outsideTarget })).toHaveFocus();
   },
 };
@@ -209,7 +210,7 @@ export const Sizes: Story = {
 
     for (const size of controlSizes) {
       const label = size.toUpperCase();
-      const trigger = canvas.getByRole("button", { name: `Edit ${label}` });
+      const trigger = canvas.getByRole("button", { name: new RegExp(`^${label} .* Edit$`) });
       const root = trigger.closest<HTMLElement>("[data-phase]")!;
       const restHeight = root.getBoundingClientRect().height;
       await userEvent.click(trigger);
@@ -240,7 +241,7 @@ export const ErrorGap: Story = {
   play: async ({ canvas }) => {
     for (const size of controlSizes) {
       const label = size.toUpperCase();
-      await userEvent.click(canvas.getByRole("button", { name: `Edit ${label}` }));
+      await userEvent.click(canvas.getByRole("button", { name: new RegExp(`^${label} .* Edit$`) }));
       const editor = canvas.getByRole("textbox", { name: label });
       const root = editor.closest<HTMLElement>("[data-phase]")!;
       const save = within(root).getByRole("button", { name: "Save" });
@@ -306,7 +307,7 @@ export const StatesAndValidation: Story = {
   ),
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Edit Required name" }),
+      canvas.getByRole("button", { name: /^Required name .* Edit$/ }),
     );
     const editor = canvas.getByRole("textbox", { name: "Required name" });
     await userEvent.clear(editor);
@@ -411,14 +412,14 @@ export const InteractionRegression: Story = {
     await expect(editHint).toBeTruthy();
     await expect(
       canvas
-        .getByRole("button", { name: content.editableValue.editLabel })
+        .getByRole("button", { name: `${content.editableValue.label} ${content.editableValue.committedValue} ${content.editableValue.editLabel}` })
         .closest("[lang]"),
     ).toHaveAttribute("lang", content.lang);
     const surfaceRect = restSurface!.getBoundingClientRect();
     const hintRect = editHint!.getBoundingClientRect();
     await expect(hintRect.left).toBeGreaterThanOrEqual(surfaceRect.right);
     await userEvent.click(
-      canvas.getByRole("button", { name: content.editableValue.editLabel }),
+      canvas.getByRole("button", { name: `${content.editableValue.label} ${content.editableValue.committedValue} ${content.editableValue.editLabel}` }),
     );
     const outsideEditor = canvas.getByRole("textbox", {
       name: content.editableValue.label,
@@ -443,7 +444,7 @@ export const InteractionRegression: Story = {
     const internalRoot = canvas.getByTestId("internal-case");
     await userEvent.click(
       canvas.getByRole("button", {
-        name: content.editableValue.nameEditLabel,
+        name: `${content.editableValue.nameLabel} ${content.editableValue.nameValue} ${content.editableValue.nameEditLabel}`,
       }),
     );
     const internalEditor = canvas.getByRole("textbox", {
@@ -476,7 +477,7 @@ export const InteractionRegression: Story = {
     const autosizeRoot = canvas.getByTestId("autosize-case");
     await userEvent.click(
       canvas.getByRole("button", {
-        name: content.editableValue.nicknameEditLabel,
+        name: `${content.editableValue.nicknameLabel} ${content.inlineEdit.orderDraftShort} ${content.editableValue.nicknameEditLabel}`,
       }),
     );
     const autosizeEditor = canvas.getByRole("textbox", {
@@ -504,6 +505,13 @@ export const InteractionRegression: Story = {
     await expect(
       autosizeRoot.querySelector("[data-auto-size-mirror]"),
     ).toBeNull();
+    const availableRight = autosizeRoot.parentElement!.getBoundingClientRect().right;
+    await expect(autosizeControl!.getBoundingClientRect().right).toBeLessThanOrEqual(availableRight);
+    for (const action of autosizeRoot.querySelectorAll("button")) {
+      await expect(action.getBoundingClientRect().right).toBeLessThanOrEqual(availableRight);
+    }
+    await expect(autosizeRoot.scrollWidth).toBeLessThanOrEqual(autosizeRoot.clientWidth);
+
 
     const emptyRoot = canvas.getByTestId("empty-transition-case");
     const emptyAction = canvas.getByRole("button", {

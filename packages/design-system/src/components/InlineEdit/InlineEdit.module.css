@@ -214,7 +214,7 @@
     transform: translate(-50%, -50%);
   }
 
-  .trigger:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .trigger:focus {
     border-radius: var(--inline-edit-radius);
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
@@ -333,14 +333,13 @@
     color: var(--color-text-muted);
     opacity: 1;
   }
-
-  .editor.multilineEditor[data-editable-text-editor="true"],
+  :global(:root[data-hito-keyboard-navigation]) .editor.multilineEditor[data-editable-text-editor="true"],
   .editor.multilineEditor[data-editable-text-editor="true"]:is(
       :hover,
       :active,
       :focus,
-      :focus-visible
-    ) {
+      :focus
+    ){
     block-size: 100%;
     min-block-size: 0;
     padding-block: var(--inline-edit-editor-padding-block);

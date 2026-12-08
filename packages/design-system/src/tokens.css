@@ -58,16 +58,9 @@
     --type-emphasis-medium: var(--ref-font-weight-500);
     --type-emphasis-strong: var(--ref-font-weight-600);
     --type-emphasis-bold: var(--ref-font-weight-700);
-    --type-family-base:
-      var(--font-hito-base-source, "Instrument Sans"), system-ui,
-      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --type-family-display:
-      var(--font-hito-display-source, "Poppins"),
-      var(--font-hito-base-source, "Instrument Sans"), system-ui,
-      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --type-family-mono:
-      var(--font-hito-mono-source, "Fira Mono"), ui-monospace,
-      "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --type-family-base: var(--font-hito-base-selection, var(--font-hito-base-source, "Instrument Sans")), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --type-family-display: var(--font-hito-display-selection, var(--font-hito-display-source, "Poppins")), var(--font-hito-base-selection, var(--font-hito-base-source, "Instrument Sans")), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --type-family-mono: var(--font-hito-mono-selection, var(--font-hito-mono-source, "Fira Mono")), ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     --type-ui-sm-font-size: var(--ref-space-3);
     --type-ui-sm-line-height: 1.3333;
     --type-ui-sm-letter-spacing: var(--ref-font-tracking-normal);
@@ -489,9 +482,9 @@
     --button-primary-accent-background-hover: var(--ref-color-brand-700);
     --button-primary-accent-background-pressed: var(--ref-color-brand-800);
     --button-primary-accent-foreground: var(--ref-color-basic-white);
-    --button-primary-success-background-default: var(--ref-color-green-500);
-    --button-primary-success-background-hover: var(--ref-color-green-600);
-    --button-primary-success-background-pressed: var(--ref-color-green-700);
+    --button-primary-success-background-default: var(--ref-color-green-700);
+    --button-primary-success-background-hover: var(--ref-color-green-800);
+    --button-primary-success-background-pressed: var(--ref-color-green-900);
     --button-primary-success-foreground: var(--ref-color-basic-white);
     --button-primary-destructive-background-default: var(--ref-color-red-600);
     --button-primary-destructive-background-hover: var(--ref-color-red-700);
@@ -534,7 +527,9 @@
     --avatar-radius-md: var(--radius-ui-xl);
     --avatar-radius-lg: var(--radius-layout-fixed-xl);
     --color-foreground-on-scrim: var(--ref-color-basic-white);
-    --switch-thumb-radius: calc(var(--ref-space-1-5) * var(--radius-scale));
+    --switch-thumb-radius: var(--ref-space-1-5);
+    --checkbox-radius-sm: var(--ref-space-1);
+    --checkbox-radius-base: var(--ref-space-1-5);
     --radius-ui-xs: calc(var(--ref-space-1) * var(--radius-scale));
     --radius-ui-sm: calc(var(--ref-space-1) * var(--radius-scale));
     --radius-ui-md: calc(var(--ref-space-1-5) * var(--radius-scale));
@@ -979,9 +974,9 @@
     --button-primary-accent-background-hover: var(--ref-color-brand-700);
     --button-primary-accent-background-pressed: var(--ref-color-brand-800);
     --button-primary-accent-foreground: var(--ref-color-basic-white);
-    --button-primary-success-background-default: var(--ref-color-green-500);
-    --button-primary-success-background-hover: var(--ref-color-green-600);
-    --button-primary-success-background-pressed: var(--ref-color-green-700);
+    --button-primary-success-background-default: var(--ref-color-green-700);
+    --button-primary-success-background-hover: var(--ref-color-green-800);
+    --button-primary-success-background-pressed: var(--ref-color-green-900);
     --button-primary-success-foreground: var(--ref-color-basic-white);
     --button-primary-destructive-background-default: var(--ref-color-red-600);
     --button-primary-destructive-background-hover: var(--ref-color-red-700);
@@ -1425,6 +1420,20 @@
 }
 
 @layer hito.tokens {
+  :root, [data-hito-color-scheme="light"] {
+    --input-frame-placeholder-active-color: var(--color-text-muted);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-hito-color-scheme="light"]) {
+      --input-frame-placeholder-active-color: var(--color-text-secondary);
+    }
+  }
+  [data-hito-color-scheme="dark"] {
+    --input-frame-placeholder-active-color: var(--color-text-secondary);
+  }
+}
+
+@layer hito.tokens {
   :root {
     --round-control-size-sm: var(--ui-control-height-sm);
     --round-control-size-md: var(--ui-control-height-md);
@@ -1435,168 +1444,118 @@
     --round-control-progress-track-opacity: var(--ref-opacity-24);
     --round-control-progress-color: currentColor;
     --round-control-radius: var(--radius-shape-round);
+    --media-dot-size: var(--ref-space-1);
+    --media-live-dot-size: var(--ref-space-1-5);
+    --media-live-dim: 0.45;
+    --media-live-cycle: calc(var(--motion-duration-emphasis) * 4);
+    --media-live-easing: var(--motion-easing-standard);
+    --media-body-inset: var(--layout-space-fixed-md);
+  }
+  @media (max-width: 64rem) {
+    :root {
+      --media-body-inset: var(--layout-space-fixed-lg);
+    }
   }
 }
 
-/* HDS-21 generated responsive Card padding density. */
 @layer hito.tokens {
   :root {
+    --color-text-accent-secondary-default: initial;
+    --color-text-accent-secondary-hover: initial;
+    --color-icon-accent-secondary-default: initial;
+    --color-icon-accent-secondary-hover: initial;
+    --color-surface-accent-secondary-strong-default: initial;
+    --color-surface-accent-secondary-strong-hover: initial;
+    --color-surface-accent-secondary-strong-pressed: initial;
+    --color-surface-accent-secondary-subtle-default: initial;
+    --color-surface-accent-secondary-subtle-hover: initial;
+    --color-surface-accent-secondary-subtle-pressed: initial;
+    --color-foreground-on-accent-secondary-strong: initial;
+    --color-border-accent-secondary-subtle: initial;
+    --color-border-accent-secondary-default: initial;
+    --color-border-accent-secondary-hover: initial;
+    --button-primary-accent-secondary-background-default: initial;
+    --button-primary-accent-secondary-background-hover: initial;
+    --button-primary-accent-secondary-background-pressed: initial;
+    --button-primary-accent-secondary-foreground: initial;
+    --button-secondary-accent-secondary-border: initial;
+  }
+}
+
+/* HDS-21 generated Card padding density; source layout-density-presets.mjs */
+@layer hito.tokens {
+  :root {
+    --card-padding-fixed-compact: var(--layout-space-fixed-sm);
+    --card-padding-fixed-comfortable: var(--layout-space-fixed-lg);
     --card-padding-responsive-compact: var(--layout-space-responsive-sm);
     --card-padding-responsive-comfortable: var(--layout-space-responsive-lg);
   }
   :root[data-hito-layout-density="compact"] {
+    --card-padding-fixed-compact: var(--ref-space-1-5);
+    --card-padding-fixed-comfortable: var(--ref-space-3);
     --card-padding-responsive-compact: var(--ref-space-2-5);
     --card-padding-responsive-comfortable: var(--ref-space-3);
   }
   :root[data-hito-layout-density="spacious"] {
+    --card-padding-fixed-compact: var(--ref-space-2-5);
+    --card-padding-fixed-comfortable: var(--ref-space-5);
     --card-padding-responsive-compact: var(--ref-space-4);
     --card-padding-responsive-comfortable: var(--ref-space-5);
   }
   @media (min-width: 40rem) {
   :root[data-hito-layout-density="compact"] {
+    --card-padding-fixed-compact: var(--ref-space-1-5);
+    --card-padding-fixed-comfortable: var(--ref-space-3);
     --card-padding-responsive-compact: var(--ref-space-3);
     --card-padding-responsive-comfortable: var(--ref-space-4);
   }
   :root[data-hito-layout-density="spacious"] {
+    --card-padding-fixed-compact: var(--ref-space-2-5);
+    --card-padding-fixed-comfortable: var(--ref-space-5);
     --card-padding-responsive-compact: var(--ref-space-5);
     --card-padding-responsive-comfortable: var(--ref-space-6);
   }
   }
   @media (min-width: 64rem) {
   :root[data-hito-layout-density="compact"] {
+    --card-padding-fixed-compact: var(--ref-space-1-5);
+    --card-padding-fixed-comfortable: var(--ref-space-3);
     --card-padding-responsive-compact: var(--ref-space-3);
     --card-padding-responsive-comfortable: var(--ref-space-5);
   }
   :root[data-hito-layout-density="spacious"] {
+    --card-padding-fixed-compact: var(--ref-space-2-5);
+    --card-padding-fixed-comfortable: var(--ref-space-5);
     --card-padding-responsive-compact: var(--ref-space-5);
     --card-padding-responsive-comfortable: var(--ref-space-8);
   }
   }
   @media (min-width: 80rem) {
   :root[data-hito-layout-density="compact"] {
+    --card-padding-fixed-compact: var(--ref-space-1-5);
+    --card-padding-fixed-comfortable: var(--ref-space-3);
     --card-padding-responsive-compact: var(--ref-space-4);
     --card-padding-responsive-comfortable: var(--ref-space-6);
   }
   :root[data-hito-layout-density="spacious"] {
+    --card-padding-fixed-compact: var(--ref-space-2-5);
+    --card-padding-fixed-comfortable: var(--ref-space-5);
     --card-padding-responsive-compact: var(--ref-space-6);
     --card-padding-responsive-comfortable: var(--ref-space-10);
   }
   }
 }
 
-/* HDS-41 media recipe start */
-@layer hito.tokens {
-  :root {
-    --media-background: var(--ref-color-basic-black);
-    --media-glow-violet: color(srgb 0.5960784314 0.3490196078 0.9450980392);
-    --media-glow-warm: color(srgb 1 0.7254901961 0.1764705882);
-    --media-glow-cool: color(srgb 0 0.8078431373 0.8196078431);
-    --media-coverage-height: 100vh;
-    --media-ambient-cycle: 96s;
-    --media-ambient-easing: ease-in-out;
-    --media-ambient-shift-x: 4%;
-    --media-ambient-shift-y: 3%;
-    --media-ambient-scale: 1.06;
-    --media-ambient-rotation: 3deg;
-    --media-grain-cycle: 96s;
-    --media-field-width: 124vw;
-    --media-field-height: 144%;
-    --media-field-left: -12vw;
-    --media-field-bottom: -12%;
-    --media-field-overhang: 0px;
-    --media-field-blur: clamp(44px, 7vw, 100px);
-    --media-mask-start: 25%;
-    --media-mask-end: 80%;
-    --media-field-blend: screen;
-    --media-warm-opacity: 0.4;
-    --media-warm-third-opacity: 0.4;
-    --media-warm-sixth-opacity: 0.4;
-    --media-soft-opacity: 0.9;
-    --media-grain-opacity: 0.12;
-    --media-grain-luminance: 1;
-    --media-grain-contrast: 1;
-    --media-grain-size: var(--ref-space-64);
-    --media-orb-radius: 50%;
-    --media-intro-column: 32rem;
-    --media-intro-width: 25rem;
-    --media-heading-width: 25rem;
-    --media-card-width: 28rem;
-    --media-card-radius: var(--radius-layout-fixed-xl);
-    --media-photo-radius: var(--radius-layout-fixed-lg);
-    --media-photo-aspect: 3 / 2;
-    --media-body-inset: var(--layout-space-fixed-md);
-    --media-logo-aspect: 68 / 32;
-    --media-dot-size: var(--ref-space-1);
-    --media-live-dot-size: var(--ref-space-1-5);
-    --media-live-dim: 0.45;
-    --media-live-cycle: calc(var(--motion-duration-emphasis) * 4);
-    --media-live-easing: var(--motion-easing-standard);
-    --media-object-1-width: 72%;
-    --media-object-1-height: 90%;
-    --media-object-1-left: 70%;
-    --media-object-1-top: 68%;
-    --media-object-2-width: 98%;
-    --media-object-2-height: 55%;
-    --media-object-2-left: 18%;
-    --media-object-2-top: 93%;
-    --media-object-3-width: 75%;
-    --media-object-3-height: 100%;
-    --media-object-3-left: -36%;
-    --media-object-3-top: 78%;
-    --media-object-4-width: 60%;
-    --media-object-4-height: 60%;
-    --media-object-4-left: 78%;
-    --media-object-4-top: 92%;
-    --media-object-5-width: 70%;
-    --media-object-5-height: 55%;
-    --media-object-5-left: 25%;
-    --media-object-5-top: 97%;
-    --media-object-6-width: 45%;
-    --media-object-6-height: 70%;
-    --media-object-6-left: -18%;
-    --media-object-6-top: 72%;
-    --media-object-1-phase: calc(var(--media-ambient-cycle) * -0 / 6);
-    --media-object-2-phase: calc(var(--media-ambient-cycle) * -1 / 6);
-    --media-object-3-phase: calc(var(--media-ambient-cycle) * -2 / 6);
-    --media-object-4-phase: calc(var(--media-ambient-cycle) * -3 / 6);
-    --media-object-5-phase: calc(var(--media-ambient-cycle) * -4 / 6);
-    --media-object-6-phase: calc(var(--media-ambient-cycle) * -5 / 6);
-  }
-  @media (max-width: 64rem) {
-    :root {
-      --media-field-height: 160%;
-      --media-warm-opacity: 0.8;
-      --media-warm-third-opacity: 1;
-      --media-warm-sixth-opacity: 0.75;
-      --media-heading-width: 17.5rem;
-      --media-card-radius: var(--radius-layout-fixed-lg);
-      --media-photo-radius: var(--radius-layout-fixed-sm);
-      --media-body-inset: var(--layout-space-fixed-lg);
-    }
-  }
-  @media (max-width: 37.5rem) {
-    :root {
-      --media-field-blur: 52px;
-    }
-  }
-  @supports (height: 100lvh) {
-    :root {
-      --media-coverage-height: 100lvh;
-    }
-  }
-}
-/* HDS-41 media recipe end */
-
 /* HITO-001 generated theme adapter; run node tokens/build-themes.mjs. */
 @layer hito.tokens {
   :where([data-hito-theme], [data-hito-color-scheme]) {
-    --type-family-base: var(--font-hito-base-source, "Instrument Sans"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --type-family-display: var(--font-hito-display-source, "Poppins"), var(--font-hito-base-source, "Instrument Sans"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --type-family-mono: var(--font-hito-mono-source, "Fira Mono"), ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    --color-surface-canvas: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-1000));
-    --color-surface-base: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
-    --color-surface-raised: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-900));
-    --color-surface-overlay: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
+    --type-family-base: var(--font-hito-base-selection, var(--font-hito-base-source, "Instrument Sans")), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --type-family-display: var(--font-hito-display-selection, var(--font-hito-display-source, "Poppins")), var(--font-hito-base-selection, var(--font-hito-base-source, "Instrument Sans")), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --type-family-mono: var(--font-hito-mono-selection, var(--font-hito-mono-source, "Fira Mono")), ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --color-surface-canvas: var(--hito-tint-surface-canvas, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-1000)));
+    --color-surface-base: var(--hito-tint-surface-base, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
+    --color-surface-raised: var(--hito-tint-surface-raised, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-900)));
+    --color-surface-overlay: var(--hito-tint-surface-overlay, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
     --color-surface-subtle: rgb(from currentColor r g b / var(--ref-opacity-8));
     --color-surface-scrim: rgb( from var(--ref-color-basic-black) r g b / var(--ref-opacity-64) );
     --color-surface-neutral-subtle-default: light-dark(rgb( from var(--ref-color-neutral-950) r g b / var(--ref-opacity-4) ), rgb( from var(--ref-color-neutral-50) r g b / var(--ref-opacity-4) ));
@@ -1642,8 +1601,8 @@
     --color-surface-destructive-strong-pressed: light-dark(var(--ref-color-red-900), var(--ref-color-red-100));
     --color-foreground-on-destructive-strong: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
     --color-text-primary: light-dark(var(--ref-color-neutral-950), var(--ref-color-neutral-50));
-    --color-text-secondary: light-dark(var(--ref-color-neutral-800), var(--ref-color-neutral-300));
-    --color-text-muted: light-dark(var(--ref-color-neutral-700), var(--ref-color-neutral-400));
+    --color-text-secondary: var(--hito-tint-text-secondary, light-dark(var(--ref-color-neutral-800), var(--ref-color-neutral-300)));
+    --color-text-muted: var(--hito-tint-text-muted, light-dark(var(--ref-color-neutral-700), var(--ref-color-neutral-400)));
     --color-text-disabled: rgb( from var(--color-text-primary) r g b / var(--ref-opacity-48) );
     --color-text-error-default: light-dark(var(--ref-color-red-700), var(--ref-color-red-300));
     --color-text-accent-default: light-dark(var(--ref-color-brand-700), var(--ref-color-brand-300));
@@ -1693,9 +1652,9 @@
     --button-primary-accent-background-hover: light-dark(var(--ref-color-brand-700), var(--ref-color-brand-300));
     --button-primary-accent-background-pressed: light-dark(var(--ref-color-brand-800), var(--ref-color-brand-200));
     --button-primary-accent-foreground: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
-    --button-primary-success-background-default: light-dark(var(--ref-color-green-500), var(--ref-color-green-700));
-    --button-primary-success-background-hover: light-dark(var(--ref-color-green-600), var(--ref-color-green-800));
-    --button-primary-success-background-pressed: light-dark(var(--ref-color-green-700), var(--ref-color-green-900));
+    --button-primary-success-background-default: var(--ref-color-green-700);
+    --button-primary-success-background-hover: var(--ref-color-green-800);
+    --button-primary-success-background-pressed: var(--ref-color-green-900);
     --button-primary-success-foreground: var(--ref-color-basic-white);
     --button-primary-destructive-background-default: var(--ref-color-red-600);
     --button-primary-destructive-background-hover: var(--ref-color-red-700);
@@ -1734,8 +1693,38 @@
     --button-warning-foreground-default: light-dark(var(--ref-color-yellow-800), var(--ref-color-yellow-300));
     --button-warning-foreground-hover: light-dark(var(--ref-color-yellow-900), var(--ref-color-yellow-200));
     --button-secondary-warning-border: light-dark(var(--ref-color-yellow-800), var(--ref-color-yellow-300));
-    --hito-input-rest-border: initial;
+    --input-frame-placeholder-active-color: light-dark(var(--color-text-muted), var(--color-text-secondary));
+    --color-text-accent-secondary-default: initial;
+    --color-text-accent-secondary-hover: initial;
+    --color-icon-accent-secondary-default: initial;
+    --color-icon-accent-secondary-hover: initial;
+    --color-surface-accent-secondary-strong-default: initial;
+    --color-surface-accent-secondary-strong-hover: initial;
+    --color-surface-accent-secondary-strong-pressed: initial;
+    --color-surface-accent-secondary-subtle-default: initial;
+    --color-surface-accent-secondary-subtle-hover: initial;
+    --color-surface-accent-secondary-subtle-pressed: initial;
+    --color-foreground-on-accent-secondary-strong: initial;
+    --color-border-accent-secondary-subtle: initial;
+    --color-border-accent-secondary-default: initial;
+    --color-border-accent-secondary-hover: initial;
+    --button-primary-accent-secondary-background-default: initial;
+    --button-primary-accent-secondary-background-hover: initial;
+    --button-primary-accent-secondary-background-pressed: initial;
+    --button-primary-accent-secondary-foreground: initial;
+    --button-secondary-accent-secondary-border: initial;
+    --hito-input-rest-border: var(--hito-tint-input-rest-border, initial);
     --hito-choice-rest-border: var(--color-border-default);
+  }
+  @supports (color: light-dark(white, black)) {
+    :root, [data-hito-color-scheme] {
+      --color-surface-canvas: var(--hito-tint-surface-canvas, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-1000)));
+      --color-surface-base: var(--hito-tint-surface-base, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
+      --color-surface-raised: var(--hito-tint-surface-raised, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-900)));
+      --color-surface-overlay: var(--hito-tint-surface-overlay, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
+      --color-text-secondary: var(--hito-tint-text-secondary, light-dark(var(--ref-color-neutral-800), var(--ref-color-neutral-300)));
+      --color-text-muted: var(--hito-tint-text-muted, light-dark(var(--ref-color-neutral-700), var(--ref-color-neutral-400)));
+    }
   }
   [data-hito-color-scheme="light"] { color-scheme: light; }
   [data-hito-color-scheme="dark"] { color-scheme: dark; }
@@ -1760,9 +1749,82 @@
       --color-border-accent-default: light-dark(rgb(from var(--ref-color-brand-700) r g b / 0.64), rgb(from var(--ref-color-brand-300) r g b / 0.64));
       --color-border-accent-hover: light-dark(rgb(from var(--ref-color-brand-800) r g b / 0.8), rgb(from var(--ref-color-brand-200) r g b / 0.8));
       --button-secondary-accent-border: light-dark(rgb(from var(--ref-color-brand-700) r g b / 0.32), rgb(from var(--ref-color-brand-300) r g b / 0.32));
-      --hito-input-rest-border: var(--color-border-strong);
+      --hito-input-rest-border: var(--hito-tint-input-rest-border, var(--color-border-strong));
       --hito-choice-rest-border: var(--color-border-strong);
       --type-family-display: var(--type-family-base);
+      --editable-text-editing-border: var(--color-border-accent-hover);
+      --type-family-display: var(--font-hito-display-selection, var(--type-family-base));
+    }
+  }
+  [data-hito-standard-tint-boundary], [data-hito-standard-tint-boundary] [data-hito-color-scheme], [data-hito-standard-tint-boundary] [data-hito-theme] {
+      --hito-tint-surface-canvas: initial;
+      --color-surface-canvas: var(--hito-tint-surface-canvas, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-1000)));
+      --hito-standard-tint-reference-color-surface-canvas: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-1000));
+      --hito-tint-surface-base: initial;
+      --color-surface-base: var(--hito-tint-surface-base, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
+      --hito-standard-tint-reference-color-surface-base: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
+      --hito-tint-surface-raised: initial;
+      --color-surface-raised: var(--hito-tint-surface-raised, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-900)));
+      --hito-standard-tint-reference-color-surface-raised: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-900));
+      --hito-tint-surface-overlay: initial;
+      --color-surface-overlay: var(--hito-tint-surface-overlay, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
+      --hito-standard-tint-reference-color-surface-overlay: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
+      --hito-tint-text-secondary: initial;
+      --color-text-secondary: var(--hito-tint-text-secondary, light-dark(var(--ref-color-neutral-800), var(--ref-color-neutral-300)));
+      --hito-standard-tint-reference-color-text-secondary: light-dark(var(--ref-color-neutral-800), var(--ref-color-neutral-300));
+      --hito-tint-text-muted: initial;
+      --color-text-muted: var(--hito-tint-text-muted, light-dark(var(--ref-color-neutral-700), var(--ref-color-neutral-400)));
+      --hito-standard-tint-reference-color-text-muted: light-dark(var(--ref-color-neutral-700), var(--ref-color-neutral-400));
+      --hito-tint-input-rest-border: initial;
+      --hito-input-rest-border: var(--hito-tint-input-rest-border, initial);
+      --hito-standard-tint-reference-hito-input-rest-border: initial;
+  }
+  @scope ([data-hito-theme="neutral"]) to ([data-hito-theme="inherited"]) {
+    [data-hito-standard-tint-boundary], [data-hito-standard-tint-boundary] [data-hito-color-scheme], [data-hito-standard-tint-boundary] [data-hito-theme] {
+      --hito-tint-surface-canvas: initial;
+      --color-surface-canvas: var(--hito-tint-surface-canvas, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-1000)));
+      --hito-standard-tint-reference-color-surface-canvas: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-1000));
+      --hito-tint-surface-base: initial;
+      --color-surface-base: var(--hito-tint-surface-base, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
+      --hito-standard-tint-reference-color-surface-base: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
+      --hito-tint-surface-raised: initial;
+      --color-surface-raised: var(--hito-tint-surface-raised, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-900)));
+      --hito-standard-tint-reference-color-surface-raised: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-900));
+      --hito-tint-surface-overlay: initial;
+      --color-surface-overlay: var(--hito-tint-surface-overlay, light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950)));
+      --hito-standard-tint-reference-color-surface-overlay: light-dark(var(--ref-color-basic-white), var(--ref-color-neutral-950));
+      --hito-tint-text-secondary: initial;
+      --color-text-secondary: var(--hito-tint-text-secondary, light-dark(var(--ref-color-neutral-800), var(--ref-color-neutral-300)));
+      --hito-standard-tint-reference-color-text-secondary: light-dark(var(--ref-color-neutral-800), var(--ref-color-neutral-300));
+      --hito-tint-text-muted: initial;
+      --color-text-muted: var(--hito-tint-text-muted, light-dark(var(--ref-color-neutral-700), var(--ref-color-neutral-400)));
+      --hito-standard-tint-reference-color-text-muted: light-dark(var(--ref-color-neutral-700), var(--ref-color-neutral-400));
+      --hito-tint-input-rest-border: initial;
+      --hito-input-rest-border: var(--hito-tint-input-rest-border, var(--color-border-strong));
+      --hito-standard-tint-reference-hito-input-rest-border: var(--color-border-strong);
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-hito-theme="inherited"]:not([data-hito-color-scheme]) {
+      --color-text-accent-default: var(--ref-color-brand-300);
+      --color-text-accent-hover: var(--ref-color-brand-200);
+      --color-icon-accent-default: var(--ref-color-brand-300);
+      --color-icon-accent-hover: var(--ref-color-brand-200);
+      --color-surface-accent-strong-default: var(--ref-color-brand-400);
+      --button-primary-accent-background-default: var(--ref-color-brand-400);
+      --color-surface-accent-subtle-default: rgb(from var(--ref-color-brand-300) r g b / var(--ref-opacity-8));
+      --color-surface-accent-strong-hover: var(--ref-color-brand-300);
+      --button-primary-accent-background-hover: var(--ref-color-brand-300);
+      --color-surface-accent-subtle-hover: rgb(from var(--ref-color-brand-300) r g b / var(--ref-opacity-12));
+      --color-surface-accent-strong-pressed: var(--ref-color-brand-200);
+      --button-primary-accent-background-pressed: var(--ref-color-brand-200);
+      --color-surface-accent-subtle-pressed: rgb(from var(--ref-color-brand-300) r g b / var(--ref-opacity-16));
+      --color-foreground-on-accent-strong: var(--ref-color-neutral-950);
+      --button-primary-accent-foreground: var(--ref-color-neutral-950);
+      --color-border-accent-subtle: rgb(from var(--ref-color-brand-300) r g b / var(--ref-opacity-24));
+      --color-border-accent-default: rgb(from var(--ref-color-brand-300) r g b / var(--ref-opacity-64));
+      --color-border-accent-hover: rgb(from var(--ref-color-brand-200) r g b / var(--ref-opacity-80));
+      --button-secondary-accent-border: rgb( from var(--color-text-accent-default) r g b / var(--ref-opacity-32) );
       --editable-text-editing-border: var(--color-border-accent-hover);
     }
   }

@@ -12,7 +12,9 @@ The versioned token registry in `packages/design-system/tokens/registry.mjs` own
 
 A change follows this loop: agree on the component API and states → update tokens when needed → update the Figma component and React implementation → review the corresponding Storybook states → validate the changed boundary → release together.
 
-This is an explicit maintenance workflow, not automatic two-way conversion of arbitrary Figma edits into production code.
+FRONTEND owns public React APIs, registry-derived runtime facts, stories and generated AI navigation. DESIGN SYSTEM INTEGRATION owns native assets, descriptions and the two Figma mapping inventories. PRODUCT admits changes and intentional differences. Integration Manager coordinates release evidence. Each artifact has one writer.
+
+Before release, reconcile the source commit, package version/archive, exact built Storybook index and native verification receipt. The linkage check must reject a missing public symbol, invalid prop/value or token reference, missing story ID and conflicting node backlink. Authenticated native readback verifies node identity, properties and bindings separately. A passing structural check establishes linkage; visual and behavioral coverage require their own evidence.
 
 ## Fonts
 
@@ -24,9 +26,11 @@ Use `data-hito-theme="neutral"` or `"inherited"` independently of `data-hito-col
 
 ## Figma file and mappings
 
-Open [Figma Community](https://www.figma.com/community/file/1701056607203868758/hito-design-system) for the published snapshot and [live Storybook](https://www.hitocajon.com/storybook/) for the HDS-127 catalogue. Fresh duplicates from Community use the published snapshot available at the time. Existing duplicates keep their own copy and require a manual update.
+Use the released React package as the reference for component behavior. Map an existing Figma master before creating a counterpart. A live node link proves that a design reference exists. Compare its properties, states and bound tokens before claiming parity. For each mismatch, record the Figma node, the matching React API or token, and whether Figma is native, a static representation, or still missing. For manual density or viewport modes and static interaction states, name the mode or example that corresponds to the runtime behavior. Agents should use the React API for runtime behavior and the Figma reference for the verified visual state.
 
-The [editable Hito Figma library](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/) contains the latest catalogue names. For contributors, `figma/mapping.json` records the [original standalone duplicate](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS) and its preserved node IDs. Storybook toolbar references use the recorded node mappings.
+The [customer Figma library](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=11571-33) is the design reference for the public React package and Storybook. Maintain family/master rows in `figma/components.json` and reciprocal story references in `figma/mapping.json`. Each supported connection identifies the canonical file/master or set, public import/export symbol, supported property/slot mapping, semantic token IDs and exact Storybook ID. Derive API facts from public types, token facts from the registry and story IDs from the selected built index. Native descriptions and story parameters provide reciprocal links.
+
+Report public component families, subcomponents, active native masters/sets and icon glyphs as separate denominators. Classify verified connections, intentional static/manual/runtime-only differences, missing mappings and missing implementations explicitly. A source path or file-level URL alone does not complete a connection. Recheck native references for the selected release; stored node counts and earlier receipts do not establish current coverage. The direct Figma link uses the file's existing permissions. Use the [Figma Community listing](https://www.figma.com/community/file/1701056607203868758/hito-design-system) to get a copy. Native Code Connect is a separate integration.
 
 ## Figma variable catalogue
 
@@ -85,7 +89,9 @@ Give your assistant the exported component APIs, token registry and an existing 
 
 ## Native Code Connect
 
-Figma rejected the native Code Connect mapping for this file because it requires an Organization or Enterprise plan. The current integration uses verified node links, source paths and token names; it does not claim a registered native Code Connect integration. No subscription changes were made.
+On December 8, 2026, DESIGN SYSTEM INTEGRATION checked the canonical customer file and Icon master `8221:2`. The Code Connect map was empty, and a registration attempt was rejected because the library requires an Organization or Enterprise plan. No connection was registered. Recheck capability against the actual file and account before a future registration, then read back the registered mapping.
+
+Where registration is unavailable, use master descriptions, the existing mapping inventories and exact Storybook backlinks, with the limitation stated in the release receipt. These references establish a discoverable handoff. They do not establish native Code Connect registration or automatic two-way synchronization.
 
 
 ## Runtime theme contract

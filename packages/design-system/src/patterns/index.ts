@@ -1,3 +1,5 @@
+import "../focus-navigation";
+
 export * from "./ExpandableSearch/ExpandableSearch";
 export * from "./FilterBar/FilterBar";
 

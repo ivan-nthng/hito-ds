@@ -25,12 +25,20 @@
     clear: both;
     display: grid;
     min-inline-size: 0;
-    gap: var(--ui-space-2xl);
+    gap: var(--fieldset-density-group-gap, var(--ui-space-2xl));
   }
   .controls {
     display: grid;
     min-inline-size: 0;
-    gap: var(--ui-space-sm);
+    gap: var(--fieldset-density-control-gap, var(--ui-space-sm));
+  }
+  :global(:root[data-hito-layout-density="compact"]) .root {
+    --fieldset-density-group-gap: var(--ref-space-3);
+    --fieldset-density-control-gap: var(--ref-space-1-5);
+  }
+  :global(:root[data-hito-layout-density="spacious"]) .root {
+    --fieldset-density-group-gap: var(--ref-space-5);
+    --fieldset-density-control-gap: var(--ref-space-2-5);
   }
   .description,
   .error {

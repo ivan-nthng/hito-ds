@@ -9,7 +9,7 @@ import { resolvedBackground } from "../../storybook/open-trigger-paint.story";
 
 const meta = {
   id: "navigation-account-trigger", title: "Components/Navigation/AccountTrigger", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["identity", "openOnHover"] } },
+  parameters: { figma: {"label":"AccountTrigger in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9167-83"}, layout: "fullscreen", controls: { include: ["identity", "openOnHover"] } },
   args: { identity: "initials", openOnHover: true },
   argTypes: {
     identity: { control: "select", options: ["photo", "initials", "fallback"] },
@@ -31,7 +31,7 @@ export const KeyboardAndSettings: Story = {
   tags: internal,
   play: async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement); const copy = accountCopy(globals.storyContentProfile);
-    const trigger = canvas.getByRole("button", { name: copy.label });
+    const trigger = canvas.getByRole("button", { name: `AS ${copy.label}` });
     expect(trigger.querySelectorAll("button, a, input")).toHaveLength(0);
     expect(trigger.querySelector('[data-avatar][aria-hidden="true"]')).not.toBeNull();
     expect(trigger.getBoundingClientRect().height).toBe(44);
@@ -45,7 +45,7 @@ export const KeyboardAndSettings: Story = {
     await expect(canvas.getByRole("menuitemradio", { name: "English" })).toHaveAttribute("aria-checked", copy.locale === "en" ? "true" : "false");
     await userEvent.click(canvas.getByRole("menuitemradio", { name: "English" }));
     await waitFor(() => expect(trigger).toHaveFocus());
-    const english = accountCopy("en-short"); await expect(trigger).toHaveAccessibleName(english.label);
+    const english = accountCopy("en-short"); await expect(trigger).toHaveAccessibleName(`AS ${english.label}`);
     await keyboard(" "); await userEvent.click(canvas.getByRole("menuitem", { name: english.theme }));
     await expect(canvas.getByRole("menuitemradio", { name: english.system })).toHaveAttribute("aria-checked", "true");
     await userEvent.click(canvas.getByRole("menuitemradio", { name: english.dark }));
@@ -65,7 +65,7 @@ export const HoverPreview: Story = {
     if (import.meta.env.MODE !== "test") return;
     const { userEvent: pointer } = await import("vitest/browser");
     const canvas = within(canvasElement); const copy = accountCopy(globals.storyContentProfile);
-    const trigger = canvas.getByRole("button", { name: copy.label }); const outside = canvas.getByRole("textbox", { name: copy.outside });
+    const trigger = canvas.getByRole("button", { name: `AS ${copy.label}` }); const outside = canvas.getByRole("textbox", { name: copy.outside });
     const next = canvas.getByRole("button", { name: copy.next });
     const restPaint = getComputedStyle(trigger).backgroundColor;
     const openPaint = resolvedBackground(trigger, "--color-surface-neutral-subtle-pressed");
@@ -105,7 +105,7 @@ export const TouchActivation: Story = {
     if (import.meta.env.MODE !== "test") return;
     const { cdp } = await import("vitest/browser"); const session = cdp();
     const canvas = within(canvasElement); const copy = accountCopy(globals.storyContentProfile);
-    const trigger = canvas.getByRole("button", { name: copy.label });
+    const trigger = canvas.getByRole("button", { name: `AS ${copy.label}` });
     const tap = async (element: HTMLElement) => {
       const rect = element.getBoundingClientRect(); const frame = window.frameElement?.getBoundingClientRect(); const scale = frame ? frame.width / innerWidth : 1;
       await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: (rect.left + rect.width / 2) * scale + (frame?.left ?? 0), y: (rect.top + rect.height / 2) * scale + (frame?.top ?? 0) }] });

@@ -1,5 +1,7 @@
 "use client";
 
+import "../../focus-navigation";
+
 import { Fragment, isValidElement, useCallback, useEffectEvent, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { BottomSheet } from "../BottomSheet/BottomSheet";
 import { Text } from "../Text/Text";

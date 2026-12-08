@@ -1,4 +1,4 @@
-name: Verify public site and Storybook
+name: Verify product package and Storybook mappings
 on:
   push:
     branches: [main]
@@ -21,3 +21,4 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+        name: Build package and Storybook, then verify generated API and exact component mappings

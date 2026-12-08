@@ -49,7 +49,7 @@
     min-inline-size: 0;
     margin: 0;
     border: var(--border-width-default) solid var(--hito-input-rest-border, var(--color-border-subtle));
-    outline: var(--border-width-default) solid transparent;
+    outline: none;
     outline-offset: var(--ref-space-0);
     border-radius: var(--input-frame-radius);
     appearance: none;
@@ -137,7 +137,7 @@
   .surface[data-invalid="true"] {
     --input-frame-active-border-color: var(--color-border-destructive-hover);
 
-    border-color: var(--color-border-destructive-default);
+    border-color: var(--color-text-destructive-default);
   }
 
   .surface[data-invalid="true"]:hover:not(
@@ -150,7 +150,7 @@
   .surface[data-validation-state="success"] {
     --input-frame-active-border-color: var(--color-border-success-hover);
 
-    border-color: var(--color-border-success-default);
+    border-color: var(--color-text-success-default);
   }
 
   .surface[data-validation-state="success"]:hover:not(
@@ -162,7 +162,6 @@
 
   .surface:where(:focus, :has(.input:focus)):not([data-read-only="true"]) {
     border-color: var(--input-frame-active-border-color);
-    outline-color: var(--input-frame-active-border-color);
     background: var(--color-surface-neutral-subtle-pressed);
   }
 
@@ -174,9 +173,9 @@
     background: var(--color-surface-neutral-subtle-pressed);
   }
 
-  .surface[data-read-only="true"]:where(
-      :focus-visible,
-      :has(.input:focus-visible)
+  :global(:root[data-hito-keyboard-navigation]) .surface:where(:not([data-hito-field-pointer-focus] *)):where(
+      :focus,
+      :has(.input:focus)
     ) {
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
@@ -233,6 +232,11 @@
   .input::placeholder {
     color: var(--color-text-muted);
     opacity: 1;
+  }
+
+  .surface:not([data-disabled="true"], [data-loading="true"], [data-read-only="true"])
+    .input:not(:disabled, [readonly])::placeholder {
+    color: var(--input-frame-placeholder-active-color);
   }
 
   .surface[data-disabled="true"] .input {
@@ -313,7 +317,7 @@
     outline: none;
   }
 
-  .clearAction:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .clearAction:focus {
     border-radius: var(--radius-ui-xs);
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: calc(var(--focus-indicator-width) * -1);
@@ -326,7 +330,6 @@
 
   .surface:has(.clearAction:focus) {
     border-color: var(--input-frame-active-border-color);
-    outline-color: var(--input-frame-active-border-color);
     background: var(--color-surface-neutral-subtle-pressed);
   }
 
@@ -355,13 +358,14 @@
     }
 
     .surface:where(:focus, :has(.input:focus)):not([data-read-only="true"]),
-    .surface[data-read-only="true"]:where(
-        :focus-visible,
-        :has(.input:focus-visible)
-      ),
-    .surface:has(.clearAction:focus),
-    .clearAction:focus-visible {
+    .surface:has(.clearAction:focus) {
       border-color: Highlight;
+    }
+  :global(:root[data-hito-keyboard-navigation]) .surface:where(:not([data-hito-field-pointer-focus] *)):where(
+        :focus,
+        :has(.input:focus)
+      ),
+    .clearAction:focus{
       outline-color: Highlight;
     }
 

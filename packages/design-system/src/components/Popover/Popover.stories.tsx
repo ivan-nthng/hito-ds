@@ -10,7 +10,7 @@ import { Button } from "../Button/Button";
 
 const meta = {
   id: "overlays-popover", title: "Components/Overlays/Popover", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["scenario", "anchor"] } },
+  parameters: { figma: {"label":"Popover in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8574-3"}, layout: "fullscreen", controls: { include: ["scenario", "anchor"] } },
   args: { scenario: "form", anchor: "start" },
   argTypes: {
     scenario: { control: "select", options: ["form", "reading", "touch"], description: "A safe-to-discard draft, long reading content, or explicit large controls for touch." },
@@ -60,10 +60,7 @@ function bounds(panel: HTMLElement) {
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Popover in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8574-3",
-    },
+    figma: {"label":"Popover in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8574-3"},
   },
   tags: ["context-matrix"],
 };

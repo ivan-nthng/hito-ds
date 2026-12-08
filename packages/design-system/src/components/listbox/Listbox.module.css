@@ -14,7 +14,8 @@
   .option[data-active="true"] {
     background: var(--color-surface-neutral-subtle-default);
   }
-  .list:focus-visible .option[data-active="true"] {
+
+  :global(:root[data-hito-keyboard-navigation]) .list:focus .option[data-active="true"] {
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
   }
@@ -30,7 +31,8 @@
     .disabledCopy {
       color: GrayText;
     }
-    .option[data-active="true"] {
+
+  :global(:root[data-hito-keyboard-navigation]) .list:focus .option[data-active="true"] {
       outline: var(--focus-indicator-width) solid Highlight;
       outline-offset: var(--focus-indicator-offset);
     }

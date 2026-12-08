@@ -1,6 +1,6 @@
 # Install and update
 
-Use the compiled ESM npm package in a React application. The verified consumer baseline is Node.js 24, `@hito-ds/react` **0.3.1**, React/React DOM **19.2.8**, TypeScript **5.9.3** and Vite **8.2.2**. Inspect the installed exports/types; the repository source version and hosted Storybook are not package-version certificates. [npm package](https://www.npmjs.com/package/@hito-ds/react)
+Use the compiled ESM npm package in a React application. The verified consumer baseline is Node.js 24, `@hito-ds/react` **0.4.0**, React/React DOM **19.2.8**, TypeScript **5.9.3** and Vite **8.2.2**. Inspect the installed exports/types; the repository source version and hosted Storybook are not package-version certificates. [npm package](https://www.npmjs.com/package/@hito-ds/react)
 
 ## Manual setup
 
@@ -11,7 +11,7 @@ For an empty app, copy the existing [consumer template](../examples/consumer-sto
 In the consumer directory, using Node24:
 
 ```sh
-npm install @hito-ds/react@0.3.1 --save-exact --ignore-scripts --no-audit --no-fund
+npm install @hito-ds/react@0.4.0 --save-exact --ignore-scripts --no-audit --no-fund
 npm run typecheck
 npm run build
 npm run build-storybook
@@ -56,7 +56,7 @@ The installed schema is `colors.secondary: { enabled: true, seed: '#…' }`; exp
 
 ## Public radius and layout density
 
-For 0.3.1, radius multipliers are Sharper `0.75`, Default `1`, Softer `1.25`; density is `compact/default/spacious`. Density applies to supported layout recipes, not all controls/type/reference spacing. The verified responsive compact Card changes padding from 12/20 px to 10/16 px at 390/1440 px; Softer yields a 7.5 px primary Button radius. Inspect actual supported compositions rather than scaling all namespaces. Do not double-scale derived concentric radii or assume arbitrary nested Cards are solved automatically.
+For 0.4.0, radius multipliers are Sharper `0.75`, Default `1`, Softer `1.25`; density is `compact/default/spacious`. Density applies to supported layout recipes, not all controls/type/reference spacing. The verified responsive compact Card changes padding from 12/20 px to 10/16 px at 390/1440 px; Softer yields a 7.5 px primary Button radius. Inspect actual supported compositions rather than scaling all namespaces. Do not double-scale derived concentric radii or assume arbitrary nested Cards are solved automatically.
 
 ## Add licensed application fonts
 

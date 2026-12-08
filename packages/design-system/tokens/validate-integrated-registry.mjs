@@ -20,15 +20,18 @@ import { cardResponsiveRadii } from "./component-card.mjs";
 import { avatarDimensions, avatarRadii, avatarSizes } from "./component-avatar.mjs";
 
 const EXPECTED_GROUP_COUNTS = Object.freeze({
+  "color/secondary-accent": 14,
+  "component/button-secondary-accent": 5,
+  "component/input-frame-color": 1,
   "component/round-control-defaults": 9,
-  "recipe/media": 45,
+  "component/media-defaults": 6,
   "component/avatar-dimensions": 8,
   "component/avatar-radii": 4,
   "radius/scale": 1,
   "component/selection-panel-radius": 3,
   "component/tabs-segmented-radius": 2,
   "component/card-radius": 2,
-  "component/card-padding": 2,
+  "component/card-padding": 4,
   "component/spinner-stroke": 1,
   "component/spinner-opacity": 3,
   "spacing/reference": 35,
@@ -62,7 +65,7 @@ const EXPECTED_GROUP_COUNTS = Object.freeze({
   "elevation/role-semantic": 4,
   "elevation/tint-semantic": 7,
   "motion/duration-semantic": 5,
-  "component/radius": 1,
+  "component/radius": 3,
   "component/status-badge-color": 8,
   "component/button-color": 32,
   "component/button-motion": 1,
@@ -137,7 +140,7 @@ for (const group of registryGroups) {
 }
 
 assert(
-  registryEntries.length === 504,
+  registryEntries.length === 489,
   "Integrated registry entry count drifted",
 );
 assert(
@@ -145,11 +148,11 @@ assert(
   "Reference registry count drifted",
 );
 assert(
-  registrySemanticEntries.length === 242,
+  registrySemanticEntries.length === 211,
   "Semantic registry count drifted",
 );
 assert(
-  registryComponentEntries.length === 77,
+  registryComponentEntries.length === 93,
   "Admitted component alias count drifted",
 );
 assert(!registryEntries.some(entry => /^radius\/\d/u.test(entry.id)),
@@ -178,6 +181,56 @@ for (const moduleName of ["reference-font-sizes", "reference-line-heights"]) {
 }
 assert(!packageManifest.exports["./tokens/reference-radii"] && packageManifest.exports["./tokens/radius-geometry"],
   "Radius package exports must expose geometry policy, not the retired numeric palette");
+const genericMedia = registryGroups.find(group => group.id === "component/media-defaults");
+assert(genericMedia.entries.every(entry => entry.sourceTask === "HDS-60" && entry.layer === "component"), "Media default ownership drifted");
+const mediaExpected = {
+  "dot/size": ["--media-dot-size", "space/1", "var(--ref-space-1)"],
+  "live/dot-size": ["--media-live-dot-size", "space/1.5", "var(--ref-space-1-5)"],
+  "live/dim": ["--media-live-dim", null, "0.45"],
+  "live/cycle": ["--media-live-cycle", "motion/duration/emphasis", "calc(var(--motion-duration-emphasis) * 4)"],
+  "live/easing": ["--media-live-easing", "motion/easing/standard", "var(--motion-easing-standard)"],
+  "body/inset": ["--media-body-inset", "layout/space/fixed/md", "var(--layout-space-fixed-md)"],
+};
+const mediaCss = await readFile(new URL("../src/tokens.css", import.meta.url), "utf8");
+for (const [suffix, [variable, target, value]] of Object.entries(mediaExpected)) {
+  const entry = registryEntriesById["component/media/" + suffix];
+  assert(entry && entry.definition.cssVariable === variable && entry.definition.webValue === value &&
+    (entry.definition.referenceId ?? entry.definition.semanticId ?? null) === target, "Media default identity/chain drifted: " + suffix);
+  assert(mediaCss.includes(`${variable}: ${value};`), "Media default adapter drifted: " + suffix);
+}
+const dim = registryEntriesById["component/media/live/dim"].definition;
+const cycle = registryEntriesById["component/media/live/cycle"].definition;
+const inset = registryEntriesById["component/media/body/inset"].definition;
+assert(dim.value === 0.45 && dim.type === "number", "Exact owned Media trough drifted");
+assert(cycle.multiplier === 4 && cycle.resolvedMilliseconds === 1920, "Owned Media duration recipe drifted");
+assert(inset.mobileReferenceId === "layout/space/fixed/lg" && inset.mobileMaxWidth === "64rem" &&
+  inset.resolvedSourcePx === 12 && inset.mobileResolvedSourcePx === 16 &&
+  mediaCss.includes('@media (max-width: 64rem) {\n    :root {\n      --media-body-inset: var(--layout-space-fixed-lg);'), "Media responsive inset scope drifted");
+assert(!registryEntries.some(entry => entry.id.startsWith("recipe/media/")) && !mediaCss.includes("--media-glow-") &&
+  !mediaCss.includes("--media-object-"), "Landing recipe remains in product");
+
+const placeholder = registryEntriesById["component/input-frame/placeholder/active"];
+assert(placeholder?.definition.cssVariable === "--input-frame-placeholder-active-color" &&
+  placeholder.definition.kind === "mode-semantic-alias" && placeholder.definition.type === "color" &&
+  placeholder.sourceTask === "HDS-57" && placeholder.lifecycle === "admitted", "InputFrame placeholder identity drifted");
+for (const [mode, referenceId] of Object.entries({ light: "color/text/muted", dark: "color/text/secondary" })) {
+  const target = registryEntriesById[referenceId].definition;
+  const alias = placeholder.definition.modes[mode];
+  assert(alias.referenceId === referenceId && alias.webValue === `var(${target.cssVariable})` &&
+    alias.resolvedWebValue === target.modes[mode].resolvedWebValue, "InputFrame semantic alias drifted: " + mode);
+}
+const placeholderCss = await readFile(new URL("../src/tokens.css", import.meta.url), "utf8");
+assert(placeholderCss.includes("--input-frame-placeholder-active-color: var(--color-text-muted);") &&
+  placeholderCss.includes("--input-frame-placeholder-active-color: var(--color-text-secondary);") &&
+  placeholderCss.includes("--input-frame-placeholder-active-color: light-dark(var(--color-text-muted), var(--color-text-secondary));"),
+  "InputFrame adapter must retain live semantic references");
+const frameCss = await readFile(new URL("../src/components/input-frame/InputFrame.module.css", import.meta.url), "utf8");
+assert(frameCss.includes('.surface:not([data-disabled="true"], [data-loading="true"], [data-read-only="true"])') &&
+  frameCss.includes('.input:not(:disabled, [readonly])::placeholder') &&
+  frameCss.includes("color: var(--input-frame-placeholder-active-color);") &&
+  frameCss.includes(".input::placeholder {\n    color: var(--color-text-muted);\n    opacity: 1;"),
+  "InputFrame active placeholder guards/base drifted");
+
 const editableTextEditingBorder =
   registryEntriesById["component/editable-text/editing-border"];
 assert(editableTextEditingBorder, "Missing admitted editable-text editing border");
@@ -249,23 +302,18 @@ for (const [id, expectedModes] of Object.entries(expectedButtonBorderModes)) {
   }
 }
 let buttonPrimaryContrastPairs = 0;
-let buttonPrimaryContrastExceptions = 0;
-const acceptedLightSuccessContrastByState = Object.freeze({
-  default: 2.4,
-  hover: 3,
-  pressed: 4.5,
-});
+const buttonPrimaryContrastExceptions = 0;
 const acceptedPrimarySuccessBackgroundByState = Object.freeze({
   default: Object.freeze({
-    light: "color/green/500",
+    light: "color/green/700",
     dark: "color/green/700",
   }),
   hover: Object.freeze({
-    light: "color/green/600",
+    light: "color/green/800",
     dark: "color/green/800",
   }),
   pressed: Object.freeze({
-    light: "color/green/700",
+    light: "color/green/900",
     dark: "color/green/900",
   }),
 });
@@ -303,10 +351,7 @@ for (const intent of ["accent", "info", "success", "warning", "destructive"]) {
         foregroundColor && backgroundColor,
         `Button primary contrast references a missing color: ${intent}/${state}/${modeId}`,
       );
-      const acceptedMinimum =
-        intent === "success" && modeId === "light"
-          ? acceptedLightSuccessContrastByState[state]
-          : 4.5;
+      const acceptedMinimum = 4.5;
       const measuredContrast = contrastRatio(
         foregroundColor,
         backgroundColor,
@@ -315,9 +360,6 @@ for (const intent of ["accent", "info", "success", "warning", "destructive"]) {
         measuredContrast >= acceptedMinimum,
         `Button primary contrast failed: ${intent}/${state}/${modeId}`,
       );
-      if (acceptedMinimum < 4.5) {
-        buttonPrimaryContrastExceptions += 1;
-      }
       buttonPrimaryContrastPairs += 1;
     }
   }
@@ -355,6 +397,7 @@ assertAcyclicAliases(registryEntriesById);
 const declaredCssVariables = registryEntries.flatMap(
   (entry) => entry.declaredCssVariables,
 );
+assert(declaredCssVariables.length === 566, "Product CSS identity migration drifted");
 assert(
   new Set(declaredCssVariables).size === declaredCssVariables.length,
   "Duplicate declared CSS custom-property ownership",
@@ -518,3 +561,11 @@ console.log(
     "rollback=RECORDED",
   ].join(" "),
 );
+
+// Optional companion slots are explicitly declared OFF, never a hidden canonical palette.
+const optionalCompanion = registryEntries.filter(entry => entry.definition.kind === 'optional-palette-slot');
+assert(optionalCompanion.length === 19, 'Optional companion footprint drifted');
+for (const entry of optionalCompanion) {
+  assert(entry.definition.webValue === 'initial' && entry.definition.offValue === 'initial' && entry.definition.requiresExplicitSeed === true, 'Companion off contract drifted: ' + entry.id);
+  assert(mediaCss.includes(entry.definition.cssVariable + ': initial;'), 'Companion off declaration missing: ' + entry.id);
+}

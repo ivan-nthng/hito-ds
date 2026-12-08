@@ -1,7 +1,7 @@
 @layer hito.components {
   .root {
     --choice-size: var(--ui-icon-size-md);
-    --choice-radius: var(--radius-ui-md);
+    --choice-radius: var(--checkbox-radius-base);
     --choice-mark: var(--ui-space-lg);
     --choice-dot: var(--ui-space-sm);
     --switch-width: var(--ui-control-height-sm);
@@ -22,7 +22,7 @@
   }
   .root[data-size="sm"] {
     --choice-size: var(--ui-icon-size-sm);
-    --choice-radius: var(--radius-ui-sm);
+    --choice-radius: var(--checkbox-radius-sm);
     --choice-mark: var(--ui-space-md);
     --choice-dot: var(--ui-space-xs);
     --switch-width: var(--ui-space-4xl);
@@ -158,10 +158,20 @@
   .root:active .input:not(:disabled) + .indicator .thumb {
     inset: calc((var(--switch-thumb) - var(--switch-pressed)) / 2);
   }
-  .root[data-kind="checkbox"] .input[aria-invalid="true"] + .indicator {
-    border-color: var(--color-border-destructive-default);
+  @media (forced-colors: none) {
+    .root[data-kind="checkbox"] .input[aria-invalid="true"]:where(:not(:disabled)) + .indicator {
+      border-color: var(--color-border-destructive-default);
+    }
+    .root[data-kind="checkbox"] .input[aria-invalid="true"]:not(:disabled):is(:checked, :indeterminate) + .indicator {
+      background: var(--color-surface-base);
+      border-color: var(--color-text-destructive-default);
+    }
+    .root[data-kind="checkbox"] .input[aria-invalid="true"]:not(:disabled):is(:checked, :indeterminate) + .indicator .mark {
+      background: var(--color-text-destructive-default);
+    }
   }
-  .input:focus-visible + .indicator {
+
+  :global(:root[data-hito-keyboard-navigation]) .input:focus + .indicator {
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
   }
@@ -240,7 +250,7 @@
     .root[data-kind="radio"] .input:disabled:checked + .indicator .dot {
       background: GrayText;
     }
-    .input:focus-visible + .indicator {
+  :global(:root[data-hito-keyboard-navigation]) .input:focus + .indicator{
       outline-color: Highlight;
     }
   }

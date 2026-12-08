@@ -8,7 +8,7 @@ import styles from "./Tag.stories.module.css";
 
 const meta = {
   id: "data-tag", title: "Components/Collections/Tag", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["label", "leadingIcon", "size"] } },
+  parameters: { figma: {"label":"Tag in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8919-11"}, layout: "fullscreen", controls: { include: ["label", "leadingIcon", "size"] } },
   args: { label: "", leadingIcon: undefined, size: "md" },
   argTypes: {
     label: { control: "text", description: "Optional custom label; empty uses the toolbar's localized sample." },
@@ -30,13 +30,10 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: {
-      label: "Tag in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8919-11",
-    },
+    figma: {"label":"Tag in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8919-11"},
     docs: {
       description: {
-        story: "[Tag overview in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8919-12)",
+        story: "[Tag overview in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8919-12)",
       },
     },
   },

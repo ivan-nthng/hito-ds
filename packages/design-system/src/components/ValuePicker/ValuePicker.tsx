@@ -1,5 +1,7 @@
 "use client";
 
+import "../../focus-navigation";
+
 import {
   forwardRef,
   useEffect,

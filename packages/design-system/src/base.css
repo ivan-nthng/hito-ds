@@ -28,7 +28,7 @@
     line-height: var(--type-body-base-line-height);
   }
 
-  :focus-visible {
+  :root[data-hito-keyboard-navigation] :where(button, a[href], input, textarea, select, summary, [role], [tabindex]):not(:disabled):not([aria-disabled="true"]):not(h1, h2, h3, h4, h5, h6, p, [role="heading"]):focus {
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
   }
@@ -38,8 +38,19 @@
   }
 
   @media (forced-colors: active) {
-    :focus-visible {
+    :root[data-hito-keyboard-navigation] :focus{
       outline-color: Highlight;
     }
+  }
+}
+
+/* Suppress native automatic indicators in the base layer. Component-level
+   functional borders and selection outlines retain their own precedence. */
+@layer hito.base {
+  :root:not([data-hito-keyboard-navigation]) :where(:focus, :focus-visible) {
+    outline: none;
+  }
+  :where(h1, h2, h3, h4, h5, h6, p, [role="heading"]):focus {
+    outline: none;
   }
 }

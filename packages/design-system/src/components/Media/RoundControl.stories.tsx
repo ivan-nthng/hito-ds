@@ -3,7 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { RoundControl, RoundPlayButton } from "./Media";
 import styles from "./RoundControl.stories.module.css";
-const meta = { title: "Components/Media/Round control", component: RoundControl, args: { icon: "controls/play", "aria-label": "Circular action" }, parameters: { layout: "centered", design: { type: "figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=11421-1040" } }, tags: ["test"] } satisfies Meta<typeof RoundControl>;
+const meta = { title: "Components/Media/Round control", component: RoundControl, args: { icon: "controls/play", "aria-label": "Circular action" }, parameters: { layout: "centered", design: { type: "figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=11421-1040" } }, tags: ["test"] } satisfies Meta<typeof RoundControl>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const SizesAndProgress: Story = {

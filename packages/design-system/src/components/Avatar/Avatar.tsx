@@ -1,5 +1,7 @@
 "use client";
 
+import "../../focus-navigation";
+
 import { forwardRef, useState, type MouseEventHandler } from "react";
 import { Button } from "../Button/Button";
 import { Icon, type IconTone } from "../Icon/Icon";
@@ -68,10 +70,11 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar({
   const trimmed = initials?.trim() ?? "";
   const letters = [...segmenter.segment(trimmed)].length <= 2 ? trimmed : "";
   const imageSrc = src?.trim();
-  const visual = <span className={styles.visual} aria-hidden="true" data-avatar-visual="">
+  const visual = <span className={styles.visual} aria-hidden={decorative ? undefined : true} data-avatar-visual="">
     {imageSrc ? <Photo key={imageSrc} src={imageSrc} /> : null}
     {letters ? <Text as="span" variant={initialsRoles[size]} className={styles.initials}>{letters}</Text>
       : <Icon name={fallbackIcon} tone={fallbackIconTone} className={styles.fallbackIcon} />}
+    {onEdit ? " " : null}
     {onEdit ? <span className={styles.overlay}>
       <span className={styles.editContent}>
         <Icon name="controls/edit" size={size === "lg" ? "md" : "sm"} />

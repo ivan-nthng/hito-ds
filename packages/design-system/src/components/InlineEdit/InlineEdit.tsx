@@ -1,5 +1,10 @@
 "use client";
 
+import { useFieldFocusRef } from "../input-frame/focus-navigation";
+
+
+import "../../focus-navigation";
+
 import {
   useImperativeHandle,
   type ChangeEvent,
@@ -282,6 +287,7 @@ export function InlineEdit(inputProps: InlineEditProps) {
     validate: validateDraft,
     value: editableValue,
   });
+  const focusNavigationRoot = useFieldFocusRef(rootRef);
 
   useImperativeHandle(ref, () => ({ edit: beginEdit, apply: () => commit(false), dirty: isEditing && draft !== editableValue }), [beginEdit, commit, isEditing, draft, editableValue]);
 
@@ -331,7 +337,7 @@ export function InlineEdit(inputProps: InlineEditProps) {
       data-size={controlSize}
       data-value-type={valueType}
       data-width={width}
-      ref={rootRef}
+      ref={focusNavigationRoot}
     >
       <div
         className={styles.field}

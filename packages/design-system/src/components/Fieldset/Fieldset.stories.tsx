@@ -4,6 +4,7 @@ import { expect, userEvent } from "storybook/test";
 import { getStoryContent } from "../../storybook/story-content";
 import { Field } from "../Field/Field";
 import { TextInput } from "../TextInput/TextInput";
+import { Legend } from "../Legend/Legend";
 import { Fieldset } from "./Fieldset";
 import { Radio } from "../Radio/Radio";
 import styles from "./Fieldset.stories.module.css";
@@ -41,8 +42,9 @@ const meta = {
   id: "forms-fieldset",
   title: "Components/Forms/Fieldset",
   component: Fieldset,
+  subcomponents: { Legend },
   tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"Fieldset in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13348-698","related":[{"exportName":"Legend","label":"Legend in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=13348-699"}]},
     controls: {
       include: [
         "appearance",

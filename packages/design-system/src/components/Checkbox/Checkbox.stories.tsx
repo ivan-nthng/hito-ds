@@ -16,7 +16,7 @@ const meta = {
     size: "base",
     disabled: false,
   },
-  parameters: {
+  parameters: { figma: {"label":"Checkbox in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8424-7"},
     controls: {
       include: [
         "label",
@@ -58,10 +58,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Checkbox in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8424-7",
-    },
+    figma: {"label":"Checkbox in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8424-7"},
   },
   play: async ({ canvas, args }) => {
     const input = canvas.getByRole("checkbox");

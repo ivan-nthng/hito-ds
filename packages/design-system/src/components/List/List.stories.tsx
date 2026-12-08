@@ -17,7 +17,7 @@ const meta = {
   title: "Components/Collections/List",
   component: List,
   tags: ["test"],
-  parameters: { layout: "centered" },
+  parameters: { figma: {"label":"List in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8832-3"}, layout: "centered" },
 } satisfies Meta<typeof List>;
 
 export default meta;
@@ -25,10 +25,7 @@ type Story = StoryObj<typeof meta>;
 
 export const OperationalQueue: Story = {
   parameters: {
-    figma: {
-      label: "List in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8832-3",
-    },
+    figma: {"label":"List in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8832-3"},
   },
   render: () => (
     <Surface as="section" aria-label="Order queue" className={styles.surface}>

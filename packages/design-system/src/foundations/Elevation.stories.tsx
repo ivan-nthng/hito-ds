@@ -217,7 +217,7 @@ export const ThemeAndIntentScopes: Story = {
     type Theme = "light" | "dark";
     const ambientRefs = {
       neutral: ["neutral-950", "basic-black"],
-      accent: ["brand-800", "brand-400"],
+      accent: ["brand-700", "brand-300"],
       info: ["blue-700", "blue-400"],
       success: ["green-700", "green-300"],
       warning: ["orange-700", "orange-300"],
@@ -243,7 +243,10 @@ export const ThemeAndIntentScopes: Story = {
     const verify = (host: HTMLElement, theme: Theme, intent: Intent = "neutral") => {
       const dark = theme === "dark";
       const key = color(dark ? "basic-black" : "neutral-950", dark ? (intent === "neutral" ? 0.32 : 0.24) : 0.16);
-      const ambient = color(ambientRefs[intent][dark ? 1 : 0], dark && intent === "neutral" ? 0.24 : 0.08);
+      // Ambient accent preserves the accepted system-dark700 / explicit-dark300 distinction.
+      const ambientReference = intent === "accent" && dark && !host.closest("[data-hito-color-scheme]")
+        ? "brand-700" : ambientRefs[intent][dark ? 1 : 0];
+      const ambient = color(ambientReference, dark && intent === "neutral" ? 0.24 : 0.08);
       const geometry = { raised: "1px 1px 4px 0px", floating: "2px 4px 16px 0px", overlay: "4px 8px 48px 0px" };
       for (const [role, ambientGeometry] of Object.entries(geometry)) {
         host.style.boxShadow = `var(--elevation-${role})`;

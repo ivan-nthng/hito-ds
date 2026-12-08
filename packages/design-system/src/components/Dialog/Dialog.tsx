@@ -1,6 +1,7 @@
 "use client";
 
 import { Children, Fragment, createContext, isValidElement, useContext, useEffectEvent, useId, useLayoutEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type PointerEvent, type ReactNode, type RefObject } from "react";
+import { attachTintHost, tintHostRef, tintPaintMarker, tintSlotProp, type TintSlot } from "../../theme-tint-membership";
 import { Button, type ButtonSize } from "../Button/Button";
 import { Text } from "../Text/Text";
 import { classNames } from "../class-names";
@@ -55,7 +56,10 @@ function assertAnatomy(title: string, children: ReactNode) {
   }
 }
 
-function DialogRoot({ open, onDismiss, title, description, presentation = "center", onAfterClose, dismissOnBackdrop = false, initialFocusRef, returnFocusRef, children, className, style }: DialogProps) {
+function DialogRoot(input: DialogProps) {
+  const { open, onDismiss, title, description, presentation = "center", onAfterClose, dismissOnBackdrop = false,
+    initialFocusRef, returnFocusRef, children, className, style, [tintSlotProp]: tintSlot } =
+    input as DialogProps & { [tintSlotProp]?: TintSlot };
   assertAnatomy(title, children);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const outsidePress = useRef<number | null>(null);
@@ -65,6 +69,9 @@ function DialogRoot({ open, onDismiss, title, description, presentation = "cente
   if (open && !present) setPresent(true);
   const afterClose = useEffectEvent(() => onAfterClose?.());
   const wasPresent = useRef(present);
+  useLayoutEffect(() => {
+    if (dialogRef.current) return attachTintHost(tintSlot, dialogRef.current);
+  }, [tintSlot]);
   useNativeModal({ open: present, dialogRef, titleId, initialFocusRef, returnFocusRef });
   useLayoutEffect(() => {
     if (open || !present) return;
@@ -117,24 +124,28 @@ export type DialogHeaderProps = Omit<HTMLAttributes<HTMLElement>, "children"> & 
   titleAdornment?: ReactNode;
   actions?: ReactNode;
 };
-function DialogHeader({ closeLabel, closeSize = "sm", titleAdornment, actions, className, ...props }: DialogHeaderProps) {
+function DialogHeader(input: DialogHeaderProps) {
+  const { closeLabel, closeSize = "sm", titleAdornment, actions, className, [tintSlotProp]: tintSlot, ...props } =
+    input as DialogHeaderProps & { [tintSlotProp]?: TintSlot };
   const { title, description, titleId, descriptionId, onDismiss } = useDialog();
-  return <header {...props} className={classNames(styles.header, className)}>
+  return <header {...props} {...{ [tintPaintMarker]: undefined }} ref={tintHostRef(tintSlot)} className={classNames(styles.header, className)}>
     <div className={styles.heading}>
       <div className={styles.titleRow}><Text as="h2" variant="heading-sm" id={titleId} tabIndex={-1}>{title}</Text>{titleAdornment}</div>
       {description ? <Text variant="body-sm" id={descriptionId} className={styles.description}>{description}</Text> : null}
     </div>
     {actions}
-    {closeLabel ? <Button className={styles.close} variant="ghost" intent="neutral" size={closeSize} icon="controls/close-s" aria-label={closeLabel} onClick={() => onDismiss("close")} /> : null}
+    {closeLabel ? <Button className={styles.close} hitArea="minimum" variant="ghost" intent="neutral" size={closeSize} icon="controls/close-s" aria-label={closeLabel} onClick={() => onDismiss("close")} /> : null}
   </header>;
 }
-function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+function DialogBody(input: HTMLAttributes<HTMLDivElement>) {
+  const { className, [tintSlotProp]: tintSlot, ...props } = input as typeof input & { [tintSlotProp]?: TintSlot };
   useDialog();
-  return <div {...props} className={classNames(styles.body, className)} data-dialog-body="" />;
+  return <div {...props} ref={tintHostRef(tintSlot)} className={classNames(styles.body, className)} data-dialog-body="" />;
 }
-function DialogFooter({ className, ...props }: HTMLAttributes<HTMLElement>) {
+function DialogFooter(input: HTMLAttributes<HTMLElement>) {
+  const { className, [tintSlotProp]: tintSlot, ...props } = input as typeof input & { [tintSlotProp]?: TintSlot };
   useDialog();
-  return <footer {...props} className={classNames(styles.footer, className)} />;
+  return <footer {...props} ref={tintHostRef(tintSlot)} className={classNames(styles.footer, className)} />;
 }
 
 /** Controlled ordinary modal. Compose direct Header and Body (fragments allowed), plus Footer or a labelled Close.

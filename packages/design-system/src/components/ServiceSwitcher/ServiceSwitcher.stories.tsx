@@ -28,7 +28,7 @@ function Example({ profile, compact, disabled, long, openOnHover }: Args & { pro
   </div>;
 }
 const meta = { id: "navigation-service-switcher", title: "Components/Navigation/ServiceSwitcher", tags: ["test", "context-matrix"],
-  args: { compact: false, disabled: false, long: false, openOnHover: true }, parameters: { layout: "fullscreen", figma: { label: "ServiceSwitcher in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9547-17" } },
+  args: { compact: false, disabled: false, long: false, openOnHover: true }, parameters: { layout: "fullscreen", figma: {"label":"ServiceSwitcher in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9547-17"} },
   render: (args, { globals }) => <FoundationStoryPage title="ServiceSwitcher" description="One service button with native Menu behavior. The application supplies permitted destinations; collapse is a separate control."><Example key={String(globals.storyContentProfile)} {...args} profile={globals.storyContentProfile} /></FoundationStoryPage>,
 } satisfies Meta<Args>;
 export default meta;
@@ -42,7 +42,7 @@ export const Compact: Story = { args: { compact: true } };
 export const LongLabel: Story = { args: { long: true }, play: async ({ canvasElement, globals }) => {
   const trigger = within(canvasElement).getByRole("button", { name: copy(globals.storyContentProfile).long });
   await document.fonts.ready;
-  const text = trigger.querySelector("img")!.nextElementSibling!;
+  const text = trigger.closest("[data-service-switcher]")!.querySelector<HTMLElement>("[data-service-label]")!;
   expect(getComputedStyle(text).textOverflow).toBe("ellipsis"); expect(text.scrollWidth).toBeGreaterThan(text.clientWidth);
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
 } };
@@ -60,7 +60,7 @@ export const KeyboardAndGeometry: Story = {
     const image = trigger.querySelector("img")!; await waitFor(() => expect(image.complete && image.naturalWidth > 0).toBe(true));
     expect(image.getBoundingClientRect().width).toBe(20); expect(image.getBoundingClientRect().height).toBe(20);
     expect(trigger.closest("[data-service-switcher]")!.getBoundingClientRect().height).toBe(44);
-    if (!args.compact) { const text = trigger.querySelector("img")!.nextElementSibling!; expect(getComputedStyle(text).fontSize).toBe("20px"); expect(getComputedStyle(text).lineHeight).toBe("24px"); }
+    if (!args.compact) { const text = trigger.closest("[data-service-switcher]")!.querySelector<HTMLElement>("[data-service-label]")!; expect(getComputedStyle(text).fontSize).toBe("20px"); expect(getComputedStyle(text).lineHeight).toBe("24px"); }
     trigger.focus(); await keyboard("{ArrowDown}"); const menu = c.getByRole("menu", { name: m.menu });
     await expect(within(menu).getByRole("menuitem", { name: "Hub" })).toHaveFocus();
     await keyboard("{End}{Enter}"); await expect(c.getByLabelText("Chosen service")).toHaveTextContent("kitchen");

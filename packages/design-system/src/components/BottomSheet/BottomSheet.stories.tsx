@@ -8,7 +8,7 @@ import { Button } from "../Button/Button";
 
 const meta = {
   id: "overlays-bottom-sheet", title: "Components/Overlays/BottomSheet", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["scenario", "dismissOnBackdrop", "headerVariant"] } },
+  parameters: { figma: {"label":"BottomSheet in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8580-5"}, layout: "fullscreen", controls: { include: ["scenario", "dismissOnBackdrop", "headerVariant"] } },
   args: { scenario: "form", dismissOnBackdrop: false, headerVariant: "default" },
   argTypes: {
     scenario: { control: "select", options: ["form", "long-content", "dirty-guard"] },
@@ -61,10 +61,7 @@ function backdrop(sheet: HTMLElement, startOutside: boolean, endOutside: boolean
 export const Playground: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: {
-      label: "BottomSheet in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8580-5",
-    },
+    figma: {"label":"BottomSheet in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8580-5"},
   },
 };
 export const WrappedTitleClose: Story = {

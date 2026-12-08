@@ -9,10 +9,7 @@ const meta = {
   component: Separator,
   tags: ["test"],
   parameters: {
-    figma: {
-      label: "Separator in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8235-2",
-    },
+    figma: {"label":"Separator in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8235-2"},
   },
   args: { orientation: "horizontal" },
   argTypes: {

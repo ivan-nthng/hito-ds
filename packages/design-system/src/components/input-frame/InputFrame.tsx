@@ -7,6 +7,7 @@ import {
   type ControlAppearance,
   type ControlValidationState,
 } from "./control-state";
+import { useFieldFocusRef } from "./focus-navigation";
 import styles from "./InputFrame.module.css";
 
 export type InputFrameAppearance = ControlAppearance | "ghost";
@@ -38,8 +39,10 @@ export function InputFrame({
   size,
   trailing,
   validationState = "none",
+  ref,
   ...props
 }: InputFrameProps) {
+  const focusRef = useFieldFocusRef(ref);
   const state = resolveControlState({
     disabled,
     invalid,
@@ -51,6 +54,7 @@ export function InputFrame({
   return (
     <span
       {...props}
+      ref={focusRef}
       className={classNames(styles.surface, styles.root, className)}
       data-hito-input-frame=""
       data-width={width}

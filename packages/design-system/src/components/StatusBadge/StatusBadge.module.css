@@ -14,6 +14,25 @@
  .badge[data-intent="info"] {--badge-solid-active-ink:var(--color-foreground-on-info-strong);--badge-solid-hover:var(--color-surface-info-strong-hover);--badge-solid-pressed:var(--color-surface-info-strong-pressed);--badge-hover:var(--color-surface-info-subtle-hover);--badge-pressed:var(--color-surface-info-subtle-pressed);--badge-solid:var(--status-badge-solid-info);--badge-soft:var(--color-surface-info-subtle-default);--badge-ink:var(--status-badge-soft-info-foreground);}
  .badge[data-intent="success"] {--badge-solid-active-ink:var(--color-foreground-on-success-strong);--badge-solid-hover:var(--color-surface-success-strong-hover);--badge-solid-pressed:var(--color-surface-success-strong-pressed);--badge-hover:var(--color-surface-success-subtle-hover);--badge-pressed:var(--color-surface-success-subtle-pressed);--badge-solid:var(--status-badge-solid-success);--badge-soft:var(--color-surface-success-subtle-default);--badge-ink:var(--color-text-success-default);}
  .badge[data-intent="destructive"] {--badge-solid-active-ink:var(--color-foreground-on-destructive-strong);--badge-solid-hover:var(--color-surface-destructive-strong-hover);--badge-solid-pressed:var(--color-surface-destructive-strong-pressed);--badge-hover:var(--color-surface-destructive-subtle-hover);--badge-pressed:var(--color-surface-destructive-subtle-pressed);--badge-solid:var(--status-badge-solid-destructive);--badge-soft:var(--color-surface-destructive-subtle-default);--badge-ink:var(--color-text-destructive-default);}
+ @media (forced-colors: none) {
+  .badge[data-variant="soft"]:is(
+    [data-intent="success"][data-hito-status-badge-paint="success-soft"],
+    [data-intent="destructive"][data-hito-status-badge-paint="destructive-soft"]
+  ):not([data-collapsed="true"], [aria-busy="true"], :disabled, [aria-disabled="true"]) {
+    --badge-soft: var(--hito-status-badge-default);
+    --badge-hover: var(--hito-status-badge-hover);
+    --badge-pressed: var(--hito-status-badge-pressed);
+    --badge-ink: var(--hito-status-badge-foreground);
+  }
+  .badge[data-variant="solid"]:is(
+    [data-intent="success"][data-hito-status-badge-paint="success-solid"],
+    [data-intent="destructive"][data-hito-status-badge-paint="destructive-solid"]
+  ):not([data-collapsed="true"], [aria-busy="true"], :disabled, [aria-disabled="true"]) {
+    --badge-solid: var(--hito-status-badge-default);
+    --badge-solid-hover: var(--hito-status-badge-hover);
+    --badge-solid-pressed: var(--hito-status-badge-pressed);
+  }
+ }
  .badge[data-variant="solid"] {--badge-hover:var(--badge-solid-hover);--badge-pressed:var(--badge-solid-pressed);background:var(--badge-solid);color:var(--status-badge-solid-foreground);}
  .labelClip {min-inline-size:0;display:grid;grid-template-columns:1fr;opacity:1;transition:grid-template-columns var(--motion-duration-reveal) var(--motion-easing-standard),opacity var(--motion-duration-transition) var(--motion-easing-standard);}
  .badgeLabel {min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:var(--badge-gap) calc(var(--badge-label-padding) - var(--badge-padding));transition:padding var(--motion-duration-reveal) var(--motion-easing-standard);}
@@ -21,7 +40,8 @@
  .badge[data-collapsed="true"] .badgeLabel {padding-inline:0;}
  .badge[data-interactive] {appearance:none;border:0;margin:0;text-align:start;cursor:pointer;}
  .badge[data-interactive] .badgeLabel {padding-inline-end:var(--badge-gap);}
- .badge[data-interactive]:focus-visible {outline:var(--focus-indicator-width) solid var(--focus-indicator-color);outline-offset:var(--focus-indicator-offset);}
+
+  :global(:root[data-hito-keyboard-navigation]) .badge[data-interactive]:focus {outline:var(--focus-indicator-width) solid var(--focus-indicator-color);outline-offset:var(--focus-indicator-offset);}
  @media(hover:hover){.badge[data-interactive]:hover:not(:disabled){background:var(--badge-hover);}.badge[data-interactive][data-variant="solid"]:hover:not(:disabled){color:var(--badge-solid-active-ink);}}
  .badge[data-interactive]:is(:active,[aria-expanded="true"]):not(:disabled) {background:var(--badge-pressed);}
  .badge[data-interactive][data-variant="solid"]:is(:active,[aria-expanded="true"]):not(:disabled) {color:var(--badge-solid-active-ink);}

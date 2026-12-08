@@ -31,26 +31,26 @@ const [catalog, component, styles, svgFiles] = await Promise.all([
   listSvgFiles(ASSET_ROOT),
 ]);
 
-const groupCounts = Object.freeze({ arrows: 23, controls: 40, general: 50, tech: 13, keyboard: 6, delivery: 13, finance: 13, communication: 6, map: 9, documents: 6, social: 3 });
+const groupCounts = Object.freeze({ arrows: 33, controls: 55, general: 51, tech: 13, keyboard: 6, delivery: 13, finance: 13, communication: 6, map: 9, documents: 6, social: 3 });
 for (const [group, expectedCount] of Object.entries(groupCounts)) {
   const count = svgFiles.filter((url) =>
     url.pathname.includes(`/assets/${group}/`),
   ).length;
   assert(count === expectedCount, `${group} asset count drifted`);
 }
-assert(svgFiles.length === 182, "Icon asset count drifted");
+assert(svgFiles.length === 208, "Icon asset count drifted");
 assert(
-  [...catalog.matchAll(/Object\.freeze\(\{ figmaName:/gu)].length === 188 &&
-    [...catalog.matchAll(/figmaNodeId: "[0-9]+:[0-9]+"/gu)].length === 187 &&
-    [...catalog.matchAll(/figmaNodeId: "pending"/gu)].length === 1 &&
+  [...catalog.matchAll(/Object\.freeze\(\{ figmaName:/gu)].length === 214 &&
+    [...catalog.matchAll(/figmaNodeId: "[0-9]+:[0-9]+"/gu)].length === 214 &&
+    [...catalog.matchAll(/figmaNodeId: "pending"/gu)].length === 0 &&
     catalog.includes('"general/status-half-circle": Object.freeze({ figmaName: "status-half-circle", figmaNodeId: "9525:30", group: "general" })') &&
     catalog.includes(
-      '"controls/plus-s": Object.freeze({ figmaName: "plus-s", figmaNodeId: "pending", group: "controls" })',
+      '"controls/plus-s": Object.freeze({ figmaName: "plus-s", figmaNodeId: "8219:150", group: "controls" })',
     ),
   "Figma provenance catalog is incomplete",
 );
 assert(
-  [...styles.matchAll(/\.icon\[data-icon-name=/gu)].length === 188,
+  [...styles.matchAll(/\.icon\[data-icon-name=/gu)].length === 214,
   "Icon CSS mask mapping count drifted",
 );
 for (const fileUrl of svgFiles) {
@@ -123,8 +123,8 @@ console.log(
     `documents=${groupCounts.documents}`,
     "sizes=sm,md,lg,xl",
     "semanticColor=PASS",
-    "figmaProvenance=186/187",
-    "pendingFigmaMapping=controls/plus-s",
+    "figmaProvenance=214/214",
+    "pendingFigmaMapping=NONE",
     "runtimeRemoteAssets=ABSENT",
   ].join(" "),
 );

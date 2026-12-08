@@ -111,7 +111,7 @@
     text-decoration: line-through;
   }
 
-  .day:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .day:focus {
     position: relative;
     z-index: 1;
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
@@ -134,8 +134,7 @@
     .day[aria-disabled="true"] {
       color: GrayText;
     }
-
-    .day:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .day:focus{
       outline-color: Highlight;
     }
   }

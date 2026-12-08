@@ -13,6 +13,7 @@ describe("Dialog required anatomy", () => {
     expect(document.getElementById(dialog.getAttribute("aria-labelledby")!)?.textContent).toBe(props.title);
     expect(document.getElementById(dialog.getAttribute("aria-describedby")!)?.textContent).toBe("Review your changes.");
     expect(container.querySelector("button")?.getAttribute("aria-label")).toBe("Close dialog");
+    expect(container.querySelector("button")?.getAttribute("data-hit-area")).toBe("minimum");
   });
   it("rejects a missing Header rather than emitting a broken accessible name", () => {
     expect(() => render(<Dialog {...props}><Dialog.Body>Content</Dialog.Body></Dialog>)).toThrow("exactly one direct Header and Body");

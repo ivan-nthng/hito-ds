@@ -24,10 +24,10 @@ function Example({ withIcon, withAction, actionIntent, profile, ...args }: Story
 
 const meta = {
   id: "feedback-state-panel", title: "Components/Feedback/StatePanel", component: StatePanel, tags: ["test"],
-  parameters: {
+  parameters: { figma: {"label":"StatePanel in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9033-24"},
     layout: "fullscreen",
     controls: { include: ["title", "body", "withIcon", "withAction", "actionIntent"] },
-    docs: { description: { component: "[StatePanel component in Figma](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9033-24) · [Light examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9034-29) · [Dark mobile examples](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9034-110)" } },
+    docs: { description: { component: "[StatePanel component in Figma](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9033-24) · [Light examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9034-29) · [Dark mobile examples](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9034-110)" } },
   },
   args: { title: defaultCopy.empty.title, body: defaultCopy.empty.body, icon: "general/status-dashed-circle", withIcon: true, withAction: true, actionIntent: "neutral" },
   argTypes: { title: { control: "text" }, body: { control: "text" }, withIcon: { control: "boolean" }, withAction: { control: "boolean" }, actionIntent: { control: "select", options: ["neutral", "accent", "info", "success", "warning", "destructive"] } },
@@ -38,7 +38,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   tags: ["context-matrix"],
-  parameters: { figma: { label: "StatePanel component in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9033-24" } },
+  parameters: { figma: {"label":"StatePanel in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=9033-24"} },
   play: async ({ canvasElement, globals }) => {
     const c = within(canvasElement), copy = getLoadingStateContent(globals.storyContentProfile);
     const button = c.getByRole("button", { name: copy.empty.action });
@@ -56,8 +56,8 @@ export const Outcomes: Story = {
   tags: ["context-matrix"],
   parameters: {
     controls: { disable: true },
-    figma: { label: "StatePanel light examples in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9034-29" },
-    docs: { description: { story: "[Light outcomes](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9034-29) · [Dark mobile outcomes](https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9034-110)" } },
+    figma: { label: "StatePanel light examples in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9034-29" },
+    docs: { description: { story: "[Light outcomes](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9034-29) · [Dark mobile outcomes](https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9034-110)" } },
   },
   render: (_, { globals }) => {
     const copy = getLoadingStateContent(globals.storyContentProfile);
@@ -70,6 +70,6 @@ export const Outcomes: Story = {
 };
 
 export const Minimal: Story = {
-  parameters: { figma: { label: "StatePanel optional anatomy in Figma", url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=9034-22" } },
+  parameters: { figma: { label: "StatePanel optional anatomy in Figma", url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=9034-22" } },
   args: { body: "", withIcon: false, withAction: false },
 };

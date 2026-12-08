@@ -116,6 +116,26 @@
     --button-border: var(--button-secondary-accent-border);
   }
 
+  .root[data-intent="accent"][data-accent-palette="secondary"] {
+    --button-strong-default: var(--button-primary-accent-secondary-background-default, var(--color-surface-neutral-strong-default));
+    --button-subtle-default: var(--color-surface-accent-secondary-subtle-default, var(--color-surface-neutral-subtle-default));
+    --button-strong-hover: var(--button-primary-accent-secondary-background-hover, var(--color-surface-neutral-strong-hover));
+    --button-subtle-hover: var(--color-surface-accent-secondary-subtle-hover, var(--color-surface-neutral-subtle-hover));
+    --button-strong-pressed: var(--button-primary-accent-secondary-background-pressed, var(--color-surface-neutral-strong-pressed));
+    --button-subtle-pressed: var(--color-surface-accent-secondary-subtle-pressed, var(--color-surface-neutral-subtle-pressed));
+    --button-foreground: var(--color-text-accent-secondary-default, var(--color-text-primary));
+    --button-foreground-hover: var(--color-text-accent-secondary-hover, var(--color-text-primary));
+    --button-soft-foreground: var(--color-text-accent-secondary-default, var(--color-text-secondary));
+    --button-soft-foreground-hover: var(--color-text-accent-secondary-hover, var(--color-text-secondary));
+    --button-on-strong: var(--button-primary-accent-secondary-foreground, var(--color-foreground-on-neutral-strong));
+    --button-border: var(--button-secondary-accent-secondary-border, var(--button-secondary-neutral-border));
+  }
+
+  .root[data-intent="accent"][data-accent-palette="secondary"][data-variant="primary"]:is(:active, [aria-expanded="true"], [data-open="true"]):not(:disabled, [aria-disabled="true"], [data-loading="true"]) {
+    /* No neutral fallback here: the guaranteed-invalid OFF alias suppresses the cue. */
+    box-shadow: inset 0 0 0 var(--ref-border-width-2) var(--button-primary-accent-secondary-foreground);
+  }
+
   .root[data-intent="info"] {
     --button-strong-default: var(--button-primary-info-background-default);
     --button-strong-hover: var(--button-primary-info-background-hover);
@@ -182,6 +202,35 @@
     color: var(--button-on-strong);
   }
 
+  @media (forced-colors: none) {
+    .root[data-variant="primary"]:is(
+      [data-intent="success"][data-hito-status-paint="success"],
+      [data-intent="destructive"][data-hito-status-paint="destructive"]
+    ):not(:disabled, [aria-disabled="true"], [data-loading="true"]) {
+      --button-strong-default: var(--hito-status-button-default);
+      --button-strong-hover: var(--hito-status-button-hover);
+      --button-strong-pressed: var(--hito-status-button-pressed);
+      --button-on-strong: var(--hito-status-button-foreground);
+      transition-property: transform;
+    }
+
+    .root[data-variant="primary"]:is(
+      [data-intent="warning"][data-hito-tint-primary-perimeter="light"],
+      [data-intent="success"][data-hito-tint-primary-perimeter="dark"],
+      [data-intent="destructive"][data-hito-tint-primary-perimeter="dark"]
+    ):not(:disabled, [aria-disabled="true"], [data-loading="true"]) {
+      border-color: var(--color-text-primary);
+      transition-property: background-color, color, transform;
+    }
+  }
+
+  .root[data-intent="accent"][data-variant="primary"][data-hito-closer-paint] {
+    --button-strong-default: var(--hito-closer-button-default, var(--button-primary-accent-background-default));
+    --button-strong-hover: var(--hito-closer-button-hover, var(--button-primary-accent-background-hover));
+    --button-strong-pressed: var(--hito-closer-button-pressed, var(--button-primary-accent-background-pressed));
+    --button-on-strong: var(--hito-closer-button-foreground, var(--button-primary-accent-foreground));
+  }
+
   .root[data-variant="secondary"] {
     border-color: var(--button-border);
     color: var(--button-context-foreground, var(--button-foreground));
@@ -199,8 +248,7 @@
   .root[data-context="on-scrim"] {
     --button-context-foreground: var(--color-foreground-on-scrim);
   }
-
-  .root[data-context="on-scrim"]:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .root[data-context="on-scrim"]:focus{
     outline-color: var(--color-foreground-on-scrim);
     outline-offset: calc(-1 * (var(--focus-indicator-width) + var(--focus-indicator-offset)));
   }
@@ -339,7 +387,7 @@
   }
 
   @media (forced-colors: active) {
-    .root[data-context="on-scrim"]:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .root[data-context="on-scrim"]:focus{
       outline-color: Highlight;
     }
     .root,

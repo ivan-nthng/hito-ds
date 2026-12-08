@@ -1,5 +1,7 @@
 "use client";
 
+import "../../focus-navigation";
+
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { Button } from "../Button/Button";
 import {

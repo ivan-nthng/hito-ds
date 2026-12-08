@@ -10,7 +10,7 @@ import styles from "./Spinner.stories.module.css";
 
 const meta = {
   id: "feedback-spinner", title: "Components/Feedback/Spinner", component: Spinner, tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["size"] } },
+  parameters: { figma: {"label":"Spinner in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8659-3"}, layout: "fullscreen", controls: { include: ["size"] } },
   args: { size: "md" },
   argTypes: { size: { control: "select", options: controlSizes } },
   render: (args, { globals }) => {
@@ -25,10 +25,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   parameters: {
-    figma: {
-      label: "Spinner in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8659-3",
-    },
+    figma: {"label":"Spinner in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8659-3"},
   },
   tags: ["context-matrix"],
   play: async ({ canvasElement }) => {

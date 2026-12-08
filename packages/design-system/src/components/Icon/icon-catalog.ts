@@ -22,6 +22,16 @@ export const arrowsIconNames = [
   "arrows/stroke/left",
   "arrows/stroke/right",
   "arrows/stroke/up",
+  "arrows/sort/a-z",
+  "arrows/sort/z-a",
+  "arrows/sort/ascending",
+  "arrows/sort/descending",
+  "arrows/sort/numeric-ascending",
+  "arrows/sort/numeric-descending",
+  "arrows/from-line/down",
+  "arrows/from-line/up",
+  "arrows/from-line/left",
+  "arrows/from-line/right",
 ] as const;
 
 export const generalIconNames = [
@@ -75,6 +85,7 @@ export const generalIconNames = [
   "general/camera",
   "general/return",
   "general/shield",
+  "general/calories",
 ] as const;
 
 export const controlsIconNames = [
@@ -118,6 +129,21 @@ export const controlsIconNames = [
   "controls/minus",
   "controls/help",
   "controls/scan",
+  "controls/aspect-ratio",
+  "controls/rotate-counterclockwise",
+  "controls/rotate-clockwise",
+  "controls/refresh-clockwise",
+  "controls/sync",
+  "controls/search-table",
+  "controls/search-line",
+  "controls/auto-enhance",
+  "controls/filter-lines",
+  "controls/filter-lines-clear",
+  "controls/wrap-text",
+  "controls/hug-width",
+  "controls/hug-height",
+  "controls/fill-width",
+  "controls/fill-height",
 ] as const;
 
 export const deliveryIconNames = [
@@ -235,6 +261,32 @@ export type IconGroup = "arrows" | "general" | "controls" | "tech" | "keyboard" 
 export const iconCatalog: Readonly<
   Record<IconName, Readonly<{ figmaName: string; figmaNodeId: string; group: IconGroup }>>
 > = Object.freeze({
+  "controls/fill-height": Object.freeze({ figmaName: "Glyph/controls/fill-height", figmaNodeId: "13342:164", group: "controls" }),
+  "controls/fill-width": Object.freeze({ figmaName: "Glyph/controls/fill-width", figmaNodeId: "13342:157", group: "controls" }),
+  "controls/hug-height": Object.freeze({ figmaName: "Glyph/controls/hug-height", figmaNodeId: "13342:150", group: "controls" }),
+  "controls/hug-width": Object.freeze({ figmaName: "Glyph/controls/hug-width", figmaNodeId: "13342:137", group: "controls" }),
+  "controls/wrap-text": Object.freeze({ figmaName: "Glyph/controls/wrap-text", figmaNodeId: "13342:125", group: "controls" }),
+  "controls/filter-lines-clear": Object.freeze({ figmaName: "Glyph/controls/filter-lines-clear", figmaNodeId: "13342:119", group: "controls" }),
+  "controls/filter-lines": Object.freeze({ figmaName: "Glyph/controls/filter-lines", figmaNodeId: "13342:111", group: "controls" }),
+  "controls/auto-enhance": Object.freeze({ figmaName: "Glyph/controls/auto-enhance", figmaNodeId: "13342:104", group: "controls" }),
+  "controls/search-line": Object.freeze({ figmaName: "Glyph/controls/search-line", figmaNodeId: "13342:95", group: "controls" }),
+  "controls/search-table": Object.freeze({ figmaName: "Glyph/controls/search-table", figmaNodeId: "13342:85", group: "controls" }),
+  "controls/sync": Object.freeze({ figmaName: "Glyph/controls/sync", figmaNodeId: "13342:76", group: "controls" }),
+  "controls/refresh-clockwise": Object.freeze({ figmaName: "Glyph/controls/refresh-clockwise", figmaNodeId: "13342:69", group: "controls" }),
+  "controls/rotate-clockwise": Object.freeze({ figmaName: "Glyph/controls/rotate-clockwise", figmaNodeId: "13342:63", group: "controls" }),
+  "controls/rotate-counterclockwise": Object.freeze({ figmaName: "Glyph/controls/rotate-counterclockwise", figmaNodeId: "13342:58", group: "controls" }),
+  "controls/aspect-ratio": Object.freeze({ figmaName: "Glyph/controls/aspect-ratio", figmaNodeId: "13342:53", group: "controls" }),
+  "general/calories": Object.freeze({ figmaName: "Glyph/general/calories", figmaNodeId: "13342:45", group: "general" }),
+  "arrows/from-line/right": Object.freeze({ figmaName: "Glyph/arrows/from-line/right", figmaNodeId: "13341:120", group: "arrows" }),
+  "arrows/from-line/left": Object.freeze({ figmaName: "Glyph/arrows/from-line/left", figmaNodeId: "13341:113", group: "arrows" }),
+  "arrows/from-line/up": Object.freeze({ figmaName: "Glyph/arrows/from-line/up", figmaNodeId: "13341:106", group: "arrows" }),
+  "arrows/from-line/down": Object.freeze({ figmaName: "Glyph/arrows/from-line/down", figmaNodeId: "13341:99", group: "arrows" }),
+  "arrows/sort/numeric-descending": Object.freeze({ figmaName: "Glyph/arrows/sort/numeric-descending", figmaNodeId: "13341:91", group: "arrows" }),
+  "arrows/sort/numeric-ascending": Object.freeze({ figmaName: "Glyph/arrows/sort/numeric-ascending", figmaNodeId: "13341:82", group: "arrows" }),
+  "arrows/sort/descending": Object.freeze({ figmaName: "Glyph/arrows/sort/descending", figmaNodeId: "13341:73", group: "arrows" }),
+  "arrows/sort/ascending": Object.freeze({ figmaName: "Glyph/arrows/sort/ascending", figmaNodeId: "13341:64", group: "arrows" }),
+  "arrows/sort/z-a": Object.freeze({ figmaName: "Glyph/arrows/sort/z-a", figmaNodeId: "13341:55", group: "arrows" }),
+  "arrows/sort/a-z": Object.freeze({ figmaName: "Glyph/arrows/sort/a-z", figmaNodeId: "13341:47", group: "arrows" }),
   "social/google/branded": Object.freeze({ figmaName: "Glyph/social/google, variant=branded", figmaNodeId: "9394:734", group: "social" }),
   "social/visa/branded": Object.freeze({ figmaName: "Glyph/social/visa/variant=branded", figmaNodeId: "9394:2142", group: "social" }),
   "social/mastercard/branded": Object.freeze({ figmaName: "Glyph/social/mastercard/variant=branded", figmaNodeId: "9394:2111", group: "social" }),
@@ -309,7 +361,7 @@ export const iconCatalog: Readonly<
   "controls/play": Object.freeze({ figmaName: "play", figmaNodeId: "4224:770", group: "controls" }),
   "controls/plus": Object.freeze({ figmaName: "plus", figmaNodeId: "4274:50", group: "controls" }),
   "controls/pin": Object.freeze({ figmaName: "pin", figmaNodeId: "9709:30", group: "controls" }),
-  "controls/plus-s": Object.freeze({ figmaName: "plus-s", figmaNodeId: "pending", group: "controls" }),
+  "controls/plus-s": Object.freeze({ figmaName: "plus-s", figmaNodeId: "8219:150", group: "controls" }),
   "controls/quit": Object.freeze({ figmaName: "quit", figmaNodeId: "4452:3049", group: "controls" }),
   "controls/rate-up": Object.freeze({ figmaName: "rate-up", figmaNodeId: "4348:103", group: "controls" }),
   "controls/refresh": Object.freeze({ figmaName: "refresh", figmaNodeId: "4901:3865", group: "controls" }),

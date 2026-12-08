@@ -1,8 +1,9 @@
 @layer hito.components {
-  .slot { display: inline-flex; align-items: center; min-inline-size: 0; inline-size: 100%; min-block-size: var(--ui-interaction-target-min); }
+  .slot { position: relative; display: inline-flex; align-items: center; min-inline-size: 0; inline-size: 100%; min-block-size: var(--ui-interaction-target-min); }
   .slot[data-compact] { inline-size: var(--ui-interaction-target-min); justify-content: center; flex-shrink: 0; }
   .trigger[data-size="md"] {
     --button-subtle-default: transparent;
+    --button-hover-translate-y: var(--ref-space-0);
     --button-soft-foreground: var(--color-text-primary);
     --button-soft-foreground-hover: var(--color-text-primary);
     inline-size: 100%; min-inline-size: 0; block-size: var(--ui-control-height-md);
@@ -11,5 +12,25 @@
   .trigger[data-compact] { inline-size: var(--ui-control-height-md); flex-shrink: 0; justify-content: center; padding: 0; }
   .content { display: flex; align-items: center; gap: var(--ui-space-sm); min-inline-size: 0; }
   .artwork { display: block; inline-size: var(--ui-icon-size-md); block-size: var(--ui-icon-size-md); object-fit: contain; flex-shrink: 0; }
+  .chrome { color: var(--button-context-foreground, var(--color-text-primary)); position: absolute; inset-block-start: 50%; inset-inline-start: calc(2 * var(--ui-space-sm) + var(--ui-icon-size-md)); inset-inline-end: var(--ui-space-sm); inline-size: var(--service-switcher-chrome-width, auto); display: flex; align-items: center; gap: var(--ui-space-sm); min-inline-size: 0; overflow: hidden; pointer-events: none; opacity: 1; transform: translateY(-50%) translateX(0); transition: opacity var(--app-shell-chrome-duration, var(--motion-duration-instant)) var(--motion-easing-enter), transform var(--app-shell-chrome-duration, var(--motion-duration-instant)) var(--motion-easing-enter), display var(--app-shell-chrome-duration, var(--motion-duration-instant)) allow-discrete; }
+  .chrome > [data-icon-name] { flex-shrink: 0; }
+  .slot[data-compact] .chrome { inset-inline-start: calc(2 * var(--ui-space-sm) + var(--ui-icon-size-md) + var(--ref-space-1)); inset-inline-end: auto; inline-size: var(--service-switcher-chrome-width, var(--ref-space-40)); opacity: 0; transform: translateY(-50%) translateX(var(--ref-space-1)); display: none; }
+  .trigger:disabled ~ .chrome { color: var(--color-text-disabled); }
+  @starting-style { .chrome { opacity: 0; transform: translateY(-50%) translateX(var(--ref-space-1)); } }
+  @media (forced-colors: active) { .chrome { color: ButtonText; } .trigger:disabled ~ .chrome { color: GrayText; } }
   .label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+@layer hito.components {
+  @media (min-width: 64rem) {
+    /* One real control follows the shell's changing available width. */
+    :global([data-app-shell] [data-shell-service]) .slot { inline-size: 100%; padding-inline: var(--layout-space-fixed-xs); justify-content: flex-start; }
+    :global([data-app-shell] [data-shell-service]) .trigger[data-size="md"] { inline-size: 100%; justify-content: flex-start; padding-inline-start: var(--ui-space-sm); padding-inline-end: 0; }
+    :global([data-app-shell] [data-shell-service]) .chrome,
+    :global([data-app-shell] [data-shell-service]) .slot[data-compact] .chrome {
+      display: flex; inline-size: auto; inset-inline-start: calc(var(--layout-space-fixed-xs) + 2 * var(--ui-space-sm) + var(--ui-icon-size-md)); inset-inline-end: var(--layout-space-fixed-xs);
+      transform: translateY(-50%); transition: opacity var(--app-shell-shadow-duration) var(--motion-easing-standard) var(--app-shell-resize-duration);
+    }
+    :global([data-app-shell] [data-shell-service]) .slot[data-compact] .chrome { transition-delay: var(--motion-duration-instant); }
+  }
 }

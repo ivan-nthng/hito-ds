@@ -1,4 +1,3 @@
-import { getRadiusWebValue } from "./radius-geometry.mjs";
 import { referenceSpacingById } from "./reference-spacing.mjs";
 import { fixedUiRadii, resolveConcentricOuterRadius } from "./semantic-radii.mjs";
 import { fixedUiSpacingById } from "./fixed-ui-spacing.mjs";
@@ -9,7 +8,8 @@ export const switchThumbRadius = Object.freeze({
   cssVariable: "--switch-thumb-radius",
   referenceId: "space/1.5",
   resolvedSourcePx: referenceSpacingById["space/1.5"].sourcePx,
-  resolvedWebValue: getRadiusWebValue("space/1.5"),
+  resolvedWebValue: `var(${referenceSpacingById["space/1.5"].cssVariable})`,
+  invariant: true,
 });
 
 /** Strict concentric edge: scale the row radius once and retain the panel inset. */
@@ -60,3 +60,11 @@ export const segmentedTabsRadii = Object.freeze(
     });
   }),
 );
+
+/** Checkbox shell is protected geometry, independent of scalable generic UI corners. */
+export const checkboxRadii = Object.freeze([['sm','space/1'],['base','space/1.5']].map(([size,referenceId]) => Object.freeze({
+  id: `component/checkbox/radius/${size}`, cssVariable: `--checkbox-radius-${size}`, referenceId,
+  resolvedSourcePx: referenceSpacingById[referenceId].sourcePx,
+  resolvedWebValue: `var(${referenceSpacingById[referenceId].cssVariable})`, invariant: true,
+  sourceTask: 'HDS-20', lifecycle: 'admitted',
+})));

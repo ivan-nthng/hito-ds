@@ -30,7 +30,7 @@
     --table-control-gap: var(--ui-space-sm);
   }
 
-  .scroll:focus-visible {
+  :global(:root[data-hito-keyboard-navigation]) .scroll:focus {
     outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
     outline-offset: var(--focus-indicator-offset);
   }

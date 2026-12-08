@@ -109,19 +109,19 @@ const CONTRAST_CASES = Object.freeze([
   [
     "white content on accepted light success button default fill",
     "color/basic/white",
-    "color/green/500",
-    2.4,
+    "color/green/700",
+    4.5,
   ],
   [
     "white content on accepted light success button hover fill",
     "color/basic/white",
-    "color/green/600",
-    3,
+    "color/green/800",
+    4.5,
   ],
   [
     "white content on accepted light success button pressed fill",
     "color/basic/white",
-    "color/green/700",
+    "color/green/900",
     4.5,
   ],
   [

@@ -23,7 +23,7 @@ function Example({ size, shape, content, editable, disabled, editPresentation, p
   const props = { shape, src: content === "photo" ? portrait : undefined, initials: content === "photo" || content === "initials" ? "AS" : undefined,
     fallbackIcon: content === "company" ? "map/store" as const : undefined, fallbackIconTone: content === "company" ? "muted" as const : undefined };
   return <div className={styles.example} lang={text.lang}>
-    {editing ? <Avatar {...props} {...(editPresentation === "persistent-strip" && size !== "sm" ? { size, editPresentation } : { size, editPresentation: "adaptive" })} disabled={disabled} label={text.action} editLabel={text.edit} onEdit={() => setCount(value => value + 1)} />
+    {editing ? <Avatar {...props} {...(editPresentation === "persistent-strip" && size !== "sm" ? { size, editPresentation } : { size, editPresentation: "adaptive" })} disabled={disabled} label={props.initials ? `${props.initials} ${text.action}` : text.action} editLabel={text.edit} onEdit={() => setCount(value => value + 1)} />
       : <Avatar {...props} size={size} decorative />}
     <Text as="span" variant="body-sm">{text.name}</Text>
     <span role="status" className={styles.status} data-edit-count={count}>{count ? `${text.edit} · ${count}` : ""}</span>
@@ -32,7 +32,7 @@ function Example({ size, shape, content, editable, disabled, editPresentation, p
 
 const meta = {
   id: "data-avatar", title: "Components/Collections/Avatar", tags: ["test"],
-  parameters: { layout: "fullscreen", controls: { include: ["size", "shape", "content", "editable", "editPresentation", "disabled"] } },
+  parameters: { figma: {"label":"Avatar in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8917-51"}, layout: "fullscreen", controls: { include: ["size", "shape", "content", "editable", "editPresentation", "disabled"] } },
   args: { size: "md", shape: "rounded", content: "photo", editable: true, disabled: false, editPresentation: "adaptive" },
   argTypes: {
     size: { control: "select", options: avatarSizes },
@@ -52,10 +52,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   tags: ["context-matrix"],
   parameters: {
-    figma: {
-      label: "Avatar in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8917-51",
-    },
+    figma: {"label":"Avatar in Hito Figma","url":"https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/Hito-Design-System?node-id=8917-51"},
   },
   play: async ({ canvasElement, args, globals }) => {
     const canvas = within(canvasElement);
@@ -65,7 +62,7 @@ export const Playground: Story = {
     }
     const text = copy(globals.storyContentProfile);
     if (args.editable && args.size !== "xs") {
-      const button = canvas.getByRole("button", { name: text.action });
+      const button = canvas.getByRole("button", { name: args.content === "photo" || args.content === "initials" ? `AS ${text.action}` : text.action });
       await expect(button).toBeVisible();
       await expect(getComputedStyle(button).overflow).toBe("visible");
       await expect(canvas.queryByRole("img")).toBeNull();
@@ -83,7 +80,7 @@ export const Editing: Story = {
   parameters: { controls: { disable: true } },
   play: async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByRole("button", { name: copy(globals.storyContentProfile).action });
+    const button = canvas.getByRole("button", { name: `AS ${copy(globals.storyContentProfile).action}` });
     await userEvent.click(canvasElement);
     await userEvent.tab();
     await expect(button).toHaveFocus();
@@ -126,7 +123,7 @@ export const GeometryAndFallbacks: Story = {
     controls: { disable: true },
     figma: {
       label: "Avatar overview in Figma",
-      url: "https://www.figma.com/design/C8ymDNFqGISrgIe6iGimHX/Hito-DS?node-id=8917-211",
+      url: "https://www.figma.com/design/WzxP3PfefGcN1dGdelGtHI/hito-DS-0.1.0?node-id=8917-211",
     },
   },
   render: (_, { globals }) => {
