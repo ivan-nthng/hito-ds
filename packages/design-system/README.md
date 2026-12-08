@@ -2,6 +2,12 @@
 
 `@hito-ds/react` supplies React components, patterns and semantic design tokens for client-side ESM applications. The supported local baseline uses Node.js 24, Vite 8.2.2 and TypeScript 5.9.3. Install React and React DOM 19.2.8 as application dependencies. Use the matching React type packages in TypeScript applications.
 
+## Hito 0.4.0 · 8 December 2026
+
+Hito 0.4.0 adds 26 icons, 16 editable Figma counterparts for existing React components, and Figma/Storybook links for all 82 public component exports. It also improves AppShell motion and keyboard focus indicators; the changelog covers the native TextInput, typography and library-instruction updates.
+
+[Full release notes](https://github.com/ivan-nthng/hito-ds/blob/main/CHANGELOG.md#hito-040--8-december-2026).
+
 ## Install
 
 ```sh

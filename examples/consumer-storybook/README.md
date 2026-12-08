@@ -1,5 +1,7 @@
 # Consumer-local Storybook (React + Vite)
 
+**Hito 0.4.0 · 8 December 2026.** Read the [0.4.0 release notes](../../CHANGELOG.md#hito-040--8-december-2026) before updating. The selected dependency or archive determines the installed runtime; verify its version and public APIs rather than assuming that Figma, hosted Storybook and this template use the same version.
+
 Follow the [manual installation guide](../../docs/installation.md#manual-setup) or the [agent-assisted guide](../../docs/ai.md#agent-assisted-setup) to copy the template, install the selected archive and run both hosts. Use the [font setup](../../docs/installation.md#add-licensed-application-fonts) and [update and rollback](../../docs/installation.md#consumer-local-storybook-and-updates) sections for those steps.
 
 The app and Storybook use one physical installed dependency, `src/theme-config.ts`, `src/font-registration.ts` and `src/global.css`. `Example.stories.tsx` imports the actual `Example.tsx` used by the app. Save config/CSS edits and let normal Vite/Storybook reload apply them. Restore the original shared config (or remove optional settings) and save to reset both; this is a deliberate source edit. Story controls such as actionLabel are transient and never write files, localStorage or theme settings. The template has no interactive postinstall or saved-setting control.

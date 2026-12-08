@@ -1,13 +1,15 @@
 # Changelog
 
-## 0.4.0 — coordinated release candidate, 2026-12-08
+## Hito 0.4.0 · 8 December 2026
 
-- Add26 existing native monochrome icons through the public Icon catalogue; retain existing glyphs and complete the inherited Plus-S node reference.
-- Link69 React families /82 component exports to canonical native representations and exact Storybook examples. Text styles, composed slots, supporting states and static/manual limits remain explicit.
-- Validate public props, literal values, tokens, built story IDs and reciprocal node links after Storybook build; generated API navigation distinguishes components, types and utilities.
-- Retain the accepted Tab-only focus indicator and AppShell behavior. Native Code Connect remains unavailable for this library plan; registration and publication are separate from checked source links.
+- Added 26 icons and 16 editable Figma counterparts for existing React components.
+- Linked all 82 public React component exports to Figma and Storybook examples.
+- Improved AppShell sidebar motion and keyboard focus indicators in React.
+- Fixed the Soft Disabled TextInput fill in Figma, organized TextInput states, and clarified library instructions.
+- Documented typography styles and composed regions as their actual native representations.
+- Added a maintained check for public props, slots, tokens, exact Storybook IDs and reciprocal Figma references. Static and manual differences remain explicit.
 
-This local candidate is not a registry, team-library or Community publication receipt. Integration Manager records the coordinated release identities and actual published states.
+The npm package, website and Storybook 0.4.0 are live.
 
 ## 2026-11-19 — Agent-assisted setup
 

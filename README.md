@@ -8,6 +8,12 @@ Hito DS connects a Figma library, reusable React components and a working Storyb
 
 **Status: alpha.** See [verification notes](docs/verification.md) before adopting.
 
+## Hito 0.4.0 · 8 December 2026
+
+Hito 0.4.0 adds 26 icons, 16 editable Figma counterparts for existing React components, and Figma/Storybook links for all 82 public component exports. It also improves AppShell motion and keyboard focus indicators; the changelog covers the native TextInput, typography and library-instruction updates.
+
+[Full release notes](CHANGELOG.md#hito-040--8-december-2026).
+
 ## What’s inside
 
 - A complete React component library with CSS Modules and semantic CSS custom properties.
@@ -24,12 +30,12 @@ Use Node.js 24 and npm.
 
 ```sh
 npm ci
-npm run dev --workspace=@hito-ds/site
+npm run storybook
 ```
 
-The site dev server prints its local URL. Run `npm run storybook` for the separate component explorer at http://localhost:6006.
+Storybook runs at http://localhost:6006. The published website is maintained separately from this public package repository.
 
-`npm run build` produces the combined static site in `output/public-site`: the landing at `/` and the complete Storybook at `/storybook/`. `npm run verify:site` checks that real combined artifact, including links, demo interactions, local assets and missing-file responses. Browser checks need the existing Playwright Chromium installation (`npx playwright install chromium`).
+`npm run build` builds the React package in `output/package-candidate` and Storybook in `apps/storybook/storybook-static`. Browser story checks need Playwright Chromium (`npx playwright install chromium`).
 
 ## Install and start setup
 
@@ -51,9 +57,8 @@ Read the [canonical agent guide](https://github.com/ivan-nthng/hito-ds/blob/main
 Install the React package with `npm install @hito-ds/react`. See [package documentation](https://www.npmjs.com/package/@hito-ds/react) for the application and Storybook setup.
 
 ```tsx
-import '@hito-ds/react/tokens.css';
-import '@hito-ds/react/base.css';
-import { Button } from '@hito-ds/react/components';
+import '@hito-ds/react/styles.css';
+import { Button } from '@hito-ds/react';
 
 export function SaveAction() {
   return <Button intent="neutral" variant="primary" onClick={() => console.log('save')}>Save changes</Button>;
@@ -67,12 +72,8 @@ See [integration guidance](docs/figma-and-code.md) for fonts, themes, token owne
 ## Checks
 
 ```sh
-npm run typecheck
-npm test
-npm run validate:tokens
+npm run check
 npm run test:stories
-npm run build
-npm run verify:site
 ```
 
 The tests and examples make behavior reviewable; they do not replace testing in the consuming product.
